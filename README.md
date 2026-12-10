@@ -21,6 +21,7 @@ Khmer is a low-resource script with stacked subscripts, vowels and diacritics, a
 | **PP-OCRv5-FT** | PP-OCRv5 recognizer + CTC | Pretrained backbone, recognition head retrained with a Khmer dictionary |
 | **PaddleOCR-VL-LoRA** | 0.9B Vision-Language Model | LoRA fine-tuning |
 
+and we will use the NetraOCR pre-trained as a baseline model to compare in this entire study.
 ## Methodology
 1. **Data preparation:** export Label Studio → line crops + labels (folder, `.gt.txt`, TSV, JSONL formats)
 2. **Preprocessing:** grayscale, deskew, denoising, binarization (ablation study)
