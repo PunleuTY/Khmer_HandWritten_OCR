@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+.DS_Store
+data/raw/
+data/manifests/
+checkpoints/
+*.pth
+*.pt
+models/netra/runs/
+third_party/
+.venv-netra-train/
+data/netra/
+runs/
+weights/
