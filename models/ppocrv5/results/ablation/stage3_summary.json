@@ -1,0 +1,175 @@
+{
+  "status": "completed",
+  "baseline": {
+    "samples": 194,
+    "CER_pct": 14.634915628449772,
+    "WER_ICU_km_pct": 74.20574886535552,
+    "WER_whitespace_pct": 82.3529411764706,
+    "exact_match_accuracy_pct": 10.309278350515463,
+    "char_edits": 928,
+    "deletions": 332,
+    "insertions": 159,
+    "substitutions": 437,
+    "icu_version": "74.2",
+    "wall_seconds": 36.23698988000001
+  },
+  "selected": {
+    "stage": "stage3_stage2_fallback",
+    "spec": {
+      "width": 1536,
+      "stretch": 1.5,
+      "decoder": "beam5_top8"
+    },
+    "metrics": {
+      "samples": 194,
+      "CER_pct": 14.634915628449772,
+      "WER_ICU_km_pct": 74.20574886535552,
+      "WER_whitespace_pct": 82.3529411764706,
+      "exact_match_accuracy_pct": 10.309278350515463,
+      "char_edits": 928,
+      "deletions": 332,
+      "insertions": 159,
+      "substitutions": 437,
+      "icu_version": "74.2",
+      "wall_seconds": 36.23698988000001
+    },
+    "weights_sha256": "afacac6c4e514dfcd268fda9d79523c8ad09e5635d25e15b59deccbbd0347c18",
+    "original_checkpoint_sha256": "874bd638df15bb22756e855ecaf4b69b62f09d2a181c698a9b78fb3da86057a5",
+    "val_fingerprint": "cf8fa03d541a34cb58fd3a67f7559d7740444d916042f50a352454ae652dcdc2",
+    "source_tag": "v3.3.0",
+    "architecture": {
+      "model_type": "rec",
+      "algorithm": "SVTR_LCNet",
+      "Transform": null,
+      "Backbone": {
+        "name": "PPLCNetV3",
+        "scale": 0.95
+      },
+      "Head": {
+        "name": "MultiHead",
+        "head_list": [
+          {
+            "CTCHead": {
+              "Neck": {
+                "name": "svtr",
+                "dims": 120,
+                "depth": 2,
+                "hidden_dims": 120,
+                "kernel_size": [
+                  1,
+                  3
+                ],
+                "use_guide": true
+              },
+              "Head": {
+                "fc_decay": 1e-05
+              }
+            }
+          },
+          {
+            "NRTRHead": {
+              "nrtr_dim": 384,
+              "max_text_length": 168
+            }
+          }
+        ]
+      }
+    }
+  },
+  "absolute_CER_gain_pp": 0.0,
+  "training_epochs": 0,
+  "test_evaluated": false,
+  "trials": [
+    {
+      "name": "stage2_fallback",
+      "status": "ok",
+      "width": 1536,
+      "stretch": 1.5,
+      "decoder": "beam5_top8",
+      "samples": 194,
+      "CER_pct": 14.634915628449772,
+      "WER_ICU_km_pct": 74.20574886535552,
+      "WER_whitespace_pct": 82.3529411764706,
+      "exact_match_accuracy_pct": 10.309278350515463,
+      "char_edits": 928,
+      "deletions": 332,
+      "insertions": 159,
+      "substitutions": 437,
+      "icu_version": "74.2",
+      "wall_seconds": 36.23698988000001
+    },
+    {
+      "name": "stretch_175",
+      "status": "ok",
+      "width": 1536,
+      "stretch": 1.75,
+      "decoder": "beam5_top8",
+      "samples": 194,
+      "CER_pct": 15.454975555906008,
+      "WER_ICU_km_pct": 80.71104387291982,
+      "WER_whitespace_pct": 86.27450980392157,
+      "exact_match_accuracy_pct": 9.793814432989691,
+      "char_edits": 980,
+      "deletions": 286,
+      "insertions": 205,
+      "substitutions": 489,
+      "icu_version": "74.2",
+      "wall_seconds": 21.155268036000052
+    },
+    {
+      "name": "stretch_200",
+      "status": "ok",
+      "width": 1536,
+      "stretch": 2.0,
+      "decoder": "beam5_top8",
+      "samples": 194,
+      "CER_pct": 17.410503075224728,
+      "WER_ICU_km_pct": 90.62027231467474,
+      "WER_whitespace_pct": 91.72113289760348,
+      "exact_match_accuracy_pct": 7.731958762886598,
+      "char_edits": 1104,
+      "deletions": 271,
+      "insertions": 228,
+      "substitutions": 605,
+      "icu_version": "74.2",
+      "wall_seconds": 21.216210176999994
+    },
+    {
+      "name": "contrast",
+      "status": "ok",
+      "width": 1536,
+      "stretch": 1.5,
+      "decoder": "beam5_top8",
+      "contrast": true,
+      "samples": 194,
+      "CER_pct": 16.22772433370131,
+      "WER_ICU_km_pct": 81.77004538577913,
+      "WER_whitespace_pct": 84.0958605664488,
+      "exact_match_accuracy_pct": 10.309278350515463,
+      "char_edits": 1029,
+      "deletions": 375,
+      "insertions": 164,
+      "substitutions": 490,
+      "icu_version": "74.2",
+      "wall_seconds": 21.688663712999983
+    },
+    {
+      "name": "wider_beam",
+      "status": "ok",
+      "width": 1536,
+      "stretch": 1.5,
+      "decoder": "beam10_top12",
+      "samples": 194,
+      "CER_pct": 14.666456394890396,
+      "WER_ICU_km_pct": 73.97881996974282,
+      "WER_whitespace_pct": 82.78867102396514,
+      "exact_match_accuracy_pct": 10.309278350515463,
+      "char_edits": 930,
+      "deletions": 339,
+      "insertions": 156,
+      "substitutions": 435,
+      "icu_version": "74.2",
+      "wall_seconds": 39.248815641999954
+    }
+  ]
+}

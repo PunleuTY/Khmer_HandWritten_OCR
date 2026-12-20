@@ -1,0 +1,17 @@
+{
+  "weights": {
+    "base": {
+      "path": "/kaggle/input/datasets/<account>/pp-ocrv5-khmer-stage10-best/selected/model.pdparams",
+      "sha256": "afacac6c4e514dfcd268fda9d79523c8ad09e5635d25e15b59deccbbd0347c18"
+    },
+    "stage1": {
+      "path": "/kaggle/input/datasets/<account>/pp-ocrv5-khmer-stage1-best/selected/model.pdparams",
+      "sha256": "a7ac448ba388cad5a854fd6b6e260779cd6bdea6a74cc75137eb781cbccebe6c"
+    },
+    "stage4": {
+      "path": "/kaggle/input/datasets/<account>/model-stage4/selected/model.pdparams",
+      "sha256": "a4afb55dc88c09ca015d3c33f14332db74efbfe0b75c639730fd5db77fcbd0b1"
+    }
+  },
+  "mode": "OPTIMIZE"
+}

@@ -1,0 +1,5 @@
+subset,samples,CER_pct,WER_ICU_km_pct,WER_whitespace_pct,exact_match_accuracy_pct,char_edits,deletions,insertions,substitutions,icu_version,word_edits,ref_words,ref_chars
+khmer,215,9.918055948007911,40.45545880776959,67.16417910447761,26.51162790697674,702.0,276.0,114.0,312.0,74.2,604,1493,7078
+latin,0,,,,,,,,,,0,0,0
+mixed,2,10.0,31.25,57.142857142857146,50.0,7.0,2.0,0.0,5.0,74.2,5,16,70
+other,0,,,,,,,,,,0,0,0

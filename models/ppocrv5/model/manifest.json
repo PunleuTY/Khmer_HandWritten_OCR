@@ -1,0 +1,80 @@
+{
+  "archive": "Stage10_best_model.zip",
+  "archive_sha256": "e0893a190ae6439c0c70ce5e4ed92f404897f2d696c05169f4326929519c05e7",
+  "assets": {
+    "README.txt": "04ff6312c054ac51694b1acf7e552455fd7ef1c855a268068afd7bdc1b57858d",
+    "architecture.json": "1b741753c2856f654f8685e9b1bf34510b32fa12d9a58e0b675d2e80a64a40c6",
+    "khmer_dict.txt": "6b6041b3b23b29844664291557ad80008270319aaa9d957ee877092d1936a918",
+    "language_model.json": "de32ea4c5931f6bbc4258750763bb0f958625c2cc29f91a0f3b41fdc1ecae3eb",
+    "long_line.patch": "1414200fcc58d9d6742e5d1d3e63d0cd4866387097f465269786d1f60fde3191",
+    "model.pdparams": "afacac6c4e514dfcd268fda9d79523c8ad09e5635d25e15b59deccbbd0347c18",
+    "reverse_language_model.json": "ce929f08f81e24b0b655b6dd1f7c1fc16d5e4a064d680cf69d46a5ae533ea92f",
+    "word_prior.json": "2081a812cc0cee1d3be83d9c11df1f386512c944c1f3677d1620df3d8529d526",
+    "neural_lm.pt": "da64ba2886e4343df94110950f27449c6252dff0669b151d1751bbecb64488e8",
+    "neural_lm.py": "6ca0b1c08823bc8e733a375bfdc8b42fb38174bf759f72334086309b24d38837",
+    "neural_history.json": "45f24c6130a7dc02f077fbe607633801e6c7a959e6df7424f43ad4f787696113",
+    "selection.json": "4b9ae7cadfb32adaf1e4060b628c747f855b2225f96a89a4d98604bbf9c44116"
+  },
+  "hugging_face_url": "https://huggingface.co/thearatheara/PP-OCRv5-Mobile-Khmer-Handwritten",
+  "validation_icu_historical": {
+    "samples": 194,
+    "CER_pct": 8.626399621510803,
+    "WER_ICU_km_pct": 31.921331316187594,
+    "WER_whitespace_pct": 66.66666666666667,
+    "exact_match_accuracy_pct": 24.22680412371134,
+    "char_edits": 547,
+    "ref_chars": 6341,
+    "word_edits": 422,
+    "ref_words": 1322,
+    "icu_version": "74.2"
+  },
+  "test_icu_historical": {
+    "samples": 217,
+    "CER_pct": 9.918858421936205,
+    "WER_ICU_km_pct": 40.357852882703774,
+    "WER_whitespace_pct": 67.01680672268908,
+    "exact_match_accuracy_pct": 26.72811059907834
+  },
+  "khcwer_macro": {
+    "commit": "17e44f03ad14ec34ecb5dc5c0d2abc596dd45ed3",
+    "versions": {
+      "khmercut": "0.2.0",
+      "python-Levenshtein": "0.28.0",
+      "pandas": "2.3.3"
+    },
+    "validation": {
+      "split": "val",
+      "script": "overall",
+      "lines": 194,
+      "CER_macro_pct": 8.222989583101139,
+      "WER_macro_pct": 24.012868574724248
+    },
+    "test": {
+      "split": "test",
+      "script": "overall",
+      "lines": 217,
+      "CER_macro_pct": 9.55589392634445,
+      "WER_macro_pct": 26.475227281678894
+    }
+  },
+  "validation": {
+    "samples": 194,
+    "CER_pct": 8.626399621510803,
+    "WER_ICU_km_pct": 31.921331316187594,
+    "WER_whitespace_pct": 66.66666666666667,
+    "exact_match_accuracy_pct": 24.22680412371134,
+    "char_edits": 547,
+    "ref_chars": 6341,
+    "word_edits": 422,
+    "ref_words": 1322,
+    "icu_version": "74.2"
+  },
+  "test": {
+    "samples": 217,
+    "CER_pct": 9.918858421936205,
+    "WER_ICU_km_pct": 40.357852882703774,
+    "WER_whitespace_pct": 67.01680672268908,
+    "exact_match_accuracy_pct": 26.72811059907834
+  },
+  "legacy_metrics_note": "validation and test keys use historical ICU protocol; use khcwer_macro for group comparison."
+}

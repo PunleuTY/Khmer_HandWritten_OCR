@@ -1,0 +1,102 @@
+{
+  "status": "completed",
+  "original_reported_CER": 25.705724649108973,
+  "baseline": {
+    "samples": 194,
+    "CER_pct": 25.705724649108973,
+    "WER_ICU_km_pct": 88.27534039334341,
+    "WER_whitespace_pct": 88.67102396514161,
+    "exact_match_accuracy_pct": 6.701030927835052,
+    "char_edits": 1630,
+    "deletions": 1055,
+    "insertions": 108,
+    "substitutions": 467,
+    "icu_version": "74.2",
+    "wall_seconds": 13.762347868000006
+  },
+  "selected": {
+    "stage": "adapted_epoch_3_beam",
+    "spec": {
+      "width": 1536,
+      "stretch": 1.5,
+      "decoder": "beam5_top8"
+    },
+    "metrics": {
+      "samples": 194,
+      "CER_pct": 15.234190190821638,
+      "WER_ICU_km_pct": 77.0801815431165,
+      "WER_whitespace_pct": 85.83877995642702,
+      "exact_match_accuracy_pct": 8.762886597938143,
+      "char_edits": 966,
+      "deletions": 366,
+      "insertions": 158,
+      "substitutions": 442,
+      "icu_version": "74.2",
+      "wall_seconds": 20.378217549000055
+    },
+    "weights_sha256": "a7ac448ba388cad5a854fd6b6e260779cd6bdea6a74cc75137eb781cbccebe6c",
+    "original_checkpoint_sha256": "874bd638df15bb22756e855ecaf4b69b62f09d2a181c698a9b78fb3da86057a5",
+    "val_fingerprint": "cf8fa03d541a34cb58fd3a67f7559d7740444d916042f50a352454ae652dcdc2",
+    "source_tag": "v3.3.0",
+    "architecture": {
+      "model_type": "rec",
+      "algorithm": "SVTR_LCNet",
+      "Transform": null,
+      "Backbone": {
+        "name": "PPLCNetV3",
+        "scale": 0.95
+      },
+      "Head": {
+        "name": "MultiHead",
+        "head_list": [
+          {
+            "CTCHead": {
+              "Neck": {
+                "name": "svtr",
+                "dims": 120,
+                "depth": 2,
+                "hidden_dims": 120,
+                "kernel_size": [
+                  1,
+                  3
+                ],
+                "use_guide": true
+              },
+              "Head": {
+                "fc_decay": 1e-05
+              }
+            }
+          },
+          {
+            "NRTRHead": {
+              "nrtr_dim": 384,
+              "max_text_length": 168
+            }
+          }
+        ]
+      }
+    }
+  },
+  "absolute_CER_gain_pp": 10.471534458287335,
+  "training_stop_reason": "max_epochs",
+  "training_epochs_completed": 3,
+  "training_spec": {
+    "width": 1536,
+    "stretch": 1.5,
+    "decoder": "greedy"
+  },
+  "benchmark_choice": {
+    "batch": 16,
+    "amp": true,
+    "images_per_second": 12.413885492185814,
+    "mean_loss": 26.689063549041748,
+    "status": "ok"
+  },
+  "training_error": false,
+  "beam_error": false,
+  "test_evaluated": false,
+  "train_samples": 1606,
+  "validation_samples": 194,
+  "seed": 42,
+  "soft_budget_minutes": 30
+}

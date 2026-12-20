@@ -1,0 +1,40 @@
+{
+  "version": 11,
+  "trial": "stage10_baseline",
+  "mixture": {
+    "base": 1.0
+  },
+  "weights": {
+    "base": "afacac6c4e514dfcd268fda9d79523c8ad09e5635d25e15b59deccbbd0347c18"
+  },
+  "metrics": {
+    "samples": 194,
+    "CER_pct": 8.626399621510803,
+    "WER_ICU_km_pct": 31.921331316187594,
+    "WER_whitespace_pct": 66.66666666666667,
+    "exact_match_accuracy_pct": 24.22680412371134,
+    "char_edits": 547,
+    "deletions": 235,
+    "insertions": 96,
+    "substitutions": 216,
+    "icu_version": "74.2",
+    "word_edits": 422,
+    "wall_seconds": 143.52832346899993
+  },
+  "stage10_metrics": {
+    "samples": 194,
+    "CER_pct": 8.626399621510803,
+    "WER_ICU_km_pct": 31.921331316187594,
+    "WER_whitespace_pct": 66.66666666666667,
+    "exact_match_accuracy_pct": 24.22680412371134,
+    "char_edits": 547,
+    "deletions": 235,
+    "insertions": 96,
+    "substitutions": 216,
+    "icu_version": "74.2",
+    "word_edits": 422,
+    "wall_seconds": 143.52832346899993
+  },
+  "test_evaluated": false,
+  "selection_rule": "lowest ICU word edits with no CER/WER regression; CER tie-break"
+}

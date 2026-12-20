@@ -1,0 +1,95 @@
+{
+  "status": "completed",
+  "baseline": {
+    "samples": 194,
+    "CER_pct": 15.234190190821638,
+    "WER_ICU_km_pct": 77.0801815431165,
+    "WER_whitespace_pct": 85.83877995642702,
+    "exact_match_accuracy_pct": 8.762886597938143,
+    "char_edits": 966,
+    "deletions": 366,
+    "insertions": 158,
+    "substitutions": 442,
+    "icu_version": "74.2",
+    "wall_seconds": 31.791071929000054
+  },
+  "selected": {
+    "stage": "stage2_epoch_4_beam",
+    "spec": {
+      "width": 1536,
+      "stretch": 1.5,
+      "decoder": "beam5_top8"
+    },
+    "metrics": {
+      "samples": 194,
+      "CER_pct": 14.634915628449772,
+      "WER_ICU_km_pct": 74.20574886535552,
+      "WER_whitespace_pct": 82.3529411764706,
+      "exact_match_accuracy_pct": 10.309278350515463,
+      "char_edits": 928,
+      "deletions": 332,
+      "insertions": 159,
+      "substitutions": 437,
+      "icu_version": "74.2",
+      "wall_seconds": 19.747830695999937
+    },
+    "weights_sha256": "afacac6c4e514dfcd268fda9d79523c8ad09e5635d25e15b59deccbbd0347c18",
+    "original_checkpoint_sha256": "874bd638df15bb22756e855ecaf4b69b62f09d2a181c698a9b78fb3da86057a5",
+    "val_fingerprint": "cf8fa03d541a34cb58fd3a67f7559d7740444d916042f50a352454ae652dcdc2",
+    "source_tag": "v3.3.0",
+    "architecture": {
+      "model_type": "rec",
+      "algorithm": "SVTR_LCNet",
+      "Transform": null,
+      "Backbone": {
+        "name": "PPLCNetV3",
+        "scale": 0.95
+      },
+      "Head": {
+        "name": "MultiHead",
+        "head_list": [
+          {
+            "CTCHead": {
+              "Neck": {
+                "name": "svtr",
+                "dims": 120,
+                "depth": 2,
+                "hidden_dims": 120,
+                "kernel_size": [
+                  1,
+                  3
+                ],
+                "use_guide": true
+              },
+              "Head": {
+                "fc_decay": 1e-05
+              }
+            }
+          },
+          {
+            "NRTRHead": {
+              "nrtr_dim": 384,
+              "max_text_length": 168
+            }
+          }
+        ]
+      }
+    }
+  },
+  "absolute_CER_gain_pp": 0.5992745623718658,
+  "training_stop_reason": "max_epochs",
+  "training_epochs_completed": 5,
+  "benchmark_choice": {
+    "batch": 16,
+    "amp": true,
+    "images_per_second": 12.058083550314697,
+    "mean_loss": 19.103633880615234,
+    "status": "ok"
+  },
+  "training_error": false,
+  "test_evaluated": false,
+  "train_samples": 1606,
+  "excluded_train": 0,
+  "validation_samples": 194,
+  "seed": 42
+}

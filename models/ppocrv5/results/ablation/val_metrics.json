@@ -1,0 +1,15 @@
+{
+  "model": "PP-OCRv5-mobile-FT (long-line adaptation)",
+  "selected_epoch": 20,
+  "samples": 194,
+  "split": "val",
+  "exact_match_accuracy_pct": 6.701030927835052,
+  "CER_pct": 25.705724649108973,
+  "WER_ICU_km_pct": 88.27534039334341,
+  "WER_whitespace_pct": 88.67102396514161,
+  "mean_latency_ms": 33.656040566730205,
+  "median_latency_ms": 33.288208998783375,
+  "training_checkpoint_MB": 69.16725,
+  "icu_version": "74.2",
+  "paddle_version": "3.3.0"
+}

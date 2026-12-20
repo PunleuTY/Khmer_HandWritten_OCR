@@ -1,0 +1,90 @@
+{
+  "repo": "https://github.com/keosaly/KHCWER.git",
+  "commit": "17e44f03ad14ec34ecb5dc5c0d2abc596dd45ed3",
+  "versions": {
+    "khmercut": "0.2.0",
+    "python-Levenshtein": "0.28.0",
+    "pandas": "2.3.3"
+  },
+  "source_sha256": {
+    "find_cer_wer.py": "8f5a56f2e786f416a9ea31e78e86e974816b3849b0054c24583a8f0d197d25c6",
+    "khmer_norm.py": "3397bd0062fd50eaad2385df96d0da6c1c3dd77b37e10a3ebb4ebe761ef47cef"
+  },
+  "input_sha256": {
+    "khcwer_test_input.csv": "5fcee6743e715c0e91e687ad04e076ebd4f612b2d086451df68c8329c79fda50",
+    "khcwer_val_input.csv": "8e91108e58bd9818a0535fce7d1b92ed76f9124bf79d71fa4ec20b653667fe52"
+  },
+  "aggregation": "arithmetic mean of upstream per-line ratios multiplied by 100; confirm with team",
+  "metrics": [
+    {
+      "split": "test",
+      "script": "overall",
+      "lines": 217,
+      "CER_macro_pct": 9.55589392634445,
+      "WER_macro_pct": 26.475227281678894
+    },
+    {
+      "split": "test",
+      "script": "khmer",
+      "lines": 215,
+      "CER_macro_pct": 9.576720165931544,
+      "WER_macro_pct": 26.54708986104335
+    },
+    {
+      "split": "test",
+      "script": "latin",
+      "lines": 0,
+      "CER_macro_pct": null,
+      "WER_macro_pct": null
+    },
+    {
+      "split": "test",
+      "script": "mixed",
+      "lines": 2,
+      "CER_macro_pct": 7.317073170731706,
+      "WER_macro_pct": 18.75
+    },
+    {
+      "split": "test",
+      "script": "other",
+      "lines": 0,
+      "CER_macro_pct": null,
+      "WER_macro_pct": null
+    },
+    {
+      "split": "val",
+      "script": "overall",
+      "lines": 194,
+      "CER_macro_pct": 8.222989583101139,
+      "WER_macro_pct": 24.012868574724248
+    },
+    {
+      "split": "val",
+      "script": "khmer",
+      "lines": 193,
+      "CER_macro_pct": 8.208025222852383,
+      "WER_macro_pct": 23.964576011208134
+    },
+    {
+      "split": "val",
+      "script": "latin",
+      "lines": 0,
+      "CER_macro_pct": null,
+      "WER_macro_pct": null
+    },
+    {
+      "split": "val",
+      "script": "mixed",
+      "lines": 0,
+      "CER_macro_pct": null,
+      "WER_macro_pct": null
+    },
+    {
+      "split": "val",
+      "script": "other",
+      "lines": 1,
+      "CER_macro_pct": 11.11111111111111,
+      "WER_macro_pct": 33.33333333333333
+    }
+  ]
+}
