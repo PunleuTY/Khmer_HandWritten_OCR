@@ -1,0 +1,96 @@
+{
+  "baseline": {
+    "samples": 194,
+    "CER_pct": 9.761867213373286,
+    "WER_ICU_km_pct": 41.45234493192133,
+    "WER_whitespace_pct": 70.58823529411765,
+    "exact_match_accuracy_pct": 23.195876288659793,
+    "char_edits": 619,
+    "deletions": 278,
+    "insertions": 97,
+    "substitutions": 244,
+    "icu_version": "76 (local)",
+    "name": "baseline",
+    "spec": {
+      "width": 1536,
+      "stretch": 1.5,
+      "decoder": "advanced_lm",
+      "alpha": 0.45,
+      "beta": 1.125,
+      "lm_source": "train_only",
+      "order": 5,
+      "beam": 12,
+      "topk": 12
+    }
+  },
+  "selected": {
+    "samples": 194,
+    "CER_pct": 9.03642958523892,
+    "WER_ICU_km_pct": 36.38426626323752,
+    "WER_whitespace_pct": 68.1917211328976,
+    "exact_match_accuracy_pct": 25.773195876288657,
+    "char_edits": 573,
+    "deletions": 259,
+    "insertions": 93,
+    "substitutions": 221,
+    "icu_version": "76 (local)",
+    "name": "wide48_5_lex2",
+    "spec": {
+      "width": 1536,
+      "stretch": 1.5,
+      "decoder": "advanced_lm",
+      "alpha": 0.45,
+      "beta": 1.125,
+      "lm_source": "train_only",
+      "order": 5,
+      "beam": 48,
+      "topk": 12,
+      "rerank": "lexical",
+      "gamma": 2.0
+    }
+  },
+  "trials": 33,
+  "oracle_diagnostics": {
+    "baseline": {
+      "char_edits": 471,
+      "word_edits": 394
+    },
+    "order6": {
+      "char_edits": 464,
+      "word_edits": 377
+    },
+    "order7": {
+      "char_edits": 468,
+      "word_edits": 386
+    },
+    "wide5": {
+      "char_edits": 404,
+      "word_edits": 330
+    },
+    "strong5": {
+      "char_edits": 452,
+      "word_edits": 376
+    },
+    "strong6": {
+      "char_edits": 455,
+      "word_edits": 365
+    },
+    "length5": {
+      "char_edits": 465,
+      "word_edits": 389
+    },
+    "wide48_5": {
+      "char_edits": 376,
+      "word_edits": 286
+    },
+    "wide24_6": {
+      "char_edits": 408,
+      "word_edits": 323
+    }
+  },
+  "selection_rule": "lowest validation ICU WER among configurations not worsening baseline CER or WER",
+  "test_evaluated": false,
+  "additional_ocr_epochs": 0,
+  "gpu_used_for_stage7": false,
+  "icu_version": "76 (local); stage6 originally 74.2, baseline exact match"
+}

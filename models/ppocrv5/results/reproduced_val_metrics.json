@@ -1,0 +1,12 @@
+{
+  "samples": 194,
+  "CER_pct": 8.626399621510803,
+  "WER_ICU_km_pct": 31.921331316187594,
+  "WER_whitespace_pct": 66.66666666666667,
+  "exact_match_accuracy_pct": 24.22680412371134,
+  "char_edits": 547,
+  "ref_chars": 6341,
+  "word_edits": 422,
+  "ref_words": 1322,
+  "icu_version": "74.2"
+}

@@ -1,0 +1,102 @@
+{
+  "samples": 217,
+  "CER_pct": 9.918858421936205,
+  "WER_ICU_km_pct": 40.357852882703774,
+  "WER_whitespace_pct": 67.01680672268908,
+  "exact_match_accuracy_pct": 26.72811059907834,
+  "char_edits": 709,
+  "deletions": 278,
+  "insertions": 114,
+  "substitutions": 317,
+  "icu_version": "74.2",
+  "word_edits": 609,
+  "wall_seconds": 171.855635722,
+  "script_method": "derived Unicode Khmer/Latin letters and marks; not official tags",
+  "selection": {
+    "stage": "stage10_neural_bidirectional",
+    "spec": {
+      "width": 1536,
+      "stretch": 1.5,
+      "decoder": "advanced_lm",
+      "alpha": 0.45,
+      "beta": 1.35,
+      "lm_source": "train_only",
+      "order": 5,
+      "beam": 96,
+      "topk": 16,
+      "rerank": "hybrid",
+      "gamma": 2.0,
+      "reverse": 4.5,
+      "oov": 0.0,
+      "charlex": 0.0,
+      "word_lm": 0.0,
+      "neural_forward": 4.0,
+      "neural_reverse": 4.0
+    },
+    "metrics": {
+      "samples": 194,
+      "CER_pct": 8.626399621510803,
+      "WER_ICU_km_pct": 31.921331316187594,
+      "WER_whitespace_pct": 66.66666666666667,
+      "exact_match_accuracy_pct": 24.22680412371134,
+      "char_edits": 547,
+      "deletions": 235,
+      "insertions": 96,
+      "substitutions": 216,
+      "icu_version": "76 (local)",
+      "word_edits": 422
+    },
+    "weights_sha256": "afacac6c4e514dfcd268fda9d79523c8ad09e5635d25e15b59deccbbd0347c18",
+    "original_checkpoint_sha256": "874bd638df15bb22756e855ecaf4b69b62f09d2a181c698a9b78fb3da86057a5",
+    "val_fingerprint": "cf8fa03d541a34cb58fd3a67f7559d7740444d916042f50a352454ae652dcdc2",
+    "source_tag": "v3.3.0",
+    "architecture": {
+      "model_type": "rec",
+      "algorithm": "SVTR_LCNet",
+      "Transform": null,
+      "Backbone": {
+        "name": "PPLCNetV3",
+        "scale": 0.95
+      },
+      "Head": {
+        "name": "MultiHead",
+        "head_list": [
+          {
+            "CTCHead": {
+              "Neck": {
+                "name": "svtr",
+                "dims": 120,
+                "depth": 2,
+                "hidden_dims": 120,
+                "kernel_size": [
+                  1,
+                  3
+                ],
+                "use_guide": true
+              },
+              "Head": {
+                "fc_decay": 1e-05
+              }
+            }
+          },
+          {
+            "NRTRHead": {
+              "nrtr_dim": 384,
+              "max_text_length": 168
+            }
+          }
+        ]
+      }
+    },
+    "language_model_sha256": "de32ea4c5931f6bbc4258750763bb0f958625c2cc29f91a0f3b41fdc1ecae3eb",
+    "story_sha256": null,
+    "word_prior_sha256": "2081a812cc0cee1d3be83d9c11df1f386512c944c1f3677d1620df3d8529d526",
+    "stage7_validation_note": "CPU cached probabilities, ICU 76; Stage 6 baseline all 194 predictions and per-line word edit counts reproduced exactly. Confirm frozen validation on Kaggle before test.",
+    "reverse_language_model_sha256": "ce929f08f81e24b0b655b6dd1f7c1fc16d5e4a064d680cf69d46a5ae533ea92f",
+    "stage8_validation_note": "CPU cached probabilities, ICU 76. Training transcriptions only for both character LMs and word prior. Model selected by lowest validation ICU WER without worsening Stage 7 CER or WER; no test evaluation.",
+    "validation_cache_sha256": "0f8da02b9ed22f7c497c51cc5c32f9ca94b2493c796c105f2736d9241240a028",
+    "neural_lm_sha256": "da64ba2886e4343df94110950f27449c6252dff0669b151d1751bbecb64488e8",
+    "neural_code_sha256": "6ca0b1c08823bc8e733a375bfdc8b42fb38174bf759f72334086309b24d38837",
+    "stage10_validation_note": "Training-only forward and reverse GRUs; 8 epochs, internal train-text dev selected by NLL. 11 OCR reranking configurations on original validation; official test untouched. Local ICU 76; reproduce on Kaggle before test."
+  }
+}

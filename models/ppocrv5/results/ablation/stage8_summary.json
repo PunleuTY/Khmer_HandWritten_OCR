@@ -1,0 +1,52 @@
+{
+  "baseline": {
+    "samples": 194,
+    "CER_pct": 9.03642958523892,
+    "WER_ICU_km_pct": 36.38426626323752,
+    "WER_whitespace_pct": 68.1917211328976,
+    "exact_match_accuracy_pct": 25.773195876288657,
+    "char_edits": 573,
+    "deletions": 259,
+    "insertions": 93,
+    "substitutions": 221,
+    "icu_version": "76 (local)"
+  },
+  "selected": {
+    "samples": 194,
+    "CER_pct": 8.642170004731115,
+    "WER_ICU_km_pct": 32.75340393343419,
+    "WER_whitespace_pct": 65.57734204793029,
+    "exact_match_accuracy_pct": 28.350515463917525,
+    "char_edits": 548,
+    "deletions": 234,
+    "insertions": 98,
+    "substitutions": 216,
+    "icu_version": "76 (local)"
+  },
+  "spec": {
+    "width": 1536,
+    "stretch": 1.5,
+    "decoder": "advanced_lm",
+    "alpha": 0.45,
+    "beta": 1.35,
+    "lm_source": "train_only",
+    "order": 5,
+    "beam": 96,
+    "topk": 16,
+    "rerank": "hybrid",
+    "gamma": 2.0,
+    "reverse": 4.5,
+    "oov": 0.0,
+    "charlex": 0.0,
+    "word_lm": 0.0
+  },
+  "configurations_scored": 137,
+  "unique_candidate_union_count": 25166,
+  "test_evaluated": false,
+  "additional_ocr_training_epochs": 0,
+  "validation_cache_sha256": "0f8da02b9ed22f7c497c51cc5c32f9ca94b2493c796c105f2736d9241240a028",
+  "stage7_zip_sha256": "0547235b34c2cbf3553fc8ccad34852114616db3bc585b2ea1e57739fc293a4b",
+  "stage8_zip_sha256": "186a764fee4c4cb28299c6887c37d39ab33a03fe74de30d1bce3408a25a09a55",
+  "selection_rule": "lowest ICU WER without worsening Stage 7 CER or WER; CER tiebreak",
+  "limitations": "Repeated validation selection; ICU 76 locally vs 74.2 previously on Kaggle; final test not run."
+}

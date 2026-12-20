@@ -1,0 +1,91 @@
+{
+  "baseline": {
+    "trial": "stage8",
+    "forward_weight": 0.0,
+    "reverse_weight": 0.0,
+    "eligible": false,
+    "word_edits": 433,
+    "samples": 194,
+    "CER_pct": 8.642170004731115,
+    "WER_ICU_km_pct": 32.75340393343419,
+    "WER_whitespace_pct": 65.57734204793029,
+    "exact_match_accuracy_pct": 28.350515463917525,
+    "char_edits": 548,
+    "deletions": 234,
+    "insertions": 98,
+    "substitutions": 216,
+    "icu_version": "76 (local)"
+  },
+  "selected": {
+    "trial": "bidir_8",
+    "forward_weight": 4.0,
+    "reverse_weight": 4.0,
+    "eligible": true,
+    "word_edits": 422,
+    "samples": 194,
+    "CER_pct": 8.626399621510803,
+    "WER_ICU_km_pct": 31.921331316187594,
+    "WER_whitespace_pct": 66.66666666666667,
+    "exact_match_accuracy_pct": 24.22680412371134,
+    "char_edits": 547,
+    "deletions": 235,
+    "insertions": 96,
+    "substitutions": 216,
+    "icu_version": "76 (local)"
+  },
+  "unique_candidates": 18624,
+  "configurations": 11,
+  "ocr_training_epochs": 0,
+  "test_evaluated": false,
+  "neural_training_history": [
+    {
+      "epoch": 1,
+      "train_nll": 3.346415693639873,
+      "internal_dev_nll": 2.8895234107697854,
+      "seconds": 11.39100432395935
+    },
+    {
+      "epoch": 2,
+      "train_nll": 2.760734293285122,
+      "internal_dev_nll": 2.584920597267752,
+      "seconds": 11.281746864318848
+    },
+    {
+      "epoch": 3,
+      "train_nll": 2.551235464526504,
+      "internal_dev_nll": 2.4228387222005767,
+      "seconds": 11.5144362449646
+    },
+    {
+      "epoch": 4,
+      "train_nll": 2.43616436777072,
+      "internal_dev_nll": 2.327039583599236,
+      "seconds": 11.035325765609741
+    },
+    {
+      "epoch": 5,
+      "train_nll": 2.363631664379434,
+      "internal_dev_nll": 2.266846700259969,
+      "seconds": 13.701897621154785
+    },
+    {
+      "epoch": 6,
+      "train_nll": 2.3145935548893424,
+      "internal_dev_nll": 2.225139133565984,
+      "seconds": 14.20134973526001
+    },
+    {
+      "epoch": 7,
+      "train_nll": 2.27855009105112,
+      "internal_dev_nll": 2.195733168501675,
+      "seconds": 14.502315044403076
+    },
+    {
+      "epoch": 8,
+      "train_nll": 2.2514991081540003,
+      "internal_dev_nll": 2.1663296175536058,
+      "seconds": 13.306390523910522
+    }
+  ],
+  "selection_rule": "lowest ICU WER subject to no CER or WER regression, CER tie-break; otherwise Stage 8"
+}
