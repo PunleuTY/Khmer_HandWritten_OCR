@@ -1,0 +1,6 @@
+transformers==4.56.2
+peft==0.21.2
+accelerate==1.15.0
+einops==0.8.2
+sentencepiece==0.2.2
+protobuf==7.36.2

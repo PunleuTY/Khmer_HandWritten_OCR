@@ -1,0 +1,92 @@
+{
+  "baseline": {
+    "managed_by": "Netra-OCR 1.1.0",
+    "repo_id": "Darayut/khmer-text-recognition",
+    "files": {
+      "khmerocr_cluster_ar.pth": "khmerocr_cluster_ar.pth"
+    }
+  },
+  "crnn": {
+    "repo_id": "Sitharath/khmer-handwritten-crnn-ctc-fine-tune",
+    "revision": "9865fda51b7f52eaf45550e5fa06ca8dc60dfc56",
+    "files": {
+      "model.safetensors": "crnn-ctc-ft.pth",
+      "config.json": "config.json",
+      "vocab.txt": "vocab.txt"
+    }
+  },
+  "tesseract": {
+    "repo_id": "seaklang/Tesseract",
+    "revision": "58116fcbe3c2e19821ed778ac2a029fa1ddd4355",
+    "files": {
+      "khm_handwriting.traineddata": "khm_handwriting.traineddata",
+      "summary.json": "summary.json"
+    }
+  },
+  "pp_ocrv5": {
+    "repo_id": "thearatheara/PP-OCRv5-Mobile-Khmer-Handwritten",
+    "revision": "a17d15e429ab19fa5d688f1cef497e6203d8106e",
+    "archive": "Stage10_best_model.zip",
+    "files": {
+      "architecture.json": "selected/architecture.json",
+      "model.pdparams": "selected/model.pdparams",
+      "selection.json": "selected/selection.json",
+      "long_line.patch": "selected/long_line.patch",
+      "khmer_dict.txt": "selected/khmer_dict.txt",
+      "language_model.json": "selected/language_model.json",
+      "reverse_language_model.json": "selected/reverse_language_model.json",
+      "word_prior.json": "selected/word_prior.json",
+      "neural_lm.py": "selected/neural_lm.py",
+      "neural_lm.pt": "selected/neural_lm.pt"
+    }
+  },
+  "paddleocr_vl_base": {
+    "repo_id": "unsloth/PaddleOCR-VL",
+    "revision": "bb7df55b68fe8176a7d6737f7d9cb4562b81a06d",
+    "files": {
+      "added_tokens.json": "added_tokens.json",
+      "chat_template.jinja": "chat_template.jinja",
+      "image_processing_paddleocr_vl.py": "image_processing_paddleocr_vl.py",
+      "preprocessor_config.json": "preprocessor_config.json",
+      "processing_paddleocr_vl.py": "processing_paddleocr_vl.py",
+      "processor_config.json": "processor_config.json",
+      "special_tokens_map.json": "special_tokens_map.json",
+      "tokenizer.json": "tokenizer.json",
+      "tokenizer.model": "tokenizer.model",
+      "tokenizer_config.json": "tokenizer_config.json",
+      "config.json": "config.json",
+      "generation_config.json": "generation_config.json",
+      "configuration_paddleocr_vl.py": "configuration_paddleocr_vl.py",
+      "modeling_paddleocr_vl.py": "modeling_paddleocr_vl.py",
+      "model.safetensors": "model.safetensors"
+    }
+  },
+  "paddleocr_vl_adapter": {
+    "repo_id": "LeangChhay/paddleOCR_VL_khmer_handwritting",
+    "revision": "550e478323fa1eb4ac2182dea5b9c40619f04b7f",
+    "files": {
+      "added_tokens.json": "added_tokens.json",
+      "chat_template.jinja": "chat_template.jinja",
+      "image_processing_paddleocr_vl.py": "image_processing_paddleocr_vl.py",
+      "preprocessor_config.json": "preprocessor_config.json",
+      "processing_paddleocr_vl.py": "processing_paddleocr_vl.py",
+      "processor_config.json": "processor_config.json",
+      "special_tokens_map.json": "special_tokens_map.json",
+      "tokenizer.json": "tokenizer.json",
+      "tokenizer.model": "tokenizer.model",
+      "tokenizer_config.json": "tokenizer_config.json",
+      "adapter_config.json": "adapter_config.json",
+      "adapter_model.safetensors": "adapter_model.safetensors"
+    }
+  },
+  "netra_ft": {
+    "repo_id": "punleuuu/netraocr-khmer-handwritten",
+    "revision": "05df83c392f28c74c8d6dc7643af6e4acf4b55aa",
+    "files": {
+      "encoder.onnx": "recognition/encoder.onnx",
+      "decoder_step.onnx": "recognition/decoder_step.onnx",
+      "vocab.json": "recognition/vocab.json",
+      "netra-model.json": "recognition/netra-model.json"
+    }
+  }
+}

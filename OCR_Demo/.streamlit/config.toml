@@ -1,0 +1,9 @@
+[theme]
+primaryColor = "#175D82"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F0F4F7"
+textColor = "#182934"
+
+[server]
+address = "127.0.0.1"
+maxUploadSize = 20
