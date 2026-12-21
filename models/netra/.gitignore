@@ -1,0 +1,7 @@
+__pycache__/
+.ipynb_checkpoints/
+# model files are shared outside git (Hugging Face / Drive)
+weights/
+*.onnx
+*.pth
+*.pt
