@@ -1,0 +1,46 @@
+{
+  "model": "Tesseract 5 LSTM, fine-tuned from khm (tessdata_best)",
+  "settings": {
+    "LANG_TYPE": "Indic (pass-through recoder)",
+    "learning_rate": 0.0001,
+    "iterations": 150000,
+    "epochs": 11.9,
+    "batch_size": 1,
+    "psm": 13,
+    "normalization": "khmernormalizer NFC, remove_zwsp"
+  },
+  "data": {
+    "train_lines": 12600,
+    "val_lines": 194,
+    "test_lines": 217
+  },
+  "val_cer_no_spaces": {
+    "val_baseline_psm13": 75.16,
+    "val_finetuned_run2": 39.32,
+    "val_finetuned_30k": 31.93,
+    "val_finetuned_60k": 29.48,
+    "val_finetuned_100k": 26.96,
+    "val_finetuned_150k": 26.09
+  },
+  "test_cer": {
+    "baseline": {
+      "spaces": 79.63,
+      "no_spaces": 79.98
+    },
+    "finetuned": {
+      "spaces": 32.81,
+      "no_spaces": 32.4
+    }
+  },
+  "test_wer": {
+    "definition": "word-level Levenshtein distance / truth words; words from khmer-nltk word_tokenize (official); space-separated segments as supplementary",
+    "khmer_nltk_words": {
+      "baseline": 113.81,
+      "finetuned": 78.14
+    },
+    "space_segments": {
+      "baseline": 150.63,
+      "finetuned": 94.96
+    }
+  }
+}
