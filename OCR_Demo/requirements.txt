@@ -1,0 +1,11 @@
+streamlit==1.59.2
+Pillow==12.3.0
+numpy==1.26.4
+safetensors==0.8.0
+torch>=2.4
+khmercut==0.2.0
+Levenshtein==0.28.0
+rapidfuzz==4.0.1
+python-crfsuite==0.9.12
+pandas==3.0.3
+huggingface_hub>=0.34,<1

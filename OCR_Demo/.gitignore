@@ -1,0 +1,26 @@
+__pycache__/
+*.py[cod]
+.venv/
+.venv-netra/
+.venv-netra-ft/
+models/netra_ft/*.onnx
+.venv-paddle/
+.venv-paddleocr-vl/
+.paddleocr-source/
+KHCWER/
+.env
+.streamlit/secrets.toml
+models/**/*.safetensors
+models/**/*.pdparams
+models/**/*.traineddata
+models/**/*.pt
+.cache/
+.tmp/
+*.tmp
+*.zip
+models/netra_ft/
+models/paddleocr_vl/base_model/
+models/paddleocr_vl/adapter/
+models/pp_ocrv5/
+models/tesseract/
+models/CRNN + CTC/config.json

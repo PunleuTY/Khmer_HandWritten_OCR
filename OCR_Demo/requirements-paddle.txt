@@ -1,0 +1,4 @@
+paddlepaddle==3.3.0
+pyclipper==1.4.0
+lmdb==3.0.0
+opencv-python==4.11.0.86
