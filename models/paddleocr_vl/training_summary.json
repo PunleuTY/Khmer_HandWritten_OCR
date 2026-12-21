@@ -1,0 +1,99 @@
+{
+  "base_model": "unsloth/PaddleOCR-VL",
+  "train_rows": 12614,
+  "val_rows": 194,
+  "num_epochs": 2,
+  "per_device_train_batch_size": 2,
+  "gradient_accumulation_steps": 8,
+  "learning_rate": 0.0002,
+  "max_seq_length": 2048,
+  "eval_strategy": "steps",
+  "eval_steps": 200,
+  "training": {
+    "started_at": "2026-12-10T04:05:43",
+    "finished_at": "2026-12-10T07:48:48",
+    "duration_seconds": 13384.91,
+    "duration_human": "13384.91s (3:43:04)",
+    "gpu_before": {
+      "gpu_name": "Tesla T4",
+      "total_gb": 14.562,
+      "allocated_gb": 1.85,
+      "reserved_gb": 1.951,
+      "max_allocated_gb": 1.85,
+      "max_reserved_gb": 1.951
+    },
+    "gpu_after": {
+      "gpu_name": "Tesla T4",
+      "total_gb": 14.562,
+      "allocated_gb": 1.907,
+      "reserved_gb": 2.076,
+      "max_allocated_gb": 5.85,
+      "max_reserved_gb": 6.75
+    },
+    "trainer_metrics": {
+      "train_runtime": 13383.2148,
+      "train_samples_per_second": 1.885,
+      "train_steps_per_second": 0.118,
+      "total_flos": 3.655001038035763e+16,
+      "train_loss": 1.1727306901728698,
+      "epoch": 2.0
+    },
+    "final_eval": {
+      "eval_loss": 0.9856026768684387,
+      "eval_runtime": 33.6662,
+      "eval_samples_per_second": 5.762,
+      "eval_steps_per_second": 1.455,
+      "epoch": 2.0
+    },
+    "eval_duration_seconds": 33.68,
+    "best_val_loss": 0.9856026768684387,
+    "eval_history": [
+      {
+        "step": 200,
+        "epoch": 0.25368638021246237,
+        "loss": 3.3533570766448975
+      },
+      {
+        "step": 400,
+        "epoch": 0.5073727604249247,
+        "loss": 2.113751173019409
+      },
+      {
+        "step": 600,
+        "epoch": 0.761059140637387,
+        "loss": 1.6406723260879517
+      },
+      {
+        "step": 800,
+        "epoch": 1.0139527509116855,
+        "loss": 1.3176395893096924
+      },
+      {
+        "step": 1000,
+        "epoch": 1.2676391311241477,
+        "loss": 1.221894383430481
+      },
+      {
+        "step": 1200,
+        "epoch": 1.52132551133661,
+        "loss": 1.1391738653182983
+      },
+      {
+        "step": 1400,
+        "epoch": 1.7750118915490725,
+        "loss": 1.0416756868362427
+      },
+      {
+        "step": 1578,
+        "epoch": 2.0,
+        "loss": 0.9856026768684387
+      }
+    ],
+    "learning_curves_png": "/kaggle/working/khmer_paddleocr_output/learning_curves.png",
+    "training_log_csv": "/kaggle/working/khmer_paddleocr_output/training_log.csv"
+  },
+  "artifacts": {
+    "learning_curves_png": "/kaggle/working/khmer_paddleocr_output/learning_curves.png",
+    "training_log_csv": "/kaggle/working/khmer_paddleocr_output/training_log.csv"
+  }
+}
