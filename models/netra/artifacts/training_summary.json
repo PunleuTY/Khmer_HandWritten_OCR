@@ -1,0 +1,78 @@
+{
+  "base_model": "Netra-Lab/Netra-OCR (published cluster-AR checkpoint)",
+  "netra_ocr_code_commit": "5170c7e",
+  "khcwer_commit": "17e44f0",
+  "fine_tuning": "full (19,198,597 / 19,198,597 parameters trainable)",
+  "optimizer": "Adam (betas 0.9, 0.999), no weight decay",
+  "precision": "fp32 (bf16 autocast disabled on Tesla T4)",
+  "gpu": "Tesla T4 (Kaggle)",
+  "python": "3.13.16",
+  "torch": "2.11.0+cu130",
+  "splits": {
+    "train": 12613,
+    "train_gold": 1606,
+    "val": 194,
+    "test": 217
+  },
+  "settings": {
+    "common": {
+      "lr": 0.0001,
+      "min_lr": 1e-06,
+      "warmup_epochs": 1,
+      "batch_size": 32
+    },
+    "experiments": {
+      "netra_ft_gold": [
+        "train_gold",
+        20,
+        5
+      ],
+      "netra_ft_all": [
+        "train",
+        10,
+        3
+      ]
+    },
+    "num_workers": 4,
+    "predict_device": "cpu",
+    "decoding": "greedy autoregressive ('ar')",
+    "precision": "bf16 autocast if compute capability >= 8, else fp32"
+  },
+  "seeds": {
+    "netra_ft_gold": [
+      "3975241686"
+    ],
+    "netra_ft_all": [
+      "70716453"
+    ]
+  },
+  "runs": {
+    "netra_ft_gold": {
+      "wall_minutes": 15.782788693904877,
+      "peak_gpu_mib": 5305,
+      "train_manifest": "train_gold",
+      "epochs_max": 20,
+      "patience": 5,
+      "lr": 0.0001,
+      "min_lr": 1e-06,
+      "warmup_epochs": 1,
+      "batch_size": 32
+    },
+    "netra_ft_all": {
+      "wall_minutes": 36.634844517707826,
+      "peak_gpu_mib": 6179,
+      "train_manifest": "train",
+      "epochs_max": 10,
+      "patience": 3,
+      "lr": 0.0001,
+      "min_lr": 1e-06,
+      "warmup_epochs": 1,
+      "batch_size": 32
+    }
+  },
+  "inference": {
+    "engine": "ONNX Runtime (exported with torch 2.16)",
+    "decoding": "greedy autoregressive",
+    "device": "laptop CPU"
+  }
+}
