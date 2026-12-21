@@ -12,3 +12,6 @@ third_party/
 data/netra/
 runs/
 weights/
+.claude/
+*.log
+.ipynb_checkpoints/
