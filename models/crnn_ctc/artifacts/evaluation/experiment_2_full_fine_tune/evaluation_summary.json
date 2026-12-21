@@ -1,0 +1,41 @@
+{
+  "model_name": "experiment_2_full_fine_tune",
+  "samples": 217,
+  "cer": 11.868688178496466,
+  "wer": 36.72323068636435,
+  "errors": [
+    {
+      "level": "character",
+      "substitutions": 518,
+      "deletions": 216,
+      "insertions": 114,
+      "reference_count": 6889
+    },
+    {
+      "level": "word",
+      "substitutions": 495,
+      "deletions": 31,
+      "insertions": 119,
+      "reference_count": 1498
+    }
+  ],
+  "settings": {
+    "method": "KHCWER",
+    "repository": "https://github.com/keosaly/KHCWER",
+    "commit": "17e44f03ad14ec34ecb5dc5c0d2abc596dd45ed3",
+    "dataset_sha256": "827f3d1fea8b18f0369a926e27c39da3adc48d85fdcb65cf06d4dbd77ad53aaa",
+    "normalization": "Pinned clean_and_normalize, including repeated calls",
+    "segmentation": "khmercut.tokenize",
+    "aggregation": "Mean of unrounded per-row ratios",
+    "csv_handling": "pandas.read_csv(dtype=str).fillna empty string, upstream defaults",
+    "python": "3.11.15",
+    "unicode": "14.0.0",
+    "dependencies": {
+      "khmercut": "0.2.0",
+      "Levenshtein": "0.28.0",
+      "pandas": "3.0.3",
+      "python-crfsuite": "0.9.12",
+      "rapidfuzz": "4.0.1"
+    }
+  }
+}

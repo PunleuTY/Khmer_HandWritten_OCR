@@ -1,0 +1,10 @@
+khmercut==0.2.0
+Levenshtein==0.28.0
+pandas==3.0.3
+python-crfsuite==0.9.12
+rapidfuzz==4.0.1
+numpy==1.26.4
+Pillow==12.3.0
+matplotlib
+tqdm
+ipykernel

@@ -1,0 +1,44 @@
+# Khmer handwritten OCR with CRNN + CTC
+
+Experiment 2 is the selected full fine-tune (CNN, BiLSTM and linear CTC classifier). Epoch 13 achieved **11.87% CER** and **36.72% WER** on all 217 official test images.
+
+## Contents
+
+- `pretrained/` contains the author’s architecture and original configuration.
+- `artifacts/training/` preserves both experiments’ settings, histories and plots.
+- `artifacts/evaluation/` preserves the selected model’s KHCWER summary, per-script and error data, and plots.
+- `predictions.csv` contains raw predictions and ground truth, per-line CER/WER and edit counts. These columns are the per-line score export.
+- `fine_tune.ipynb`, `evaluate.ipynb` and `inference.py` reproduce the workflows.
+
+## Install and run
+
+Use Python 3.11 with a PyTorch build compatible with your device.
+
+```bash
+python -m pip install -r requirements.txt
+python inference.py --image sample.png --repo-id YOUR_USERNAME/khmer-handwritten-crnn-ctc-fine-tune
+python inference.py --image sample.png --model-dir path/to/model --device cpu
+python inference.py --image sample.png --repo-id YOUR_USERNAME/khmer-handwritten-crnn-ctc-fine-tune --revision COMMIT_SHA --device cuda
+```
+
+The default [model repository](https://huggingface.co/YOUR_USERNAME/khmer-handwritten-crnn-ctc-fine-tune) uses a placeholder. Pass the live ID with `--repo-id` or update the default once published. All three files come from a single cached snapshot. Use a published commit for `--revision` to reproduce that snapshot. For offline use, provide a directory with `crnn-ctc-ft.pth`, `config.json` and `vocab.txt`. The checkpoint keeps its safetensors format.
+
+```python
+from inference import Recognizer
+recognize = Recognizer(model_dir="path/to/model", device="cpu")
+print(recognize("sample.png"))
+```
+
+## Data and evaluation
+
+Obtain the authorized dataset and configure `DATASET_DIR`. The expected layout is `train.csv`, `val.csv`, `test.csv` plus `images/train/`, `images/val/` and `images/test/`. Each CSV uses `image,text,source`. See [dataset provenance](dataset_provenance.md). Confirm permission to publish the reference transcriptions.
+
+Open `evaluate.ipynb` from this folder. The default rescoring mode reads the saved predictions and checks the dataset fingerprint. Set `USE_SAVED_RESULTS=False` and supply `MODEL_DIR` or `REPO_ID` for fresh inference. New outputs go under `runs/evaluation/`. The notebook fetches the pinned [KHCWER reference](https://github.com/keosaly/KHCWER/tree/17e44f03ad14ec34ecb5dc5c0d2abc596dd45ed3) or reads that commit from a Git checkout at `external/KHCWER`.
+
+## Training in Kaggle
+
+Attach the authorized dataset and the original author’s `model.safetensors`, `config.json` and `khmer_ocr.py`. Set the dataset and pretrained paths in `fine_tune.ipynb`. Use the notebook’s two-GPU NCCL setup and start with `RUN_FULL=False` for the smoke test. Set `RUN_FULL=True` to train, with `FREEZE_CNN=True` for Experiment 1 or `False` for Experiment 2. The training notebook retains its KhmerNLTK-based validation metric.
+
+## Attribution
+
+Adapted from [Oun MengHeang’s Khmer handwritten OCR](https://huggingface.co/mengheang/khmer-handwritten-ocr), published under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). The adaptation expands the vocabulary and fine-tunes the weights. Redistribution must retain attribution and follow the noncommercial terms. See the [technical report](technical_report.md) for results and references.

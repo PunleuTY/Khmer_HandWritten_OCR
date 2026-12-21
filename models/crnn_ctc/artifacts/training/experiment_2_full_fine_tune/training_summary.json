@@ -1,0 +1,41 @@
+{
+  "experiment": "experiment_2",
+  "freeze_cnn": false,
+  "parameters": {
+    "total": 9455030,
+    "trainable": 9455030,
+    "frozen": 0
+  },
+  "best_epoch": 13,
+  "best_validation_cer": 12.647847342690428,
+  "duration_seconds": 2615.422991627,
+  "epochs": 18,
+  "train_samples": 12611,
+  "val_samples": 194,
+  "updates": 3564,
+  "settings": {
+    "seed": 42,
+    "batch_per_gpu": 32,
+    "global_batch": 64,
+    "devices": 2,
+    "precision": "fp16",
+    "optimizer": "AdamW",
+    "weight_decay": 0.0001,
+    "scheduler": "OneCycleLR",
+    "max_lr": 0.0001,
+    "pct_start": 0.3,
+    "div_factor": 25,
+    "final_div_factor": 10000,
+    "anneal_strategy": "cos",
+    "clip": 1,
+    "patience": 5,
+    "max_epochs": 20,
+    "accumulation": 1,
+    "loss": "CTC FP32",
+    "decoder": "greedy",
+    "normalization": "NFC",
+    "height": 64,
+    "min_width": 16,
+    "max_width": 1800
+  }
+}

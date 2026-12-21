@@ -1,0 +1,56 @@
+{
+  "model_name": "netra_baseline",
+  "samples": 217,
+  "cer": 43.574799999938705,
+  "wer": 67.93318816360289,
+  "errors": [
+    {
+      "level": "character",
+      "substitutions": 2147,
+      "deletions": 500,
+      "insertions": 624,
+      "reference_count": 6889
+    },
+    {
+      "level": "word",
+      "substitutions": 824,
+      "deletions": 113,
+      "insertions": 274,
+      "reference_count": 1498
+    }
+  ],
+  "settings": {
+    "method": "KHCWER",
+    "repository": "https://github.com/keosaly/KHCWER",
+    "commit": "17e44f03ad14ec34ecb5dc5c0d2abc596dd45ed3",
+    "dataset_sha256": "827f3d1fea8b18f0369a926e27c39da3adc48d85fdcb65cf06d4dbd77ad53aaa",
+    "normalization": "Pinned clean_and_normalize, including repeated calls",
+    "segmentation": "khmercut.tokenize",
+    "aggregation": "Mean of unrounded per-row ratios",
+    "csv_handling": "pandas.read_csv(dtype=str).fillna empty string, upstream defaults",
+    "python": "3.11.15",
+    "unicode": "14.0.0",
+    "dependencies": {
+      "khmercut": "0.2.0",
+      "Levenshtein": "0.28.0",
+      "pandas": "3.0.3",
+      "python-crfsuite": "0.9.12",
+      "rapidfuzz": "4.0.1"
+    }
+  },
+  "model_configuration": {
+    "netra_ocr": "1.1.0",
+    "repository": "Darayut/khmer-text-recognition",
+    "revision": "3c29a40302ee5d6baaf97b50c75ca0421683cd8b",
+    "checkpoint": "khmerocr_cluster_ar.pth",
+    "checkpoint_sha256": "ca47dd49dd72c34585f3d91576ac07bdcde0d87739500426af80df9eecd9a8bf",
+    "vocab_sha256": "d55b8578e66dd4069f3abdaf01d0993f8526587dbebec78dcbcd15c514a6268b",
+    "decoder": "ar",
+    "beam_width": 3,
+    "task": "text-recognition",
+    "device": "cuda",
+    "torch": "2.13.0+cu130",
+    "pillow": "10.4.0",
+    "device_name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU"
+  }
+}

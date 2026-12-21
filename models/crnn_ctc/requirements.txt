@@ -1,0 +1,16 @@
+# Python 3.11 recommended. Select the matching PyTorch CUDA wheel separately when needed.
+torch>=2.4
+numpy>=1.26
+Pillow>=9.1
+safetensors>=0.4
+# Notebook and plotting
+ipykernel
+matplotlib>=3.6
+tqdm
+# Official evaluation
+khmercut==0.2.0
+Levenshtein==0.28.0
+pandas==3.0.3
+python-crfsuite==0.9.12
+rapidfuzz==4.0.1
+huggingface_hub>=0.27
