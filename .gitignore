@@ -15,3 +15,6 @@ weights/
 .claude/
 *.log
 .ipynb_checkpoints/
+
+# local dataset (raw images, zips, generated splits) — never committed
+data/
