@@ -13,22 +13,22 @@ on the team's handwritten line dataset. Training uses Tesseract's own trainer (`
   **80.0% → 32.4%** after fine-tuning, and 213 of 217 test lines improved. It has not been rescored with KHCWER.
 - Tesseract is the weakest of the team's fine-tuned models. It is also the smallest (≈1M parameters) and the only one trained on CPU.
 
-Full write-up: [`technical_report.md`](technical_report.md).
+Full write-up: [`TECHNICAL_REPORT.md`](TECHNICAL_REPORT.md).
 
 ## Folder
 
 | Path | Content |
 | :-- | :-- |
-| `predictions.csv` | `image_id, gt, prediction`: fine-tuned model, 217 test lines |
-| `prediction_cer_wer.csv` | + per-line `cer`, `wer` (KHCWER) |
-| `technical_report.md` | Method, training, evaluation, results, error analysis |
-| `tesseract_khmer_finetune.ipynb` | Data preparation, baseline, training, validation curve, test evaluation (Mac, CPU) |
-| `prepare_data.py` | Converts the dataset CSVs into Tesseract's `.png` + `.gt.txt` line pairs |
+| `artifacts/evaluation/predictions.csv` | `image_id, gt, prediction`: fine-tuned model, 217 test lines |
+| `artifacts/evaluation/prediction_cer_wer.csv` | + per-line `cer`, `wer` (KHCWER) |
+| `TECHNICAL_REPORT.md` | Method, training, evaluation, results, error analysis |
+| `train/train_tesseract_khmer_finetune.ipynb` | Data preparation, baseline, training, validation curve, test evaluation (Mac, CPU) |
+| `train/prepare_data.py` | Converts the dataset CSVs into Tesseract's `.png` + `.gt.txt` line pairs |
 | `inference.py` | `run_ocr(image_path)` → text |
-| `artifacts/khm_handwriting.traineddata` | The fine-tuned model (≈8 MB) |
-| `artifacts/metrics_tesseract_ft.json` | KHCWER summary: CER, 95% CI, WER, exact match, speed |
-| `artifacts/summary.json` | Training settings and earlier results |
-| `artifacts/cer_heatmap_finetuned_vertical.png` | Per-line test CER heatmap (fine-tuned model) |
+| `artifacts/model/khm_handwriting.traineddata` | The fine-tuned model (≈8 MB) |
+| `artifacts/evaluation/metrics_tesseract_ft.json` | KHCWER summary: CER, 95% CI, WER, exact match, speed |
+| `artifacts/evaluation/summary.json` | Training settings and earlier results |
+| `artifacts/evaluation/cer_heatmap_finetuned_vertical.png` | Per-line test CER heatmap (fine-tuned model) |
 | `shared/` (repo root) | Shared KHCWER scorer: `metrics.py`, `khmer_norm.py` |
 | `requirements.txt` | Python dependencies for scoring |
 
@@ -45,7 +45,7 @@ python models/tesseract/inference.py path/to/line.png
 Or with Tesseract directly:
 
 ```bash
-tesseract line.png stdout -l khm_handwriting --tessdata-dir models/tesseract/artifacts --psm 13
+tesseract line.png stdout -l khm_handwriting --tessdata-dir models/tesseract/artifacts/model --psm 13
 ```
 
 `--psm 13` (raw line) is used because every input is one cropped line. It was chosen on the validation set (75.2% CER for the

@@ -9,7 +9,7 @@ import streamlit as st
 from PIL import Image, UnidentifiedImageError
 
 from config import MAX_PIXELS
-from evaluation.metrics import calculate_metrics
+from shared.metrics import calculate_text_metrics
 from inference.registry import MODELS_BY_ID, RECOGNITION_LOCK
 
 logger = logging.getLogger(__name__)
@@ -57,7 +57,8 @@ def display_result(position, entry, result, ground_truth):
                 st.info("No text was recognized.")
             if ground_truth != "":
                 try:
-                    scores = calculate_metrics(ground_truth, result["text"])
+                    cer, wer = calculate_text_metrics(ground_truth, result["text"])
+                    scores = {"cer": 100 * cer, "wer": 100 * wer}
                 except Exception as error:
                     logger.exception("KHCWER scoring failed for %s", entry.name)
                     note = "KHCWER scoring failed"

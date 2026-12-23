@@ -34,7 +34,7 @@ Scoring uses the shared `shared.metrics` evaluator (repo root), which matches [K
 
 ## 9. Overall results
 
-**43.57% CER** and **67.93% WER** on 217 lines. The unrounded values and scoring dependencies are in `artifacts/evaluation_summary.json`.
+**43.57% CER** and **67.93% WER** on 217 lines. The unrounded values and scoring dependencies are in `artifacts/evaluation/evaluation_summary.json`.
 
 ## 10. Performance by script
 
@@ -47,7 +47,7 @@ Scoring uses the shared `shared.metrics` evaluator (repo root), which matches [K
 
 ## 11. Error analysis
 
-Character errors included 2,147 substitutions, 500 deletions and 624 insertions. Word errors included 824 substitutions, 113 deletions and 274 insertions. Per-line counts, high-error examples and plots are available through the notebook and `artifacts/evaluation_details.csv`.
+Character errors included 2,147 substitutions, 500 deletions and 624 insertions. Word errors included 824 substitutions, 113 deletions and 274 insertions. Per-line counts, high-error examples and plots are available through the notebook and `artifacts/evaluation/evaluation_details.csv`.
 
 ## 12. Limitations
 

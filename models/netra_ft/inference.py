@@ -8,7 +8,7 @@
     python inference.py line.png [more.png ...] [--model ft_all|ft_gold|baseline]
 
 Needs: pip install -r requirements.txt
-The fine-tuned ONNX bundles are not in git: put them in models/netra/weights/<model>/recognition/
+The fine-tuned ONNX bundles are not in git: put them in models/netra_ft/weights/<model>/recognition/
 (or set NETRA_WEIGHTS to the folder that holds netra_ft_all/ and netra_ft_gold/).
 The baseline downloads the published model from Hugging Face on first use.
 """

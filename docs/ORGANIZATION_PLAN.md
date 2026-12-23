@@ -4,7 +4,7 @@ Status: **approved** — executing phase by phase, with a review checkpoint afte
 Scope: `models/`, shared evaluation utilities, dataset access, `OCR_Demo/`, and top-level docs.
 Not in scope: `paper/`, `slides/`, or changing any reported metrics.
 
-Approved decisions: see §9. Current phase: **Phase 3 complete — canonical predictions normalized before Phase 4 moves**.
+Approved decisions: see §9. Current phase: **Phase 5 complete; Phase 6 shared-scorer unification complete — awaiting review**.
 
 ## 1. Current state
 
@@ -124,7 +124,7 @@ models/<model_key>/
 ├── README.md                 # summary, results table, how to run
 ├── requirements.txt          # runtime deps for inference
 ├── inference.py              # exposes run_ocr(image_path) -> str
-├── technical_report.md       # approved: stays at model root
+├── TECHNICAL_REPORT.md       # one technical report per model, uppercase at root
 ├── train/                    # training notebooks/scripts
 ├── evaluate/                 # evaluation/rescoring notebooks/scripts
 └── artifacts/
@@ -196,15 +196,15 @@ The two Netra renames are approved and will occur in Phase 5, after internal lay
 
 Each phase should be verifiable before starting the next.
 
-| Phase                               | Status                     |
-| ----------------------------------- | -------------------------- |
-| 0 — Approval                        | Done                       |
-| 1 — Shared scorer                   | Done                       |
-| 2 — Dataset helper                  | **Done — awaiting review** |
-| 3 — Deduplicate scoring             | Done                       |
-| 4 — Normalize artifacts and reports | Pending — predictions done |
-| 5 — Model renames                   | Not started                |
-| 6 — OCR_Demo + final docs           | Not started                |
+| Phase                               | Status                                                                   |
+| ----------------------------------- | ------------------------------------------------------------------------ |
+| 0 — Approval                        | Done                                                                     |
+| 1 — Shared scorer                   | Done                                                                     |
+| 2 — Dataset helper                  | Done                                                                     |
+| 3 — Deduplicate scoring             | Done                                                                     |
+| 4 — Normalize artifacts and reports | Done                                                                     |
+| 5 — Model renames                   | Done                                                                     |
+| 6 — OCR_Demo + final docs           | In progress — shared scorer unified; external-fixture demo tests blocked |
 
 ### Phase 0 — Approval (Done)
 
@@ -255,30 +255,56 @@ Verification:
   - `python -X utf8 -m unittest discover -s shared/tests -v` → 32 tests, 31 passed, 1 skipped (optional KHCWER checkout absent).
   - No training or fresh OCR inference run (no compute required for these checks).
 
-### Phase 4 — Normalize artifacts and reports
+### Phase 4 — Normalize artifacts and reports (Done — awaiting review)
 
-- Move predictions/metrics/plots/reports into the standard layout per §4.
-- Update README/report/notebook paths and any links.
-- Verify: `rg` for old paths (`utils/find_cer_wer`, root `predictions.csv`, `results/`, etc.); run saved-prediction rescoring for every model.
+- Canonical predictions normalized to `image_id,gt,prediction` for all six models; sibling `artifacts/evaluation/prediction_cer_wer.csv` files hold `image_id,gt,prediction,cer,wer` and match recomputation through `shared.metrics` to < 1.2e-16.
+  - CRNN and PP-OCRv5 per-line score files were generated from their canonical predictions; CRNN duplicate nested `predictions.csv` removed.
+  - Netra zero-shot's pre-existing `prediction_cer_wer_zeroshot.csv` did not match its canonical predictions or official summary; it is retained as a legacy export and the canonical `prediction_cer_wer.csv` was regenerated from canonical predictions (43.5748% CER / 67.9332% WER, matching `evaluation_summary.json`).
+- Moved notebooks/scripts and artifacts into the standard layout:
+  - `crnn_ctc`: `train/train_fine_tune.ipynb`, `evaluate/eval_evaluate.ipynb`, predictions/scores under `artifacts/evaluation/`; removed merged `dataset_provenance.md` and pointed docs to `docs/DATASET.md`.
+  - `netra`: `train/train_netra-finetune-kaggle.ipynb`; flat artifacts split into `artifacts/training/` and `artifacts/evaluation/`; predictions/scores under `artifacts/evaluation/`.
+  - `netra_pretrained`: `evaluate/eval_evaluate_netra_baseline.ipynb`; artifacts consolidated under `artifacts/evaluation/`; predictions/scores under `artifacts/evaluation/`.
+  - `paddleocr_vl`: `train/train_khmer-handwritten-ocr.ipynb`; artifacts split into `artifacts/training/` and `artifacts/evaluation/`; predictions/scores under `artifacts/evaluation/`.
+  - `tesseract`: `train/train_tesseract_khmer_finetune.ipynb`, `train/prepare_data.py`; `artifacts/model/khm_handwriting.traineddata`; predictions/scores/metrics/heatmap under `artifacts/evaluation/`; `inference.py` default TESSDATA and notebook write paths updated to `artifacts/model` and `artifacts/evaluation`.
+  - `ppocrv5`: `results/` → `artifacts/evaluation/`, `model/` → `artifacts/model/`, `tools/score_predictions.py` → `evaluate/score_predictions.py`; predictions/scores under `artifacts/evaluation/`; preserved `notebooks/`, `paper/`, `reproduction/`, `demo/`, `TEAM_MERGE.md`; updated `.gitignore` selected-model path.
+- Updated READMEs, technical reports, notebook markdown/path bootstraps, `TEAM_MERGE.md`, and `.gitignore` references; hidden changed code paths only (`PROJECT_DIR` resolves from model root or notebook folder for CRNN/baseline evaluation; Tesseract paths updated; ppocrv5 scoring script logic untouched).
+- Verification:
+  - All six canonical `predictions.csv` + `prediction_cer_wer.csv` pairs: 217 rows, exact schema, official test order/IDs, GT equal to official test, per-line scores match `shared.metrics` recomputation; macro scores match reported summaries.
+  - `python -X utf8 -m unittest discover -s shared/tests -v`: 32 tests, 31 passed, 1 optional KHCWER checkout test skipped.
+  - Modified notebook cells compile; moved scripts pass `py_compile`; Tesseract default TESSDATA resolves to existing `artifacts/model/khm_handwriting.traineddata`; all 94 concrete backticked paths in model docs exist; `git diff --check` clean.
+  - `OCR_Demo/` untouched (Phase 6; still owns `OCR_Demo/models`).
 
-### Phase 5 — Model renames (approved)
+### Phase 5 — Model renames and report naming (Done — awaiting review)
 
-- Rename `netra` → `netra_ft`, `netra_pretrained` → `netra_baseline`.
-- Update `OCR_Demo/config.py`, `OCR_Demo/README.md`, root `README.md`, all reports/notebooks.
-- Verify: OCR_Demo imports resolve; local-mode config paths point to existing folders; Hub-mode unchanged.
+- Renamed `models/netra` → `models/netra_ft` and `models/netra_pretrained` → `models/netra_baseline`; updated README/report/notebook/inference docstring paths and root README structure.
+- Standardized model documentation to one root `README.md` and one uppercase `TECHNICAL_REPORT.md` per model:
+  - Renamed `technical_report.md` → `TECHNICAL_REPORT.md` in `crnn_ctc`, `netra_ft`, `netra_baseline`, `paddleocr_vl`, and `tesseract`.
+  - Moved `models/ppocrv5/paper/ppocrv5_section.md` → `models/ppocrv5/TECHNICAL_REPORT.md`; `paper/` retains integration/slide notes.
+  - Added `models/paddleocr_vl/README.md` (the folder previously had no model README).
+- Updated root `README.md` layout and `docs/ORGANIZATION_PLAN.md` decisions/status; kept `models/ppocrv5/artifacts/model/README.md` as the nested artifact/Hub upload instruction file, not a duplicate model README.
+- Verification:
+  - All six model folders now have root `README.md` + `TECHNICAL_REPORT.md`; 153 concrete doc paths checked exist, no broken relative Markdown links; all 18 notebooks parse as JSON; 7 Python files compile; `git diff --check` clean.
+  - `python -X utf8 -m unittest discover -s shared/tests -v`: 32 tests, 31 passed, 1 optional KHCWER checkout test skipped.
+  - `OCR_Demo` imports resolve and Hub registry IDs are unchanged (`baseline, crnn, tesseract, pp_ocrv5, model_5, netra_ft`); `config.py` already used `netra_ft` and required no edits. Full `OCR_Demo` unit suite: 4 passed, 8 failed due to pre-existing missing external assets/venvs and Streamlit test API mismatch (missing sibling `khmer-handwritten-ocr/`, `OCR_Demo/KHCWER`, `.venv-netra-ft`, local model bundles; `AppTest.file_uploader` missing), not the model folder rename.
 
-### Phase 6 — OCR_Demo + final docs
+### Phase 6 — OCR_Demo + final docs (shared scorer unified; external-fixture tests blocked)
 
-- Wire `OCR_Demo` to `shared.metrics`.
-- Update root README structure and `docs/MODEL_CONTRACT.md` if created.
-- Run OCR_Demo tests that do not require the dataset (`tests/test_metrics.py`, download/config tests) and smoke-test inference.
-- Verify: `git status` shows only intended moves/edits; no weights or dataset accidentally staged.
+- Removed `OCR_Demo/evaluation/metrics.py` (its separate KHCWER `exec` loader) and the old wrapper parity test `OCR_Demo/tests/test_metrics.py`; removed `KHCWER_DIR` from `OCR_Demo/config.py`.
+- `OCR_Demo/app.py` and tests now import `shared.metrics.calculate_text_metrics`; `config.py` adds the repository root to `sys.path`; the demo scales shared CER/WER ratios to percentages for display. Updated `OCR_Demo/README.md` to remove KHCWER checkout setup.
+- Removed the standalone historical ICU evaluator `models/ppocrv5/evaluate/score_predictions.py` and its `requirements-metrics.txt`; PP-OCRv5 final scoring and rescoring already use `shared.metrics` via `notebooks/13_khcwer_rescore.ipynb`. Historical ICU artifacts remain in `artifacts/evaluation/` as provenance only.
+- Updated root `README.md` Evaluation Metrics to name all six models plus `OCR_Demo` as users of the single shared KHCWER scorer (`shared/metrics.py` + `shared/khmer_norm.py`), and added the published Hugging Face model links for all five submitted models (plus the original NetraOCR baseline link).
+- Added Hugging Face model links to the NetraOCR-FT and PP-OCRv5 READMEs; replaced the CRNN placeholder repository with `Sitharath/khmer-handwritten-crnn-ctc-fine-tune` in its README and inference default.
+- Verification:
+  - No `models/*/utils` scorers, `OCR_Demo/evaluation/metrics.py`, or `models/ppocrv5/evaluate/score_predictions.py` remain; no model/doc references to the removed files.
+  - `python -X utf8 -m unittest discover -s shared/tests -v`: 32 tests, 31 passed, 1 optional KHCWER checkout test skipped.
+  - `OCR_Demo` imports resolve from repo-root `shared.metrics`; targeted download tests passed (2/2) and PP-OCRv5 preprocessing/rerank tests passed (2/2). Full suite: 4 passed, 7 blocked by pre-existing missing sibling `khmer-handwritten-ocr/` fixtures/dataset, missing `.venv-netra-ft`, and incompatible `AppTest.file_uploader` API.
+  - Changed Python files compile; model/root doc links resolve; all five submitted Hugging Face model links are present in root README and each model README; no `YOUR_USERNAME` placeholders remain.
 
 ## 9. Approved decisions
 
 1. Rename `models/netra` → `models/netra_ft` and `models/netra_pretrained` → `models/netra_baseline`: **approved** (Phase 5).
 2. Move `ppocrv5/results/` → `artifacts/evaluation/` and update references: **approved**.
-3. `technical_report.md` stays at each model root: **approved**.
+3. One `README.md` and one technical report per model at model root; technical report filename standardized to `TECHNICAL_REPORT.md` (uppercase; updated in Phase 5): **approved**.
 4. `models/crnn_ctc/pretrained/` stays at model root: **approved**.
 5. `khm_handwriting.traineddata` remains committed in git: **approved** (moved to `artifacts/model/` in Phase 4).
 6. Notebooks moved into `train/`/`evaluate/` use `train_`/`eval_` prefixes: **approved**.

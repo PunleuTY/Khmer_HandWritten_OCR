@@ -74,9 +74,9 @@ class AppWorkflow(unittest.TestCase):
             self.assertEqual(app.subheader[-1].value, "Comparative Results")
             first = app.session_state["recognition"]
 
-            with patch("evaluation.metrics.calculate_metrics", side_effect=[
-                RuntimeError("Test scoring failure"), {"cer": 100, "wer": 100},
-                {"cer": 0, "wer": 0}, {"cer": 80, "wer": 90}, {"cer": 0, "wer": 0},
+            with patch("shared.metrics.calculate_text_metrics", side_effect=[
+                RuntimeError("Test scoring failure"), (1.0, 1.0),
+                (0.0, 0.0), (0.8, 0.9), (0.0, 0.0),
             ]):
                 app.text_area(key="ground_truth").set_value("Khmer").run()
             self.assertEqual(events, expected)

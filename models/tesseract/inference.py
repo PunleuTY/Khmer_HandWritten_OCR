@@ -7,13 +7,13 @@ Usage:
     text = run_ocr("line.png")
 
 Needs Tesseract 5 installed (macOS: brew install tesseract; Ubuntu: apt install tesseract-ocr).
-The model file is artifacts/khm_handwriting.traineddata
+The model file is artifacts/model/khm_handwriting.traineddata
 (also on Hugging Face: https://huggingface.co/seaklang/Tesseract).
 """
 import os, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-TESSDATA = os.environ.get("TESSERACT_WEIGHTS", os.path.join(HERE, "artifacts"))
+TESSDATA = os.environ.get("TESSERACT_WEIGHTS", os.path.join(HERE, "artifacts", "model"))
 LANG = "khm_handwriting"
 PSM = "13"   # raw line: the input is one cropped text line (chosen on the validation set)
 

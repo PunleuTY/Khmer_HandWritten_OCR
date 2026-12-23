@@ -9,7 +9,7 @@
 - **Dataset:** `data/khmer_handwritten_ocr_dataset` (13,025 line images; train 12,614 / val 194 / test 217)
 - **Held-out test set:** 217 line images from 51 pages and 6 writers (writer-independent gold split)
 - **Test result:** **11.33% mean CER**, **8.33% median CER**, **32.06% mean WER**, **23.96% (52/217) exact match**
-- **Primary artifacts:** `khmer-handwritten-ocr.ipynb`, `inference.py`, repo-level `shared/metrics.py` and `shared/khmer_norm.py`, `predictions.csv`, `prediction_cer_wer.csv`, `test_cer_heatmap.png`, `doc.md`, `test_evaluation_results.html`
+- **Primary artifacts:** `train/train_khmer-handwritten-ocr.ipynb`, `inference.py`, repo-level `shared/metrics.py` and `shared/khmer_norm.py`, `artifacts/evaluation/predictions.csv`, `artifacts/evaluation/prediction_cer_wer.csv`, `artifacts/evaluation/test_cer_heatmap.png`, `doc.md`, `artifacts/evaluation/test_evaluation_results.html`
 
 ---
 
@@ -196,11 +196,11 @@ The logged run used one of the two visible T4 GPUs and produced:
 
 The Trainer's reported `train_loss = 1.1727` is the running average across training steps (including the high-loss warm-up/early phase), not the final-step loss; by the end of training the logged batch losses are around 0.36-0.38.
 
-The notebook also writes `training_log.csv` and `training_summary.json`; both are now included in this directory. The `learning_curves.png` plot itself remains at the Kaggle output path (`/kaggle/working/khmer_paddleocr_output/learning_curves.png`) and can be regenerated from `training_log.csv`.
+The notebook also writes `artifacts/training/training_log.csv` and `artifacts/training/training_summary.json`; both are now included in this directory. The `learning_curves.png` plot itself remains at the Kaggle output path (`/kaggle/working/khmer_paddleocr_output/learning_curves.png`) and can be regenerated from `artifacts/training/training_log.csv`.
 
 **Training caveat from the log:** `PaddleOCRVLForConditionalGeneration` does not accept `num_items_in_batch`, so gradient accumulation is "very slightly less accurate" per the Unsloth warning. This is a minor approximation, not a failure.
 
-### 4.3 Training dynamics (`training_log.csv` / `training_summary.json`)
+### 4.3 Training dynamics (`artifacts/training/training_log.csv` / `artifacts/training/training_summary.json`)
 
 The training log contains 157 training-loss rows (every 10 steps), 8 validation-loss rows, and the final summary row. Validation loss decreased monotonically at every evaluation:
 
@@ -248,7 +248,7 @@ The repository inference script (`inference.py`) implements:
 
 ## 6. Evaluation Methodology
 
-The evaluation helper is implemented in the shared evaluator `shared/metrics.py` and `shared/khmer_norm.py` (repo root). The report in `doc.md` is generated from the cached predictions (`predictions.csv`) and the test JSONL references.
+The evaluation helper is implemented in the shared evaluator `shared/metrics.py` and `shared/khmer_norm.py` (repo root). The report in `doc.md` is generated from the cached predictions (`artifacts/evaluation/predictions.csv`) and the test JSONL references.
 
 ### 6.1 Text normalization
 
@@ -350,7 +350,7 @@ Quartiles (inclusive method): Q1 = 0.0208, median = 0.0833, Q3 = 0.1538.
 
 ### 7.3 Heatmap visualization
 
-The file `test_cer_heatmap.png` shows all 217 test images sorted from highest to lowest CER in a single vertical strip, with a color bar from 0.0 (pale yellow) to 1.0 (dark red). The visual distribution is dominated by pale/low-error cells with a thin warm band at the top. **The highest CER is 1.0, reached by exactly one image.** The second-highest is 0.9246, and all remaining images are at or below 0.4722, so the dark red region is essentially two cells at the top of the ranking.
+The file `artifacts/evaluation/test_cer_heatmap.png` shows all 217 test images sorted from highest to lowest CER in a single vertical strip, with a color bar from 0.0 (pale yellow) to 1.0 (dark red). The visual distribution is dominated by pale/low-error cells with a thin warm band at the top. **The highest CER is 1.0, reached by exactly one image.** The second-highest is 0.9246, and all remaining images are at or below 0.4722, so the dark red region is essentially two cells at the top of the ranking.
 
 ### 7.4 Highest-CER examples
 
@@ -438,7 +438,7 @@ The test split contains 6 writers and 51 pages that do not appear in training. S
 
 ### Finding 10: Validation loss was still falling at 2 epochs, and validation monitoring was loss-only
 
-Validation loss decreased monotonically across all 8 evaluations, from 3.3534 at step 200 to 0.9856 at step 1578, and the final checkpoint was the lowest-loss checkpoint. There is no evidence of overfitting, but also no evidence that 2 epochs is optimal: the model was still improving when training stopped, so 2 epochs should be treated as a lower bound rather than a converged setting. The Trainer summary `train_loss = 1.1727` averages early high-loss steps and should not be mistaken for the final fit quality (final logged batch losses were ~0.36-0.38). Checkpoint selection used validation loss rather than validation CER, and no validation CER curve is available. Future work should compute validation CER per epoch, try 3-5 epochs or early stopping, and include `learning_curves.png` (generated by the notebook but not committed) alongside `training_log.csv`.
+Validation loss decreased monotonically across all 8 evaluations, from 3.3534 at step 200 to 0.9856 at step 1578, and the final checkpoint was the lowest-loss checkpoint. There is no evidence of overfitting, but also no evidence that 2 epochs is optimal: the model was still improving when training stopped, so 2 epochs should be treated as a lower bound rather than a converged setting. The Trainer summary `train_loss = 1.1727` averages early high-loss steps and should not be mistaken for the final fit quality (final logged batch losses were ~0.36-0.38). Checkpoint selection used validation loss rather than validation CER, and no validation CER curve is available. Future work should compute validation CER per epoch, try 3-5 epochs or early stopping, and include `learning_curves.png` (generated by the notebook but not committed) alongside `artifacts/training/training_log.csv`.
 
 ---
 
@@ -453,13 +453,13 @@ Validation loss decreased monotonically across all 8 evaluations, from 3.3534 at
 7. **Training/inference prompt-order mismatch:** The training JSONL builder puts the text instruction `OCR:` before the image in the user message, while `inference.py` puts the image before the text. The model still performs well, but for strict reproducibility the prompt order should be made identical and the effect checked.
 8. **Single training run:** One seed (3407), one LoRA configuration, no repeat runs or ablations (rank, learning rate, epochs, quantization, target modules). No confidence intervals or significance tests.
 9. **Validation loss is not CER:** Checkpoint selection and reported "best val loss" use token-level loss, not validation CER.
-10. **Artifact naming drift:** `doc.md` references `test_predictions.csv`, `test_predictions_metrics.csv`, and `test_evaluation_report.md`, while the repository contains `predictions.csv`, `prediction_cer_wer.csv`, and `test_evaluation_results.html`. The mapping should be documented when archiving for a paper.
+10. **Artifact naming drift:** `doc.md` references `test_predictions.csv`, `test_predictions_metrics.csv`, and `test_evaluation_report.md`, while the repository contains `artifacts/evaluation/predictions.csv`, `artifacts/evaluation/prediction_cer_wer.csv`, and `artifacts/evaluation/test_evaluation_results.html`. The mapping should be documented when archiving for a paper.
 
 ---
 
 ## 10. Code Verification Notes
 
-The notebook `khmer-handwritten-ocr.ipynb` and supporting scripts were inspected and cross-checked against the reported outputs.
+The notebook `train/train_khmer-handwritten-ocr.ipynb` and supporting scripts were inspected and cross-checked against the reported outputs.
 
 | Item                                                       | Verified behavior                                                                                                        | Status / note                                                                                   |
 | :--------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------- |
@@ -468,8 +468,8 @@ The notebook `khmer-handwritten-ocr.ipynb` and supporting scripts were inspected
 | Collator (cell 16)                                         | Response-only masking enabled; `ignore_index=-100`; `max_seq_length=2048`; dynamic `resize="max"`                        | Confirmed by output                                                                             |
 | Trainer config (cell 16)                                   | 2 epochs, effective batch 16, lr 2e-4, linear warmup 0.03, fp16, eval every 200 steps                                    | Confirmed by output                                                                             |
 | Training run (cell 18)                                     | 1,578 steps, 3 h 43 min 04 s, peak allocated 5.85 GB, peak reserved 6.75 GB, final eval loss 0.9856                      | Confirmed from notebook output                                                                  |
-| Validation evaluations (cells 18, 20)                      | 8 logged points; val loss falls monotonically 3.3534 -> 0.9856; best is final                                            | Confirmed in `training_summary.json` and `training_log.csv`                                     |
-| Training log (`training_log.csv`, `training_summary.json`) | 157 train rows + 8 eval rows + final summary; `train_loss` 1.1727; FLOPs 3.655e16; one `grad_norm = nan` at step 230     | Newly added artifacts; values match notebook output; nan is isolated                            |
+| Validation evaluations (cells 18, 20)                      | 8 logged points; val loss falls monotonically 3.3534 -> 0.9856; best is final                                            | Confirmed in `artifacts/training/training_summary.json` and `artifacts/training/training_log.csv` |
+| Training log (`artifacts/training/training_log.csv`, `artifacts/training/training_summary.json`) | 157 train rows + 8 eval rows + final summary; `train_loss` 1.1727; FLOPs 3.655e16; one `grad_norm = nan` at step 230     | Newly added artifacts; values match notebook output; nan is isolated                            |
 | Test inference/evaluation in notebook                      | Notebook ends at saving LoRA and writing summary; no test inference or CER/WER cells                                     | Evaluation was done externally on cached predictions; `doc.md` records this                     |
 | Prompt order                                               | Training JSONL: text `OCR:` then image. `inference.py`: image then text `OCR:`                                           | **Mismatch**; align for reproducibility                                                         |
 | Decoding                                                   | `inference.py`: `temperature=1.5`, `min_p=0.1`, `use_cache=False`, `max_new_tokens=512`; no seed/greedy flag             | Stochastic; likely cause of repetition loop; not recorded in CSV                                |
@@ -513,17 +513,17 @@ The notebook `khmer-handwritten-ocr.ipynb` and supporting scripts were inspected
 
 | File                                        | Role                                                                                                                                                |
 | :------------------------------------------ | :-------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `khmer-handwritten-ocr.ipynb`               | End-to-end training notebook: config, JSONL fallback, model load, LoRA, lazy dataset, collator, SFTTrainer, training, learning curves, adapter save |
+| `train/train_khmer-handwritten-ocr.ipynb`    | End-to-end training notebook: config, JSONL fallback, model load, LoRA, lazy dataset, collator, SFTTrainer, training, learning curves, adapter save |
 | `inference.py`                              | Loads the LoRA adapter and runs single-image OCR with the PaddleOCR-VL processor                                                                    |
 | `shared/metrics.py` (repo root)             | Levenshtein distance, CER, WER, CSV evaluation CLI                                                                                                  |
 | `shared/khmer_norm.py` (repo root)          | Khmer syllable reordering and `clean_and_normalize`                                                                                                 |
-| `predictions.csv`                           | 217 cached test predictions (`image_id, gt, prediction`)                                                                                            |
-| `prediction_cer_wer.csv`                    | Per-image scores (`image_id, gt, prediction, cer, wer`)                                                                                             |
-| `test_cer_heatmap.png`                      | Sorted per-image CER heatmap (0-1 color scale)                                                                                                      |
+| `artifacts/evaluation/predictions.csv`       | 217 cached test predictions (`image_id, gt, prediction`)                                                                                            |
+| `artifacts/evaluation/prediction_cer_wer.csv` | Per-image scores (`image_id, gt, prediction, cer, wer`)                                                                                            |
+| `artifacts/evaluation/test_cer_heatmap.png`  | Sorted per-image CER heatmap (0-1 color scale)                                                                                                      |
 | `doc.md`                                    | Evaluation report generated from cached predictions                                                                                                 |
-| `test_evaluation_results.html`              | Interactive HTML table of all 217 test results with embedded images, sortable by CER/WER/image ID (initial order: highest CER first)                |
-| `training_log.csv`                          | Per-step training log (157 train rows, 8 validation rows, final summary) with loss, grad_norm, LR, epoch, eval metrics                              |
-| `training_summary.json`                     | Run configuration, timings, GPU memory, final metrics, and validation history                                                                       |
+| `artifacts/evaluation/test_evaluation_results.html` | Interactive HTML table of all 217 test results with embedded images, sortable by CER/WER/image ID (initial order: highest CER first)            |
+| `artifacts/training/training_log.csv`       | Per-step training log (157 train rows, 8 validation rows, final summary) with loss, grad_norm, LR, epoch, eval metrics                              |
+| `artifacts/training/training_summary.json`  | Run configuration, timings, GPU memory, final metrics, and validation history                                                                       |
 | `../../data/khmer_handwritten_ocr_dataset/` | Dataset CSVs, JSONL files, images, and dataset README                                                                                               |
 
-**Metric recomputation check:** reading `prediction_cer_wer.csv` and averaging the 217 rows reproduces mean CER = 0.113349 and mean WER = 0.320584, matching `doc.md` exactly. Counting rows with CER = 0 gives 52, and counting rows with CER = 1.0 gives exactly 1 (`P-DFBMX6_06`).
+**Metric recomputation check:** reading `artifacts/evaluation/prediction_cer_wer.csv` and averaging the 217 rows reproduces mean CER = 0.113349 and mean WER = 0.320584, matching `doc.md` exactly. Counting rows with CER = 0 gives 52, and counting rows with CER = 1.0 gives exactly 1 (`P-DFBMX6_06`).

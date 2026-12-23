@@ -84,10 +84,10 @@ Recognition time covers RGB conversion and the runtime's preprocessing, encoder,
 - app.py contains the Streamlit interface.
 - config.py contains local artifact paths and device configuration.
 - inference/ contains the registry and model-specific adapters.
-- evaluation/metrics.py wraps the unmodified local KHCWER checkout.
+- Scoring imports the repo-root `shared.metrics` KHCWER evaluator; no local KHCWER checkout or model-specific scorer is used.
 - model_sources.json and utils/model_download.py configure and resolve Hub bundles.
 - models/CRNN + CTC/khmer_ocr.py supplies the CRNN architecture. Local artifact copies are optional in Hub mode.
-- tests/ contains real inference, upstream parity and Streamlit AppTest checks.
+- tests/ contains real inference and Streamlit AppTest checks; shared scorer tests live in the repo-root `shared/tests/`.
 
 ## Windows setup
 
@@ -96,8 +96,6 @@ Use Python 3.11 and activate the existing environment if available. Run the foll
 ```powershell
 conda activate general_env
 python -m pip install -r requirements.txt
-git clone https://github.com/keosaly/KHCWER.git KHCWER
-git -C KHCWER checkout 17e44f03ad14ec34ecb5dc5c0d2abc596dd45ed3
 python -m venv --system-site-packages .venv-netra
 .\.venv-netra\Scripts\python.exe -m pip install -r requirements-netra.txt
 streamlit run app.py
@@ -125,11 +123,11 @@ $env:OCR_DEVICE = 'cpu'
 streamlit run app.py
 ```
 
-On an existing installation, reuse the KHCWER checkout and working environments. Open the local URL printed by Streamlit. Upload a JPEG or PNG and click **Recognize All Models**. Failed or unavailable models appear with their status and reason. Editing ground truth updates all successful predictions' scores without running OCR again. Changing or removing the image clears saved results. A new button click starts a fresh run. Blank ground truth displays N/A.
+On an existing installation, reuse the working environments. Open the local URL printed by Streamlit. Upload a JPEG or PNG and click **Recognize All Models**. Failed or unavailable models appear with their status and reason. Editing ground truth updates all successful predictions' scores without running OCR again. Changing or removing the image clears saved results. A new button click starts a fresh run. Blank ground truth displays N/A.
 
 ## KHCWER
 
-The local checkout is commit `17e44f03ad14ec34ecb5dc5c0d2abc596dd45ed3`. The wrapper calls the original normalizer and scoring functions, with KhmerCut 0.2.0, Levenshtein 0.28.0, RapidFuzz 4.0.1, python-crfsuite 0.9.12 and pandas 3.0.3 as pinned in requirements.txt. The UI sends literal strings directly to the scoring pipeline. Pandas missing-value interpretation applies to CSV inputs upstream and does not apply to text entered in the UI. The app converts the ratios to percent once and rounds display to two decimals. Both empty strings score zero in the upstream functions. The upstream sample CSV uses commas in the header and tabs in the rows. The parity test checks the literal upstream file and also the six rows as a repaired fixture.
+All demo scores come from the repository's single shared scorer, `shared/metrics.py` and `shared/khmer_norm.py` (matching KHCWER commit `17e44f03ad14ec34ecb5dc5c0d2abc596dd45ed3`). The app sends literal ground-truth and prediction strings to `calculate_text_metrics`, converts the returned CER/WER ratios to percent once, and displays two decimals. Both empty strings score zero. No separate per-model or demo scorer remains.
 
 ## Verification and troubleshooting
 
@@ -141,7 +139,7 @@ $env:OCR_DEVICE = 'cpu'
 python -X utf8 -m unittest discover -s tests -v
 ```
 
-Test coverage includes three saved-prediction matches for the fine-tuned CRNN (using NFC for comparison with historical CSV output), real Khmer predictions from Netra and Tesseract, KHCWER CLI parity, and Streamlit AppTest checks for multi-model runs, JPEG and PNG uploads, ground-truth edits, failed models, and unavailable models. The Netra test requires the isolated environment and a downloaded checkpoint or network access. AppTest checks widget and Unicode values through the Python interface. Khmer glyph shaping depends on the browser's installed fonts.
+Test coverage includes three saved-prediction matches for the fine-tuned CRNN (using NFC for comparison with historical CSV output), real Khmer predictions from Netra and Tesseract, and Streamlit AppTest checks for multi-model runs, JPEG and PNG uploads, ground-truth edits, failed models, and unavailable models. Shared scorer and optional upstream parity tests live in `shared/tests/test_metrics.py`. The Netra test requires the isolated environment and a downloaded checkpoint or network access. AppTest checks widget and Unicode values through the Python interface. Khmer glyph shaping depends on the browser's installed fonts.
 
 Use the terminal traceback to investigate a failed inference. Check the repository ID, revision and full remote filename when the registry reports missing artifacts. An offline cache must contain every required file at the configured revision. If CUDA fails, relaunch with OCR_DEVICE set to cpu. A valid input should contain one cropped line and fit the upload limit of 20 MB and 20 megapixels. For Tesseract errors, run `tesseract --list-langs --tessdata-dir <resolved-folder>` with the cached snapshot or local model directory and confirm it lists khm_handwriting.
 

@@ -29,7 +29,7 @@ then three horizontal LSTMs (forward 96, backward 96, forward 384) and the outpu
 | Validation (gold)                |    194 |
 | Test (gold)                      |    217 |
 
-`prepare_data.py` turns each CSV row into a `.png` image and a `.gt.txt` label, the format `tesstrain` needs.
+`train/prepare_data.py` turns each CSV row into a `.png` image and a `.gt.txt` label, the format `tesstrain` needs.
 It replaces characters that break `make` in file names with `_`, converts JPG to PNG, and skips empty labels
 and images under 20 px high, leaving about 12,600 training lines.
 
@@ -105,4 +105,4 @@ model 32.4%, a 59.5% relative reduction. 213 of 217 lines improved, 1 got worse 
 
 1. Install Tesseract 5, GNU make and wget (`brew install tesseract make wget`).
 2. Clone `tesstrain` and download `khm.traineddata` from `tessdata_best`.
-3. Run `tesseract_khmer_finetune.ipynb` from top to bottom.
+3. Run `train/train_tesseract_khmer_finetune.ipynb` from top to bottom.

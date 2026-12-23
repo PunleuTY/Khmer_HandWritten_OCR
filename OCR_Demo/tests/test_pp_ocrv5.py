@@ -6,7 +6,8 @@ import unittest
 import cv2
 import numpy as np
 
-from evaluation.metrics import calculate_metrics
+from config import ROOT
+from shared.metrics import calculate_text_metrics
 from inference.pp_ocrv5 import load_model, predict, prepare
 from inference.pp_ocrv5_decoder import CharacterLM, candidates, rerank, words
 
@@ -59,4 +60,4 @@ class Stage10Tests(unittest.TestCase):
         self.assertTrue(any("\u1780" <= char <= "\u17ff" for char in text))
         self.assertIn("184", logs.output[0])
         self.assertIn("96, 2", logs.output[0])
-        print(row["image"], repr(text), calculate_metrics(row["text"], text), logs.output[0])
+        print(row["image"], repr(text), calculate_text_metrics(row["text"], text), logs.output[0])

@@ -21,7 +21,7 @@ Full fine-tuning of NetraOCR, a 19.2M-parameter Khmer and English text-line reco
 - Inference cost is unchanged: 63–68 ms per line on a laptop CPU for all three models.
 - All numbers use the team's shared KHCWER evaluator (`shared.metrics`), the same as the other models in the repository.
 
-The submitted predictions are those of **NetraOCR-FT, gold + public**: `predictions.csv` and `prediction_cer_wer.csv`.
+The submitted predictions are those of **NetraOCR-FT, gold + public**: `artifacts/evaluation/predictions.csv` and `artifacts/evaluation/prediction_cer_wer.csv`.
 
 ---
 
@@ -118,7 +118,7 @@ Epochs and patience are scaled to dataset size: one `ft_all` epoch is about 8× 
 | Software             | Python 3.13, torch 2.11 (training); torch 2.16 (ONNX export)                       |
 | Seeds                | ft_gold 3975241686, ft_all 70716453                                                |
 
-Full settings: `artifacts/training_summary.json`.
+Full settings: `artifacts/training/training_summary.json`.
 
 ---
 
@@ -129,11 +129,11 @@ Full settings: `artifacts/training_summary.json`.
 | `netra_ft_gold` | 18 (early stop) |         13 |                      13.67% |   14.6 min |          4.6 GB |
 | `netra_ft_all`  |      10 (limit) |          7 |                      12.60% |   35.8 min |          5.1 GB |
 
-![Validation CER per epoch](artifacts/learning_curves.png)
+![Validation CER per epoch](artifacts/training/learning_curves.png)
 
 - Both runs start from 52.82% validation CER (the published model) and halve it in the first epoch.
 - `ft_all` has one unstable epoch (epoch 3: 23.99%) before settling.
-- Per-epoch logs: `artifacts/training_log_ft_gold.csv`, `artifacts/training_log_ft_all.csv`.
+- Per-epoch logs: `artifacts/training/training_log_ft_gold.csv`, `artifacts/training/training_log_ft_all.csv`.
 
 ---
 
@@ -285,14 +285,14 @@ Full fine-tuning turns NetraOCR into a usable Khmer handwriting recognizer: test
 
 | File                                                                                    | Content                                                              |
 | :-------------------------------------------------------------------------------------- | :------------------------------------------------------------------- |
-| `predictions.csv`                                                                       | `image_id, gt, prediction` for the 217 test lines (FT gold + public) |
-| `prediction_cer_wer.csv`                                                                | + per-line `cer`, `wer` (KHCWER)                                     |
-| `artifacts/prediction_cer_wer_zeroshot.csv`, `artifacts/prediction_cer_wer_ft_gold.csv` | Same, for the baseline and the gold-only model                       |
-| `artifacts/results_comparison.md` / `.csv`                                              | Three-model comparison table                                         |
-| `artifacts/metrics_<model>.json`                                                        | Overall, 95% CI, unseen-text, by script and by legibility            |
-| `artifacts/training_log_ft_gold.csv`, `artifacts/training_log_ft_all.csv`               | Loss and validation CER per epoch                                    |
-| `artifacts/training_summary.json`                                                       | Settings, versions, seeds, training time, peak GPU memory            |
-| `artifacts/learning_curves.png`                                                         | Validation CER per epoch                                             |
+| `artifacts/evaluation/predictions.csv`                                                                | `image_id, gt, prediction` for the 217 test lines (FT gold + public) |
+| `artifacts/evaluation/prediction_cer_wer.csv`                                                         | + per-line `cer`, `wer` (KHCWER)                                     |
+| `artifacts/evaluation/prediction_cer_wer_zeroshot.csv`, `artifacts/evaluation/prediction_cer_wer_ft_gold.csv` | Same, for the baseline and the gold-only model                |
+| `artifacts/evaluation/results_comparison.md` / `.csv`                                                 | Three-model comparison table                                         |
+| `artifacts/evaluation/metrics_<model>.json`                                                           | Overall, 95% CI, unseen-text, by script and by legibility            |
+| `artifacts/training/training_log_ft_gold.csv`, `artifacts/training/training_log_ft_all.csv`             | Loss and validation CER per epoch                                    |
+| `artifacts/training/training_summary.json`                                                            | Settings, versions, seeds, training time, peak GPU memory            |
+| `artifacts/training/learning_curves.png`                                                              | Validation CER per epoch                                             |
 | `shared/metrics.py`, `shared/khmer_norm.py` (repo root)                                 | Team's KHCWER scorer                                                 |
 
 Re-score any predictions file:
@@ -303,7 +303,7 @@ python -m shared.metrics --help
 
 ## References
 
-1. Netra-Lab. _A Squeeze-and-Excitation Transformer Network for Khmer Optical Character Recognition_ (paper in the Netra-OCR repository, `docs/paper/`).
+1. Netra-Lab. _A Squeeze-and-Excitation Transformer Network for Khmer Optical Character Recognition_ (paper in the Netra-OCR repository documentation).
 2. Netra-Lab. Netra-OCR model (MIT), https://huggingface.co/Netra-Lab/Netra-OCR; code https://github.com/netra-ai-lab/Netra-OCR (commit `5170c7e`).
 3. keosaly. KHCWER, https://github.com/keosaly/KHCWER (commit `17e44f0`).
 4. LaySopanha/Khmer-Handwritten-Dataset; SoyVitou/khmer-handwritten-dataset-4.2k; Thareah/khmer-handwriting.

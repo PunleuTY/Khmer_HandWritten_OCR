@@ -14,14 +14,12 @@ from pretrained.khmer_ocr import CRNN, greedy
 
 ROOT = Path(__file__).resolve().parent
 
-HF_REPO_ID = "YOUR_USERNAME/khmer-handwritten-crnn-ctc-fine-tune"
+HF_REPO_ID = "Sitharath/khmer-handwritten-crnn-ctc-fine-tune"
 CHECKPOINT_NAME = "crnn-ctc-ft.pth"
 MODEL_FILES = (CHECKPOINT_NAME, "config.json", "vocab.txt")
 
 def resolve_model(model_dir=None, repo_id=HF_REPO_ID, revision="main"):
     if model_dir is None:
-        if repo_id.startswith("YOUR_USERNAME/"):
-            raise ValueError("Pass --repo-id for a published repository or --model-dir for offline use.")
         from huggingface_hub import snapshot_download
         model_dir = snapshot_download(repo_id=repo_id, revision=revision, allow_patterns=list(MODEL_FILES))
     directory = Path(model_dir).expanduser().resolve()

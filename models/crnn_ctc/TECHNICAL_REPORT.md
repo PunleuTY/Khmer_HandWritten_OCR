@@ -14,7 +14,7 @@ A CNN feature extractor feeds a two-layer bidirectional LSTM and a linear CTC cl
 
 ## 4. Dataset overview and splits
 
-The line-image dataset has 12,614 train, 194 validation and 217 test rows. The latter two use the internal gold set. The training audit retained 12,611 lines after one blank annotation and two infeasible CTC alignments. See the [dataset provenance](dataset_provenance.md).
+The line-image dataset has 12,614 train, 194 validation and 217 test rows. The latter two use the internal gold set. The training audit retained 12,611 lines after one blank annotation and two infeasible CTC alignments. See the [dataset provenance](../../docs/DATASET.md).
 
 ## 5. Image and text preprocessing
 
@@ -82,4 +82,4 @@ The test set contains two mixed lines and zero Latin-only or Other lines, so per
 
 - [Original architecture and checkpoint](https://huggingface.co/mengheang/khmer-handwritten-ocr)
 - [KHCWER source](https://github.com/keosaly/KHCWER/tree/17e44f03ad14ec34ecb5dc5c0d2abc596dd45ed3)
-- [Dataset provenance](dataset_provenance.md)
+- [Dataset provenance](../../docs/DATASET.md)

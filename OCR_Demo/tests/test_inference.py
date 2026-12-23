@@ -7,7 +7,7 @@ import unittest
 from PIL import Image
 
 from config import ROOT
-from evaluation.metrics import calculate_metrics
+from shared.metrics import calculate_text_metrics
 from inference.registry import MODELS_BY_ID
 
 PROJECT = ROOT.parent / "khmer-handwritten-ocr"
@@ -31,7 +31,7 @@ class InferenceTests(unittest.TestCase):
                     self.assertGreaterEqual(result.recognition_seconds, 0)
                     text = result.text
                     self.assertEqual(unicodedata.normalize("NFC", text), row["predicted_text"])
-                    self.assertEqual(set(calculate_metrics(row["ground_truth"], text)), {"cer", "wer"})
+                    self.assertEqual(len(calculate_text_metrics(row["ground_truth"], text)), 2)
 
     def test_netra_real_prediction(self):
         entry = MODELS_BY_ID["baseline"]
@@ -48,7 +48,7 @@ class InferenceTests(unittest.TestCase):
             worker.close()
         self.assertFalse(worker.alive)
         self.assertTrue(any("\u1780" <= char <= "\u17ff" for char in text))
-        self.assertEqual(set(calculate_metrics(row["ground_truth"], text)), {"cer", "wer"})
+        self.assertEqual(len(calculate_text_metrics(row["ground_truth"], text)), 2)
 
     def test_tesseract_real_prediction(self):
         entry = MODELS_BY_ID["tesseract"]
@@ -66,7 +66,7 @@ class InferenceTests(unittest.TestCase):
             if close:
                 close()
         self.assertTrue(any("\u1780" <= char <= "\u17ff" for char in text))
-        self.assertEqual(set(calculate_metrics(row["ground_truth"], text)), {"cer", "wer"})
+        self.assertEqual(len(calculate_text_metrics(row["ground_truth"], text)), 2)
 
     def test_unavailable_and_missing(self):
         missing_bundle = replace(MODELS_BY_ID["netra_ft"], directory=Path("missing-netra-bundle"))
