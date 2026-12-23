@@ -29,7 +29,7 @@ Full write-up: [`technical_report.md`](technical_report.md).
 | `artifacts/metrics_tesseract_ft.json` | KHCWER summary: CER, 95% CI, WER, exact match, speed |
 | `artifacts/summary.json` | Training settings and earlier results |
 | `artifacts/cer_heatmap_finetuned_vertical.png` | Per-line test CER heatmap (fine-tuned model) |
-| `utils/` | Team scorer (KHCWER): `find_cer_wer.py`, `khmer_norm.py` |
+| `shared/` (repo root) | Shared KHCWER scorer: `metrics.py`, `khmer_norm.py` |
 | `requirements.txt` | Python dependencies for scoring |
 
 The model is also on Hugging Face: https://huggingface.co/seaklang/Tesseract

@@ -30,7 +30,7 @@ Netra-OCR 1.1.0 used recognition-only AR decoding with beam width 3. The officia
 
 ## 8. KHCWER evaluation
 
-Scoring follows [KHCWER](https://github.com/keosaly/KHCWER/tree/17e44f03ad14ec34ecb5dc5c0d2abc596dd45ed3) with its CSV parsing, repeated Khmer normalization and KhmerCut segmentation. Overall and per-script values are arithmetic means of unrounded per-line ratios, converted to percentages once. S/D/I counts are supplementary minimum-edit alignments.
+Scoring uses the shared `shared.metrics` evaluator (repo root), which matches [KHCWER](https://github.com/keosaly/KHCWER/tree/17e44f03ad14ec34ecb5dc5c0d2abc596dd45ed3) with its CSV parsing, repeated Khmer normalization and KhmerCut segmentation. Overall and per-script values are arithmetic means of unrounded per-line ratios, converted to percentages once. S/D/I counts are supplementary minimum-edit alignments.
 
 ## 9. Overall results
 
@@ -47,7 +47,7 @@ Scoring follows [KHCWER](https://github.com/keosaly/KHCWER/tree/17e44f03ad14ec34
 
 ## 11. Error analysis
 
-Character errors included 2,147 substitutions, 500 deletions and 624 insertions. Word errors included 824 substitutions, 113 deletions and 274 insertions. Per-line counts, high-error examples and plots are available through the notebook and artifacts.
+Character errors included 2,147 substitutions, 500 deletions and 624 insertions. Word errors included 824 substitutions, 113 deletions and 274 insertions. Per-line counts, high-error examples and plots are available through the notebook and `artifacts/evaluation_details.csv`.
 
 ## 12. Limitations
 

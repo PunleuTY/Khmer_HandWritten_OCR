@@ -27,7 +27,7 @@ Full write-up: [`technical_report.md`](technical_report.md).
 | `netra-finetune-kaggle.ipynb` | Training + ONNX export + evaluation, end to end (Kaggle, GPU T4) |
 | `inference.py` | `run_ocr(image_path, model="ft_all")` → text |
 | `artifacts/` | Comparison table, metrics JSON (CI, unseen text, legibility), training logs and summary, learning curves, baseline / gold-only predictions |
-| `utils/` | Team scorer (KHCWER): `find_cer_wer.py`, `khmer_norm.py` |
+| `shared/` (repo root) | Shared KHCWER scorer: `metrics.py`, `khmer_norm.py` |
 | `requirements.txt` | Runtime dependencies |
 
 ## Usage
@@ -53,7 +53,7 @@ run_ocr("line.png", model="baseline")  # published NetraOCR (downloads on first 
 python models/netra/inference.py line.png --model ft_gold
 ```
 
-Re-score a predictions file with the team scorer: see `utils/find_cer_wer.py`.
+Re-score a predictions file with the shared scorer: run `python -m shared.metrics input.csv --output output_cer_wer.csv` from the repository root (see `shared/metrics.py`).
 
 ## Reproduce training
 

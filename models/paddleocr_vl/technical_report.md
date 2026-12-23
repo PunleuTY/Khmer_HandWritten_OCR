@@ -9,7 +9,7 @@
 - **Dataset:** `data/khmer_handwritten_ocr_dataset` (13,025 line images; train 12,614 / val 194 / test 217)
 - **Held-out test set:** 217 line images from 51 pages and 6 writers (writer-independent gold split)
 - **Test result:** **11.33% mean CER**, **8.33% median CER**, **32.06% mean WER**, **23.96% (52/217) exact match**
-- **Primary artifacts:** `khmer-handwritten-ocr.ipynb`, `inference.py`, `utils/find_cer_wer.py`, `utils/khmer_norm.py`, `predictions.csv`, `prediction_cer_wer.csv`, `test_cer_heatmap.png`, `doc.md`, `test_evaluation_results.html`
+- **Primary artifacts:** `khmer-handwritten-ocr.ipynb`, `inference.py`, repo-level `shared/metrics.py` and `shared/khmer_norm.py`, `predictions.csv`, `prediction_cer_wer.csv`, `test_cer_heatmap.png`, `doc.md`, `test_evaluation_results.html`
 
 ---
 
@@ -248,7 +248,7 @@ The repository inference script (`inference.py`) implements:
 
 ## 6. Evaluation Methodology
 
-The evaluation helper is implemented in `utils/find_cer_wer.py` and `utils/khmer_norm.py`. The report in `doc.md` is generated from the cached predictions (`predictions.csv`) and the test JSONL references.
+The evaluation helper is implemented in the shared evaluator `shared/metrics.py` and `shared/khmer_norm.py` (repo root). The report in `doc.md` is generated from the cached predictions (`predictions.csv`) and the test JSONL references.
 
 ### 6.1 Text normalization
 
@@ -473,7 +473,7 @@ The notebook `khmer-handwritten-ocr.ipynb` and supporting scripts were inspected
 | Test inference/evaluation in notebook                      | Notebook ends at saving LoRA and writing summary; no test inference or CER/WER cells                                     | Evaluation was done externally on cached predictions; `doc.md` records this                     |
 | Prompt order                                               | Training JSONL: text `OCR:` then image. `inference.py`: image then text `OCR:`                                           | **Mismatch**; align for reproducibility                                                         |
 | Decoding                                                   | `inference.py`: `temperature=1.5`, `min_p=0.1`, `use_cache=False`, `max_new_tokens=512`; no seed/greedy flag             | Stochastic; likely cause of repetition loop; not recorded in CSV                                |
-| CER/WER code (`utils/find_cer_wer.py`)                     | Normalizes then Levenshtein; CER over code points; WER over `khmercut` tokens; max-length denominator; macro aggregation | Matches `doc.md`; verified against recomputed CSV values (mean CER 0.113349, mean WER 0.320584) |
+| CER/WER code (`shared/metrics.py`, repo root)              | Normalizes then Levenshtein; CER over code points; WER over `khmercut` tokens; max-length denominator; macro aggregation | Matches `doc.md`; verified against recomputed CSV values (mean CER 0.113349, mean WER 0.320584) |
 | Predictions CSV columns                                    | `image_id, gt, prediction`; 217 rows                                                                                     | Complete                                                                                        |
 | Per-image metrics CSV                                      | `image_id, gt, prediction, cer, wer`; 217 rows; sorted analysis reproducible                                             | Complete; highest CER = 1.0 exactly once                                                        |
 
@@ -515,8 +515,8 @@ The notebook `khmer-handwritten-ocr.ipynb` and supporting scripts were inspected
 | :------------------------------------------ | :-------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `khmer-handwritten-ocr.ipynb`               | End-to-end training notebook: config, JSONL fallback, model load, LoRA, lazy dataset, collator, SFTTrainer, training, learning curves, adapter save |
 | `inference.py`                              | Loads the LoRA adapter and runs single-image OCR with the PaddleOCR-VL processor                                                                    |
-| `utils/find_cer_wer.py`                     | Levenshtein distance, CER, WER, CSV evaluation CLI                                                                                                  |
-| `utils/khmer_norm.py`                       | Khmer syllable reordering and `clean_and_normalize`                                                                                                 |
+| `shared/metrics.py` (repo root)             | Levenshtein distance, CER, WER, CSV evaluation CLI                                                                                                  |
+| `shared/khmer_norm.py` (repo root)          | Khmer syllable reordering and `clean_and_normalize`                                                                                                 |
 | `predictions.csv`                           | 217 cached test predictions (`image_id, gt, prediction`)                                                                                            |
 | `prediction_cer_wer.csv`                    | Per-image scores (`image_id, gt, prediction, cer, wer`)                                                                                             |
 | `test_cer_heatmap.png`                      | Sorted per-image CER heatmap (0-1 color scale)                                                                                                      |

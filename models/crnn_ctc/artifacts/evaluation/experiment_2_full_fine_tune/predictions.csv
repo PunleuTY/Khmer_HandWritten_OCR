@@ -1,218 +1,218 @@
-line_id,image,source,script,ground_truth,predicted_text,cer,wer,character_substitutions,character_deletions,character_insertions,word_substitutions,word_deletions,word_insertions
-images/test/P-3282VT_03.png,images/test/P-3282VT_03.png,khmer_hw_ocr_v1.0_gold,Khmer,ព្រះរាមសុខចិត្តចុះចាញ់ ហើយព្រមចាកចេញពីនគរព្រោះតែមិន,ព្រះរាមសុបចិត្តចុះ ចាញ់ ហើយព្រមចាកចេញពីនគរព្រោះតែមិន,2.0,9.090909090909092,1,0,0,1,0,0
-images/test/P-3282VT_05.png,images/test/P-3282VT_05.png,khmer_hw_ocr_v1.0_gold,Khmer,ពីនេះទៅទៀត ព្រះរាមក៏ធ្លាប់បរាជ័យក្រោមថ្វីដៃរបស់ក្រុង,ពីនេះពៅរៀត ព្រះ ភាមក៏ ឆ្លាប់បរាជ័យចកោមថ្វាដរបស់ក្រុង,17.647058823529413,53.84615384615385,5,3,1,6,1,0
-images/test/P-3282VT_06.png,images/test/P-3282VT_06.png,khmer_hw_ocr_v1.0_gold,Khmer,រាពណ៍ផងដែរ នៅពេលដែលព្រះអង្គចាញ់បោកក្រុងរាពណ៍,ភពណ៍ផង់ដែលនៅពេលដែលព្រះអង្គចាញ់បោក(តុងរុពណ៍,18.6046511627907,54.54545454545454,5,2,1,4,0,2
-images/test/P-3282VT_11.png,images/test/P-3282VT_11.png,khmer_hw_ocr_v1.0_gold,Khmer,ពេលដែលបាត់នាងសីតា ព្រះរាមរកនាងសីតាពុំឃើញ ក៏យំ,ពេលដែលបាត់នាងសីតាពះរាមរកនាង សីតាពុំដើញ ក៏យ៏,9.30232558139535,28.57142857142857,2,2,0,3,0,1
-images/test/P-3282VT_13.png,images/test/P-3282VT_13.png,khmer_hw_ocr_v1.0_gold,Khmer,គឺព្រះរាមក៏ទទួលបានភាពបរាជ័យលើសេចក្តីស្នេហារបស់ខ្លួន,គឺព្រះកមក៏ទទួលបានភាពបរាជ័យលើសេចក្តី ស្នេហារបេស់ខ្លួន,5.88235294117647,27.27272727272727,1,1,1,2,0,1
-images/test/P-3282VT_14.png,images/test/P-3282VT_14.png,khmer_hw_ocr_v1.0_gold,Khmer,សារជាថ្មីម្តងទៀត ពោលគឺនៅពេលដែលព្រះរាមមានការគិត,សាដៅ្មីម្តងទៀតពោលគឺនៅពេលដែលព្រះរាមមានការគិត,11.11111111111111,10.0,1,3,1,1,0,0
-images/test/P-3282VT_22.png,images/test/P-3282VT_22.png,khmer_hw_ocr_v1.0_gold,Khmer,មើលមុននេះបន្តិច ព្រះរាមក៏ធ្លាប់ត្រូវបានចាញ់ប្រៀបលើកូន,មើលមូននេះបន្ថិច ពរះរាមក៏ឆ្លាប់តរូវបានចូញ់ប្រៀបលើកូន,11.538461538461538,60.0,4,2,0,6,0,3
-images/test/P-3WTCWW_00.png,images/test/P-3WTCWW_00.png,khmer_hw_ocr_v1.0_gold,Khmer,ឆ្នាំមុន។ ស័កនេះ មាន 3 សម័យកាល គឺកាល,ឆ្នាំមុន។ ស័កនេះមាន3សាម័យកាលគឺ កាល,3.125,11.11111111111111,0,0,1,1,0,0
-images/test/P-3WTCWW_01.png,images/test/P-3WTCWW_01.png,khmer_hw_ocr_v1.0_gold,Khmer,+ កាលសម័យក្រេតាសេ (65 - 136 លានឆ្នាំ),+ កាល សម័យក្រោតាសេ ( ទេ-34លោះឆ្នាំ),21.875,54.54545454545454,6,1,0,3,0,3
-images/test/P-3WTCWW_04.png,images/test/P-3WTCWW_04.png,khmer_hw_ocr_v1.0_gold,Khmer,1.3. ស័កប៉ាឡេអូសូអ៊ិច,13 សឹកប៉ាឡេអូសូអ៊ិច,15.0,50.0,1,2,0,2,0,0
-images/test/P-3WTCWW_09.png,images/test/P-3WTCWW_09.png,khmer_hw_ocr_v1.0_gold,Khmer,+ កាលសម័យពែមីញាង (225 - 280 លានឆ្នាំ),+ កាលសម័យពែមីញាង (125. 220 លានឆ្នាំ),9.375,20.0,3,0,0,1,0,1
-images/test/P-3WTCWW_10.png,images/test/P-3WTCWW_10.png,khmer_hw_ocr_v1.0_gold,Khmer,+ កាបូនីផែ (280 - 345 លានឆ្នាំ),+ កាបូនីផៃ (220-545លានន្នាំ),15.384615384615385,42.857142857142854,4,0,0,3,0,0
-images/test/P-3WTCWW_11.png,images/test/P-3WTCWW_11.png,khmer_hw_ocr_v1.0_gold,Khmer,+ ដេវ៉ូញាង (345 - 395 លានឆ្នាំ),+ ដេវ៉ូញង (34S- 395លានធ្នាំ),11.538461538461538,50.0,2,1,0,3,0,0
-images/test/P-3WTCWW_12.png,images/test/P-3WTCWW_12.png,khmer_hw_ocr_v1.0_gold,Khmer,+ ស៊ីលុយរ្យាង (395 - 430 លានឆ្នាំ),+ ស៊ីលីយរ្យាង (595- 430លានឆ្លាំ),10.344827586206897,50.0,3,0,0,3,1,0
-images/test/P-3WTCWW_14.png,images/test/P-3WTCWW_14.png,khmer_hw_ocr_v1.0_gold,Khmer,+ កំប្រ៊ីយាង (500 - 570 លានឆ្នាំ)។,+កំ ប្រីយាង (505>0 6កSឆ្នំ)។,27.586206896551722,57.14285714285714,4,4,0,4,0,0
-images/test/P-3WTCWW_15.png,images/test/P-3WTCWW_15.png,khmer_hw_ocr_v1.0_gold,Khmer,1.4. បុរេកំប្រ៊ីយៀង,"1.4, បុរកំម្រីយៀង",22.22222222222222,100.0,2,2,0,2,0,2
-images/test/P-3WTCWW_17.png,images/test/P-3WTCWW_17.png,khmer_hw_ocr_v1.0_gold,Khmer,អ្វីខ្លះ?,អីខ្លះ?,22.22222222222222,33.33333333333333,0,2,0,1,0,0
-images/test/P-4LL7FQ_01.png,images/test/P-4LL7FQ_01.png,khmer_hw_ocr_v1.0_gold,Khmer,រំលឹកបញ្ញត្តិ,រំលឹកបញ្ញាតិ,23.076923076923077,50.0,0,2,1,1,0,0
-images/test/P-4LL7FQ_05.png,images/test/P-4LL7FQ_05.png,khmer_hw_ocr_v1.0_gold,Khmer,អក្សរសិល្ប៍នេះតែងលើកយកអច្ឆរិយបុគ្គល ទេវត,អក្សរសិស្បនេះតែងលើកយកអចចរិយបុគ្គលទត,15.384615384615385,44.44444444444444,2,4,0,3,0,1
-images/test/P-4LL7FQ_12.png,images/test/P-4LL7FQ_12.png,khmer_hw_ocr_v1.0_gold,Khmer,2. លក្ខណៈសម្គាល់រឿងបែបពុទ្ធនិយម,១. លក្ខលៈសម្គាល់រឿងបែបពុទ្ធនិយម,6.666666666666667,28.57142857142857,2,0,0,2,0,0
-images/test/P-4LL7FQ_13.png,images/test/P-4LL7FQ_13.png,khmer_hw_ocr_v1.0_gold,Khmer,អក្សរសិល្ប៍បែបពុទ្ធនិយម សម្គាល់អត្ថបទអក្សរ,អក្សរសិល្ប៍បែបពុទ្ធនិយមសគ្គាល់រត្ថបទររក្សរ,9.523809523809524,50.0,3,0,1,3,0,1
-images/test/P-4LL7FQ_14.png,images/test/P-4LL7FQ_14.png,khmer_hw_ocr_v1.0_gold,Khmer,សិល្ប៍ណាដែលមានទំនាក់ទំនងទៅនឹងលទ្ធិពុទ្ធសាសនា,សិល្ប៏ណាដែលមានទំនាក់ទំនងទៅនឹងល្ធិពុទ្ធសាលដា,9.090909090909092,44.44444444444444,3,1,0,3,0,1
-images/test/P-4LL7FQ_15.png,images/test/P-4LL7FQ_15.png,khmer_hw_ocr_v1.0_gold,Khmer,គឺលើកយកសកម្មភាពពោធិសត្វក្នុងការកសាងបារមី ឬ,គឺលើកយកសាកម្មភានពេធិសត្វក្នុងការកសាទបារមី ឬ,9.523809523809524,40.0,3,0,1,3,0,1
-images/test/P-4YRXTA_08.png,images/test/P-4YRXTA_08.png,khmer_hw_ocr_v1.0_gold,Khmer,គេទទួលស្គាល់លើកដំបូង?,គេទទួលស្គាល់លើក ដំបូង?បលម,12.5,16.666666666666664,0,0,3,0,0,1
-images/test/P-6LFUFZ_00.png,images/test/P-6LFUFZ_00.png,khmer_hw_ocr_v1.0_gold,Khmer,ចម្លើយ,ចម្លើយ,0.0,0.0,0,0,0,0,0,0
-images/test/P-6LFUFZ_12.png,images/test/P-6LFUFZ_12.png,khmer_hw_ocr_v1.0_gold,Khmer,2. កំណត់ពីប្រភេទនៃសព្វនាមនីមួយៗក្នុងល្បះខាងក្រោម៖,2 កំណត់ពីប្រភេទនៃសព្វនាមដីមួយៗក្នុងល្បះខាងក្រោម៖,4.166666666666666,33.33333333333333,1,1,0,2,1,1
-images/test/P-6LFUFZ_13.png,images/test/P-6LFUFZ_13.png,khmer_hw_ocr_v1.0_gold,Khmer,ក. សំជាសិស្សដែលគេស្រឡាញ់ចូលចិត្តជាងគេ។,ត.សំជាសិស្សដែលគេស្រឡាញចូលចិត្តជាងគេ។,5.405405405405405,27.27272727272727,1,1,0,2,1,0
-images/test/P-775DNU_04.png,images/test/P-775DNU_04.png,khmer_hw_ocr_v1.0_gold,Khmer,ជំនឿ សាសនា ទំនៀមទម្លាប់ប្រពៃណី សិល្បៈ ភាសាអក្សរ,ជីរន្សឺសាសនា ទំនៀមទម្លាប់ប្រពៃណើ សិល្បះភាសាអក្ស,17.77777777777778,66.66666666666666,4,1,3,4,0,2
-images/test/P-775DNU_06.png,images/test/P-775DNU_06.png,khmer_hw_ocr_v1.0_gold,Khmer,សំដៅដល់ការទ្រទ្រង់ស្មារតីជាតិដូចជា ការជួយរក្សាឱ្យ,សំដៅដល់ការទ្រទ្រង់ស្មារតីជាតិដូចជាការជួយរក្សាឱ្យ,0.0,0.0,0,0,0,0,0,0
-images/test/P-775DNU_09.png,images/test/P-775DNU_09.png,khmer_hw_ocr_v1.0_gold,Khmer,មនុស្សមកចោទ និងបកស្រាយតាមសិល្ប៍វិធីរបស់អ្នកនិពន្ធ,មនុស្សមកចោទ និងបកស្រាយតាមសិល្ប៍វិធីរបស់អ្នកនិចន្ទ,4.166666666666666,20.0,2,0,0,1,0,1
-images/test/P-775DNU_10.png,images/test/P-775DNU_10.png,khmer_hw_ocr_v1.0_gold,Khmer,មានលក្ខណៈពិសេសរបស់ជាតិ ផ្អែកលើស្មារតីជាតិនិយមក្នុង,មានលក្ខណៈពិសេសរបស់ជាតិ ផ្អែកលើស្ារតីជាតិនិយមក្នុង,2.0408163265306123,10.0,0,1,0,1,0,0
-images/test/P-775DNU_12.png,images/test/P-775DNU_12.png,khmer_hw_ocr_v1.0_gold,Khmer,តាមការសង្កេតទៅលើទស្សនៈរបស់ប្រធានដែលពោ,តាមការសង្កែតទៅលើទស្សនះរបស់ប្រធានដែលពោ,5.405405405405405,22.22222222222222,2,0,0,2,0,0
-images/test/P-775DNU_18.png,images/test/P-775DNU_18.png,khmer_hw_ocr_v1.0_gold,Khmer,ជាក់ស្តែងបើយើងក្រឡេកមើលក្នុងស្នាដៃអក្សរសិល្ប៍,ជាក់ស្តែងរបើរយើងក្រឡេកុមីលក្នុងស្នាដៃអក្សរសិល្ប៍,8.333333333333332,37.5,1,0,3,3,0,0
-images/test/P-82C8QC_01.png,images/test/P-82C8QC_01.png,khmer_hw_ocr_v1.0_gold,Khmer,ព្រោះអ្វី?,ព្រោះអ្វី,10.0,33.33333333333333,0,1,0,0,1,0
-images/test/P-82C8QC_11.png,images/test/P-82C8QC_11.png,khmer_hw_ocr_v1.0_gold,Khmer,ចម្លើយ,ចម្លើយ,0.0,0.0,0,0,0,0,0,0
-images/test/P-82C8QC_18.png,images/test/P-82C8QC_18.png,khmer_hw_ocr_v1.0_gold,Khmer,- សរសៃប៉ូល,-សររសប៉ូស,33.33333333333333,66.66666666666666,1,1,1,2,0,0
-images/test/P-82C8QC_20.png,images/test/P-82C8QC_20.png,khmer_hw_ocr_v1.0_gold,Khmer,ភ្ជាប់,ភ្ជាប់,0.0,0.0,0,0,0,0,0,0
-images/test/P-9BF5KS_00.png,images/test/P-9BF5KS_00.png,khmer_hw_ocr_v1.0_gold,Khmer,ចម្លើយ,ចម្លើយ,0.0,0.0,0,0,0,0,0,0
-images/test/P-9BF5KS_12.png,images/test/P-9BF5KS_12.png,khmer_hw_ocr_v1.0_gold,Khmer,ដោយអង្គម្ចាស់វឌ្ឍឆាយាវង្ស,ដោយអង្គច្ចាស់វឌ្ឍឆាយាវង្ស,4.0,40.0,1,0,0,1,0,1
-images/test/P-9BF5KS_13.png,images/test/P-9BF5KS_13.png,khmer_hw_ocr_v1.0_gold,Khmer,ដែលត្រូវបានបោះពុម្ពផ្សាយវិជ្ជាស្ថាន,ដែលត្រូវបាចញោះពុម្ភផ្សាយវិជ្ជាស្ថាន,8.571428571428571,42.857142857142854,3,0,0,2,0,1
-images/test/P-9BF5KS_19.png,images/test/P-9BF5KS_19.png,khmer_hw_ocr_v1.0_gold,Khmer,និងពិធីរៀបការដែលប្រារព្ធឡើងនៅ,និងពិធីលៀបការដែលប្រានព្ធឡើងនៅ,6.896551724137931,44.44444444444444,2,0,0,2,0,2
-images/test/P-ATPHCU_19.png,images/test/P-ATPHCU_19.png,khmer_hw_ocr_v1.0_gold,Khmer,និយាយកាន់ជើងមតិទី2 នេះឱ្យខ្លាំងក្លា ដោយឆ្លើយប្រ,និយាយកាន់ជើងមតិទី2 នេះឪ្យខ្លាំងក្លាដោយឆ្លើយប្រ,2.2222222222222223,10.0,1,0,0,1,0,0
-images/test/P-BQKUX6_01.png,images/test/P-BQKUX6_01.png,khmer_hw_ocr_v1.0_gold,Khmer,ចិត្តអាក្រក់ពិសពុល។,ចិត្តអាក្រក់ពិសពុល។,0.0,0.0,0,0,0,0,0,0
-images/test/P-CA4JWV_00.png,images/test/P-CA4JWV_00.png,khmer_hw_ocr_v1.0_gold,Khmer,ពិធីបុណ្យផ្សេងៗ,ពម្ពិធ្បុស្ស) ផ្យេងៗ,42.10526315789473,80.0,4,0,4,3,0,1
-images/test/P-D9ULX2_03.png,images/test/P-D9ULX2_03.png,khmer_hw_ocr_v1.0_gold,Khmer,ចម្លើយ,ចម្លើយ,0.0,0.0,0,0,0,0,0,0
-images/test/P-D9ULX2_11.png,images/test/P-D9ULX2_11.png,khmer_hw_ocr_v1.0_gold,Khmer,ព្រះកាលដែលព្រះពោធិសត្វយោនយកកំណើតជាព្រះតេ,ព្រះកាលដែលព្រះពោធិសត្វយោនយកកំណើតជាព្រលេ,5.0,12.5,1,1,0,1,0,0
-images/test/P-D9ULX2_16.png,images/test/P-D9ULX2_16.png,khmer_hw_ocr_v1.0_gold,Khmer,ការតាំងចិត្តយ៉ាងមុតមាំក្នុងផ្លូវធម៌របស់ព្រះតេមិយ,ការតាំងចិត្តយ៉ាងបុតមាក្នុងផ្លូវធម៏របស់ព្រះតេមិយ,6.25,44.44444444444444,2,1,0,3,0,1
-images/test/P-D9ULX2_21.png,images/test/P-D9ULX2_21.png,khmer_hw_ocr_v1.0_gold,Khmer,គ្រប់ៗគ្នា។,គ្រប់ៗគ្នា។,0.0,0.0,0,0,0,0,0,0
-images/test/P-DETCRG_05.png,images/test/P-DETCRG_05.png,khmer_hw_ocr_v1.0_gold,Khmer,"ផ្សេងៗរបស់សង្គម។ រីឯពាក្យថា ""ទ្រទ្រង់"" មាន","រផ្សេង្យរបស់សង្កម។ វឯពាកជ្ជរា ""/៛ប្រង""មាន",35.8974358974359,75.0,8,3,3,8,1,0
-images/test/P-DETCRG_09.png,images/test/P-DETCRG_09.png,khmer_hw_ocr_v1.0_gold,Khmer,"""គង់វង្ស"" មានន័យថា ការថែរក្សាឱ្យបានគង់ មិន",""" គង់វិង្ស "" មានន័យថា ការ ថៃរក្សា ឱ្យបាន តង់ មិន",7.5,38.46153846153847,2,0,1,3,0,2
-images/test/P-DFBMX6_06.png,images/test/P-DFBMX6_06.png,khmer_hw_ocr_v1.0_gold,Khmer,នេះ។,1នេះ។,20.0,50.0,0,0,1,1,0,0
-images/test/P-DFBMX6_17.png,images/test/P-DFBMX6_17.png,khmer_hw_ocr_v1.0_gold,Khmer,ថ្ងៃមុខ។,វ្ងមុខ។,25.0,66.66666666666666,1,1,0,1,1,0
-images/test/P-DRJ9C7_00.png,images/test/P-DRJ9C7_00.png,khmer_hw_ocr_v1.0_gold,Khmer,មុននឹងឈានទៅដល់ការបកស្រាយប្រធានខាងលើឱ្យមានន័យ,មុននឹងឈាមទៅដល់ការបកស្រាយប្រធានខាងលើឱ្យមានជ័យ,4.545454545454546,22.22222222222222,2,0,0,2,0,0
-images/test/P-DRJ9C7_06.png,images/test/P-DRJ9C7_06.png,khmer_hw_ocr_v1.0_gold,Khmer,និងប្រាជ្ញាស្មារតីឱ្យបានចម្រើនលូតលាស់ដោយវិទ្យាសាស្ត្រ ឬ,និងប្រាជស្មាតីឱ្យបានចម្រើនសូតលស់ដោយវិទ្ឡាសាស្តរឬ,14.814814814814813,50.0,2,6,0,4,0,2
-images/test/P-DRJ9C7_08.png,images/test/P-DRJ9C7_08.png,khmer_hw_ocr_v1.0_gold,Khmer,អក្សរសិល្ប៍ខ្មែរគឺបានចូលរួមចំណែកយ៉ាងសំខាន់ក្នុងការនៃអរិយធម៌,អស្សរសិស្ស៍ វថ្មែរ គឺបាន់ចូលរួមចវៃលាកយ៉ាងសំពន់ក្នុងការនៃអរិយធន៍,22.950819672131146,61.53846153846154,10,1,3,6,0,2
-images/test/P-DRJ9C7_16.png,images/test/P-DRJ9C7_16.png,khmer_hw_ocr_v1.0_gold,Khmer,ខ្មែរ ជាពិសេសសិល្បៈទាំងអស់នេះបានចូលរួមចំណែកយ៉ាង,ខ្មែរ ជតិសេសសិល្បៈ ទាំង អស់នេះ បាន ចូលរូបចំណែកយ៉ង,10.869565217391305,54.54545454545454,3,2,0,3,0,3
-images/test/P-DRJ9C7_17.png,images/test/P-DRJ9C7_17.png,khmer_hw_ocr_v1.0_gold,Khmer,សំខាន់ក្នុងការទ្រទ្រង់វប៌្បធមជាតិឱ្យបានគង់វង្សយូរអង្វែង,សេមន់ក្នុងការប្រទ្រដ់វបួធមំជាតិឱ្យបាន គង់វំង យូរអង្វែង,21.818181818181817,63.63636363636363,5,5,2,4,0,3
-images/test/P-DRJ9C7_18.png,images/test/P-DRJ9C7_18.png,khmer_hw_ocr_v1.0_gold,Khmer,ក្នុងគោលបំណងលើកស្ទួយជាតិមាតុភូមិយើងឱ្យកាន់តែរីក,ក្នុងគេលបំណាងលើកស្ទួយជាតិមាតុភូមិយើងឪ្យកាន់តែរីក,6.25,36.36363636363637,2,0,1,2,0,2
-images/test/P-DXQPE6_00.png,images/test/P-DXQPE6_00.png,khmer_hw_ocr_v1.0_gold,Khmer,សំណួរចម្លើយ,សំណួរចស្លើយ,9.090909090909092,50.0,1,0,0,1,0,0
-images/test/P-DXQPE6_10.png,images/test/P-DXQPE6_10.png,khmer_hw_ocr_v1.0_gold,Khmer,ជាអ្នកបង្រួបបង្រួមជាតិ ជាអ្នកផ្សះផ្សារជាតិ,ជាអ្នកបង្រួបបង្រួមជាតិជាអ្នកផ្សះផ្សារជាតិ,0.0,0.0,0,0,0,0,0,0
-images/test/P-DXQPE6_12.png,images/test/P-DXQPE6_12.png,khmer_hw_ocr_v1.0_gold,Khmer,ឆ្នាំ១៩៩៣ដែលកើតចេញពីការដណ្តើមឥទ្ធិពល,ឆ្ងាំ១៩តែដែលកើតចេញពីការជណ្តើមឥទ្វិពល,13.88888888888889,75.0,5,0,0,5,0,1
-images/test/P-DXQPE6_14.png,images/test/P-DXQPE6_14.png,khmer_hw_ocr_v1.0_gold,Khmer,កម្ពុជាបង្កើតបានជារដ្ឋាភិបាលចម្រុះ,កម្ពុជាបង្កើតបានជារន្លាវិបាលចម្រុះ,8.823529411764707,20.0,3,0,0,1,0,0
-images/test/P-E3X836_09.png,images/test/P-E3X836_09.png,khmer_hw_ocr_v1.0_gold,Khmer,សូដ្យូមក្នុងឈាម។,.សូដ្យូមក្នុងឈាម។,5.88235294117647,20.0,0,0,1,0,0,1
-images/test/P-E3X836_25.png,images/test/P-E3X836_25.png,khmer_hw_ocr_v1.0_gold,Khmer,ស្មើ 300 ខ្នាតកាបូន។,ឃ្មី 3៧ខ្នាតកាបុខ។,33.33333333333333,60.0,5,1,0,3,0,0
-images/test/P-FFPH5H_00.png,images/test/P-FFPH5H_00.png,khmer_hw_ocr_v1.0_gold,Khmer,ប្រទេសម៉ាឡេស៊ី,ទទេសមាំឡេសី,42.857142857142854,100.0,3,3,0,2,0,1
-images/test/P-FFPH5H_01.png,images/test/P-FFPH5H_01.png,khmer_hw_ocr_v1.0_gold,Khmer,មេរៀនទី 2,មេរៀនទីង,12.5,50.0,1,0,0,1,0,0
-images/test/P-FFPH5H_07.png,images/test/P-FFPH5H_07.png,khmer_hw_ocr_v1.0_gold,Khmer,ម៉ាឡេស៊ី ឥណ្ឌា កាណាដា។,ម៉ាឡេស៊ីឥណ្ឌា កា ណាទា។,5.0,25.0,1,0,0,1,0,0
-images/test/P-FFPH5H_10.png,images/test/P-FFPH5H_10.png,khmer_hw_ocr_v1.0_gold,Khmer,ប្រទេសម៉ាឡេស៊ីគឺ,0៧ទសមាឡេស៊ីគឺ,31.25,66.66666666666666,2,3,0,2,0,0
-images/test/P-FFPH5H_11.png,images/test/P-FFPH5H_11.png,khmer_hw_ocr_v1.0_gold,Khmer,ព្រំដែនគោក,ព្រំនគោក។,30.0,66.66666666666666,0,2,1,1,0,1
-images/test/P-FFPH5H_12.png,images/test/P-FFPH5H_12.png,khmer_hw_ocr_v1.0_gold,Khmer,នៅតំបន់ខាងលិចជាប់ប្រទេសថៃនៅភាគខាងជើង,ឈៅតំមប់ខាទលិចបាប់(ទេះវែទៅបាកខាងបើទ,44.44444444444444,100.0,12,3,1,9,0,3
-images/test/P-FFPH5H_21.png,images/test/P-FFPH5H_21.png,khmer_hw_ocr_v1.0_gold,Khmer,ភាសាផ្លូវការ,ភាសាផ្ល) ការ,16.666666666666664,66.66666666666666,1,1,0,1,0,1
-images/test/P-FHAB94_01.png,images/test/P-FHAB94_01.png,khmer_hw_ocr_v1.0_gold,Khmer,បំណិន,បំណិន,0.0,0.0,0,0,0,0,0,0
-images/test/P-FHAB94_02.png,images/test/P-FHAB94_02.png,khmer_hw_ocr_v1.0_gold,Khmer,ចលនាអក្សរសិល្ប៍,ចលនាអក្សរសិល្ប៍,0.0,0.0,0,0,0,0,0,0
-images/test/P-FHAB94_03.png,images/test/P-FHAB94_03.png,khmer_hw_ocr_v1.0_gold,Khmer,និយមន័យ,និយមន័យ,0.0,0.0,0,0,0,0,0,0
-images/test/P-FHAB94_04.png,images/test/P-FHAB94_04.png,khmer_hw_ocr_v1.0_gold,Khmer,ចលនាអក្សរសិល្ប៍ គឺជាដំណើរប្រែប្រួលនៃអក្សរសិល្ប៍,ចលនាអក្សរសិល្ប៍ គឺជាដំណើងប្រែប្រួលចំនលែរក្សរសិក្ឈី,18.367346938775512,50.0,6,0,3,3,0,1
-images/test/P-FHAB94_08.png,images/test/P-FHAB94_08.png,khmer_hw_ocr_v1.0_gold,Khmer,អក្សរសិល្ប៍ព្រាហ្មណ៍និយម ពុទ្ធនិយម ខេមរនិយម,អក្សរសិល្ប៍ព្រាហ្មាានិយមពុទ្ធនិយម ខេយនិយម,9.75609756097561,42.857142857142854,2,2,0,2,0,1
-images/test/P-FHAB94_09.png,images/test/P-FHAB94_09.png,khmer_hw_ocr_v1.0_gold,Khmer,និងបរទេសនិយម។,និងបរទេសនិយម។,0.0,0.0,0,0,0,0,0,0
-images/test/P-FHAB94_10.png,images/test/P-FHAB94_10.png,khmer_hw_ocr_v1.0_gold,Khmer,ចម្លើយ,ចម្លើយ,0.0,0.0,0,0,0,0,0,0
-images/test/P-G6PS5L_01.png,images/test/P-G6PS5L_01.png,khmer_hw_ocr_v1.0_gold,Khmer,ដឹង ដែលគេសំដៅទៅលើ ជំនឿ ការជឿលើអាទិទេព ទេវតា,ដឹង ដែលគេសំដៅ ទៅលើ ជំដឿ ការធឿលើ អាទិខេព ខេវតា,10.256410256410255,41.66666666666667,4,0,0,4,0,1
-images/test/P-G6PS5L_03.png,images/test/P-G6PS5L_03.png,khmer_hw_ocr_v1.0_gold,Khmer,ពាក្យសម្បថ ព្រេងវាសនា បញ្ញាញាណ ការទស្សទាយ,ពាក្យសម្បច់ព្រេងវាស បញ្ញាពក្ឌណៈ ការទស្សទាយ,22.5,50.0,3,2,4,3,0,1
-images/test/P-G6PS5L_05.png,images/test/P-G6PS5L_05.png,khmer_hw_ocr_v1.0_gold,Khmer,ប្រតិបត្តិយ៉ាងខ្ជាប់ខ្ជួន ការបួសក្នុងសំណាក់សាសនា។ ឯសីល,ប្រតិបត្តិយ៉ាងខ្ពាប់ខ្លួះ ការខួសក្នុងសំណាក់សាសទា។ ងសើល,13.461538461538462,70.0,7,0,0,5,1,1
-images/test/P-G6PS5L_11.png,images/test/P-G6PS5L_11.png,khmer_hw_ocr_v1.0_gold,Khmer,សិល្ប៍មាន កំណាព្យ សុភាសិត សំបុត្រ ចម្រៀង ក្រាំង,សល្ប៍ មាន កំណាព្យ សុភាសិត សំបុត្រ ចម្រៀង ក្រាំង,2.380952380952381,16.666666666666664,0,1,0,1,0,0
-images/test/P-G6PS5L_16.png,images/test/P-G6PS5L_16.png,khmer_hw_ocr_v1.0_gold,Khmer,ទុកដាក់កូនចៅ ការប្រកបរបរចិញ្ចឹមជីវិត មធ្យោបាយធ្វើ,ខុកដាក់ក្យនទៅ ការប្រកាមរបរចិញ្ចឹមជីវិត មធ្យោបាយធ្វើ,12.244897959183673,55.55555555555556,4,0,2,4,0,1
-images/test/P-G9L3FT_01.png,images/test/P-G9L3FT_01.png,khmer_hw_ocr_v1.0_gold,Khmer,- វាយតម្លៃប្រធាន (ចុះបន្ទាត់) ត្រូវផ្អែកលើការធ្វើសំ,- វាយតាម្លៃបធាន (្រុះបន្ទាត់) ត្រូវផ្អែកលើការធ្វើសំ,10.416666666666668,36.36363636363637,1,2,2,3,0,1
-images/test/P-G9L3FT_21.png,images/test/P-G9L3FT_21.png,khmer_hw_ocr_v1.0_gold,Khmer,រម្យស្របតាម…,រម្សស្របតាម,16.666666666666664,50.0,1,1,0,1,1,0
-images/test/P-HNUCF4_06.png,images/test/P-HNUCF4_06.png,khmer_hw_ocr_v1.0_gold,Khmer,តើមូលហេតុអ្វីខ្លះដែលនាំឱ្យសេដ្ឋកិច្ចប្រទេសម៉ាឡេ,តើមូលហេតអីខ្លះដេលនាបសេដ្ឋកិចប្រទេសម៉ាទឡ,25.53191489361702,66.66666666666666,2,9,1,6,0,0
-images/test/P-JHL4J2_00.png,images/test/P-JHL4J2_00.png,khmer_hw_ocr_v1.0_gold,Khmer,សកម្មភាពរបស់គាត់ផ្ទាល់ ដែលគាត់ជាមនុស្សដែលមាន,អកម្មភាពរបស់កាត់ផ្ទាល់ ដែលគាត់ជាមនុលដែលមាន,11.627906976744185,30.0,3,2,0,3,0,0
-images/test/P-JN2W42_03.png,images/test/P-JN2W42_03.png,khmer_hw_ocr_v1.0_gold,Khmer,នៅពេលពន្លកជីវ្ហាវិញ្ញាណត្រូវបានភ្ញោច កោសិកាពន្លកជី,នៅពេលពន្ធកជីវ្ហាវិញាណត្រូវបានក្ោចកោល់ភាពន្ួកជី,18.367346938775512,60.0,6,3,0,5,0,1
-images/test/P-JN2W42_05.png,images/test/P-JN2W42_05.png,khmer_hw_ocr_v1.0_gold,Khmer,ខួរក្បាល ត្រង់កំពកសៀតផ្កា តាមរយៈសរសៃប្រសាទវិញ្ញាណ,ខលួរក្បាល ត្រន់កំពកស្សៀតផ្កា តាសរយៈសរសប្រសាទវញ្ជាល),20.408163265306122,81.81818181818183,4,2,4,7,0,2
-images/test/P-JN2W42_07.png,images/test/P-JN2W42_07.png,khmer_hw_ocr_v1.0_gold,Khmer,+ អណ្តាតរបស់ក្មេងមានពន្លកជីវ្ហាវិញ្ញាណច្រើនជាង,+សណ្តាតរបស់ក្មេងមានពន្លកជិ្ហាវិញ្ញាលាច្រើនសាង,15.555555555555555,40.0,3,2,2,4,0,0
-images/test/P-JN2W42_09.png,images/test/P-JN2W42_09.png,khmer_hw_ocr_v1.0_gold,Khmer,ភាពរួសនឹងរសជាតិច្រើនជាង។,ភាពរួសនឹងរសជាតច្រើនសង។,12.5,37.5,1,2,0,2,0,1
-images/test/P-JN2W42_11.png,images/test/P-JN2W42_11.png,khmer_hw_ocr_v1.0_gold,Khmer,ជាតិមូលដ្ឋាន 4 គឺ,ជាត់សូលដ្ឋាន 4 គឺ,13.333333333333334,50.0,2,0,0,2,0,0
-images/test/P-JN2W42_12.png,images/test/P-JN2W42_12.png,khmer_hw_ocr_v1.0_gold,Khmer,- ផ្នែកខាងចុងអណ្តាត រួសនឹងរសជាតិផ្អែម។,-ផ្នែកខងចុងសណ្តាតរួលនឹងសេជាតិ?ជួម។,25.0,54.54545454545454,7,2,0,5,0,1
-images/test/P-JN2W42_14.png,images/test/P-JN2W42_14.png,khmer_hw_ocr_v1.0_gold,Khmer,នឹងរសជាតិប្រៃ។,នឹឯរសជាតិវប្រ។,21.428571428571427,75.0,1,1,1,3,0,0
-images/test/P-JN2W42_16.png,images/test/P-JN2W42_16.png,khmer_hw_ocr_v1.0_gold,Khmer,រួសនឹងរសជាតិជូរ។,រួសនឹងរសជាល់ូរ។,25.0,40.0,3,1,0,2,0,0
-images/test/P-JN2W42_17.png,images/test/P-JN2W42_17.png,khmer_hw_ocr_v1.0_gold,Khmer,- ផ្នែកគល់អណ្តាត រួសនឹងរសជាតិល្វីង។,-ផ្នែកគល់អណ្តាតរួសនឹងរសជាតិល្វីង។,0.0,0.0,0,0,0,0,0,0
-images/test/P-JYMECP_01.png,images/test/P-JYMECP_01.png,khmer_hw_ocr_v1.0_gold,Khmer,ក. ការបង្ហាញអត្ថបទ,ក.ការបង្ហាញអត្ថបទ,0.0,0.0,0,0,0,0,0,0
-images/test/P-JYMECP_12.png,images/test/P-JYMECP_12.png,khmer_hw_ocr_v1.0_gold,Khmer,សន្ទុះក្រោយមក,សន្ទុះក្រោយមក,0.0,0.0,0,0,0,0,0,0
-images/test/P-KTTPE7_00.png,images/test/P-KTTPE7_00.png,khmer_hw_ocr_v1.0_gold,Khmer,អំណាន ព្រះរាមលើកធ្នូ,អំណាកព្ររោមលើកធ្នា,21.052631578947366,100.0,3,1,0,3,1,0
-images/test/P-KTTPE7_01.png,images/test/P-KTTPE7_01.png,khmer_hw_ocr_v1.0_gold,Khmer,ក. សិក្សាពាក្យគន្លឹះ,ក. សិក្សាពាក្យគន្លឹះ,0.0,0.0,0,0,0,0,0,0
-images/test/P-KTTPE7_14.png,images/test/P-KTTPE7_14.png,khmer_hw_ocr_v1.0_gold,Khmer,ចំពោះព្រះពុទ្ធ ឬក្សត្រិយ៍ឱ្យពេញលក្ខណៈ។,ចំពោះព្រះពុទ្ធ ឬក្សត្រិយ៍ឱ្យពេញលក្ខលាៈ។,5.263157894736842,14.285714285714285,1,0,1,1,0,0
-images/test/P-LPH586_16.png,images/test/P-LPH586_16.png,khmer_hw_ocr_v1.0_gold,Khmer,ជាទីប្រឹក្សា,គីមជាទីប្រឹក្សា,20.0,33.33333333333333,0,0,3,0,0,1
-images/test/P-LPH586_18.png,images/test/P-LPH586_18.png,khmer_hw_ocr_v1.0_gold,Khmer,មនុស្សម្នាក់ៗ,មនុស្សម្នាក់ៗ,0.0,0.0,0,0,0,0,0,0
-images/test/P-M745RW_10.png,images/test/P-M745RW_10.png,khmer_hw_ocr_v1.0_gold,Mixed,I. មូលហេតុនៃវត្តមានបារាំង,។ សូលហេតុវ វត្តមានបារ៉ាង,29.166666666666668,100.0,3,3,1,5,0,0
-images/test/P-M745RW_15.png,images/test/P-M745RW_15.png,khmer_hw_ocr_v1.0_gold,Khmer,ប្រទេសកម្ពុជាកាន់តែធ្លាក់ចុះទន់ខ្សោយ ទឹកដីកាន់តែ,ប្រទេសកម្ពុជាកាន់តែស្លាក់ខុះទន់ខ្សោយទឹកជីកាន់ីត,10.638297872340425,55.55555555555556,3,1,1,3,0,2
-images/test/P-N5FRXL_04.png,images/test/P-N5FRXL_04.png,khmer_hw_ocr_v1.0_gold,Khmer,ពាក្យគន្លឹះខាងលើនេះ ប្រធានទស្សន:ចង់បង្ហាញអោយយើងឃើញ,ពាក្យកន្លឹខោងលើនេះប្រធានទស្សនចងបង្ហាញលោយយើងដេញ,16.3265306122449,58.333333333333336,5,3,0,5,1,1
-images/test/P-N5FRXL_07.png,images/test/P-N5FRXL_07.png,khmer_hw_ocr_v1.0_gold,Khmer,ជាការពិតណាស់ វប៌្បធមជាផ្នែកសំខាន់មួយនៃអរិយធម៌ត្រូវ,ជាការពិតណាស់ វប្បធម៏ជាឆ្នើកសំខាន់មួយដៃអរិយធម៍ត្រូវ,12.244897959183673,41.66666666666667,4,1,1,5,0,0
-images/test/P-N5FRXL_08.png,images/test/P-N5FRXL_08.png,khmer_hw_ocr_v1.0_gold,Khmer,បានអ្នកនិពន្ធបញ្ជ្រាបទៅរាល់ស្នាដៃអក្សរសិល្ប៍ខ្មែរ ពិសេសអក្សរ,បានអ្នកនិពន្ធបញ្ជ្រាបទៅរាល់ស្នាេលក្សរសិល្ប៍ខ្មែរពិសេសអក្សរ,5.084745762711865,20.0,2,1,0,2,0,0
-images/test/P-N5FRXL_09.png,images/test/P-N5FRXL_09.png,khmer_hw_ocr_v1.0_gold,Khmer,សិល្ប៍ទាំងនោះបានចូលរួមចំណែកយ៉ាងខ្លាំងនិងសំខាន់ក្នុងការទ្រទ្រង់,សិល្ប៍ទាំបនោះបានចូលរួមចំលោកយ៉ាងខ្លាំងនិងសំខាន់ក្នុងការទ្រទ្រង់,4.838709677419355,33.33333333333333,3,0,0,2,0,2
-images/test/P-N5FRXL_14.png,images/test/P-N5FRXL_14.png,khmer_hw_ocr_v1.0_gold,Khmer,ជាដើម។ មួយវិញទៀតគឺខាងផ្នែកចំណេះដឹងដែលមានដូចជាជំនឿ,ជាមើមយមួយវិញ្ញទៀតគឺហងឆ្នើកចំណោះមិងលើលមានដូចជាដនឿ,31.25,80.0,11,2,2,8,0,4
-images/test/P-N5FRXL_15.png,images/test/P-N5FRXL_15.png,khmer_hw_ocr_v1.0_gold,Khmer,សាសនា សីលធម៌ និងវិទ្យាសាស្ត្រ។ ហើយជាចុងក្រោយនោះគឺការអនុវត្ត,សាសនាសីលធម៍និងវិច្យាសាស្ត្រយ. ហើយជាចុងក្រោយណតើការនុវត្ត,17.857142857142858,72.72727272727273,6,3,1,6,1,1
-images/test/P-N5FRXL_17.png,images/test/P-N5FRXL_17.png,khmer_hw_ocr_v1.0_gold,Khmer,អប់រំ ព្រមទាំងច្បាប់ផ្សេងៗទៀត។ នៅក្នុងផ្នែកខាងបីខាងលើនេះ,អប់រព្រមទាំងច្ចាប់ផ្សេងៗទៀត។នៅក្នុងឆ្នើកខាងបំខាងលើនេះ,9.25925925925926,38.46153846153847,4,1,0,4,1,0
-images/test/P-NHMT9F_00.png,images/test/P-NHMT9F_00.png,khmer_hw_ocr_v1.0_gold,Khmer,ចម្លើយ,ចម្លើយ,0.0,0.0,0,0,0,0,0,0
-images/test/P-NHMT9F_03.png,images/test/P-NHMT9F_03.png,khmer_hw_ocr_v1.0_gold,Khmer,ប្រាស់ពាក្យពេចន៍ និងភាសាហាក់មើលឃើញនឹងភ្នែក,ប្រាស់ពាក្យពេចន៍និងភាសាហាក់មើលឃើញនិងភ្នែក,2.4390243902439024,12.5,1,0,0,1,0,0
-images/test/P-NHMT9F_09.png,images/test/P-NHMT9F_09.png,khmer_hw_ocr_v1.0_gold,Khmer,ខ្លឹមសារអត្ថបទជាពាក្យសម្រាប់ទុំនិងពេជ្រត្រូវបាន,ខ្លឹមសារអត្ថបទជាពាក្យសម្រាប់ទុំនិងពេជ្យត្រូវបាន,2.127659574468085,11.11111111111111,1,0,0,1,0,0
-images/test/P-NHMT9F_10.png,images/test/P-NHMT9F_10.png,khmer_hw_ocr_v1.0_gold,Khmer,ព្រះរាជាពេញចិត្តឱ្យទៅធ្វើជាអ្នកចម្រៀងថ្វាយព្រះ,ព្រះទាជាពេញចិត្តឱ្យទៅធ្វើជាអ្នកចម្រឿងថ្វាយព្រះ,4.3478260869565215,25.0,2,0,0,2,0,0
-images/test/P-NHMT9F_14.png,images/test/P-NHMT9F_14.png,khmer_hw_ocr_v1.0_gold,Khmer,ពេជ្របានចូលទៅលាម្តាយនិងថ្វាយបង្គំលាលោកគ្រូ,ពេជ្យបានចូលទៅលាម្តាយនិងថ្វាយបង្កលាលោកគ្រូ,7.142857142857142,30.0,2,1,0,2,0,1
-images/test/P-NHMT9F_16.png,images/test/P-NHMT9F_16.png,khmer_hw_ocr_v1.0_gold,Khmer,អត្ថបទខាងលើនេះនិយាយពីការចាកចេញរបស់ទុំ,អត្ថបទខាងលើនេចនិយាយពីការចាកចេញរបស់ទុំ,2.7027027027027026,12.5,1,0,0,1,0,0
-images/test/P-NZE3BK_07.png,images/test/P-NZE3BK_07.png,khmer_hw_ocr_v1.0_gold,Khmer,ភាសាប្រទេសផ្សេងទៀតផងដែរដូចជា សៀម ចិន វៀតណាម បារាំង,ភាសាប្រទេសផ្សេងរៀតផងដែរដូចជា សៀមចិនវៀតណាមបារាំង,2.1739130434782608,10.0,1,0,0,1,0,0
-images/test/P-NZE3BK_08.png,images/test/P-NZE3BK_08.png,khmer_hw_ocr_v1.0_gold,Khmer,ព្រោះយើងធ្លាប់ទទួលឥទ្ធិពលពីប្រទេសទាំងនេះ តែបច្ចុប្បន្នយើងប្រើ,ព្រោះយើងស្លាប់រទួលឥិន្ធិពលពីប្ររេសទាំងនេះ តែបច្ចុប្បន្នយើងប្រើ,8.19672131147541,38.46153846153847,4,0,1,4,0,1
-images/test/P-NZE3BK_11.png,images/test/P-NZE3BK_11.png,khmer_hw_ocr_v1.0_gold,Khmer,ពីតម្លៃនៃវប៌្បធម ដោយអ្នកនិពន្ធយើងតែងប្រើដើម្បីផ្សព្វផ្សាយនូវ,ពីតម្លៃនៃវប្បធម៌ ដោយអ្នកនិពន្ធយើងតែងប្រើដើម្បីផ្សព្វផ្សាយនូវ,3.389830508474576,8.333333333333332,0,1,1,1,0,0
-images/test/P-NZE3BK_15.png,images/test/P-NZE3BK_15.png,khmer_hw_ocr_v1.0_gold,Khmer,ដែលសុទ្ធសឹងតែជាភាពច្នៃប្រឌិតរបស់សិល្បករខ្មែរ ហើយត្រូវបាន,ដែលសុន្លឹងតែជាភាពច្នៃប្រឌិតរបស់សិល្បករខ្មែរ ហើយត្រូវបាន,5.454545454545454,20.0,2,1,0,1,0,1
-images/test/P-NZE3BK_16.png,images/test/P-NZE3BK_16.png,khmer_hw_ocr_v1.0_gold,Khmer,សម្តែងឡើងតាមរយៈកាយវិការ សម្លេងរបស់អ្នកសម្តែង និងឧបករណ៍,សម្តែងឡើងតាមរល្ះកាយរិការ សម្លេងរបស់អ្នកសម្តែង និងឧបករណ៍,7.547169811320755,33.33333333333333,3,0,1,2,0,2
-images/test/P-PJY38G_07.png,images/test/P-PJY38G_07.png,khmer_hw_ocr_v1.0_gold,Khmer,ដែលក្រោយមកធ្វើឱ្យមានដំណើរលំអងកើតឡើង។,ដលក្រោយមកធ្វើឱ្យមាននំណើរលំសទ កើតឡាង។,13.88888888888889,55.55555555555556,4,1,0,4,0,1
-images/test/P-PJY38G_08.png,images/test/P-PJY38G_08.png,khmer_hw_ocr_v1.0_gold,Khmer,84. អង់ស្យូស្ពែមបង្កកំណើតបាននៅពេលគ្រាប់លំអង,1.អង់ស្យូស្តែមបង្កកំណើតមាននៅពេលគ្រាបលំអង់,14.285714285714285,71.42857142857143,3,2,1,5,0,0
-images/test/P-PJY38G_12.png,images/test/P-PJY38G_12.png,khmer_hw_ocr_v1.0_gold,Khmer,របស់ពួកគេ។,របស់ពក គេ។,10.0,50.0,0,1,0,1,0,1
-images/test/P-PJY38G_14.png,images/test/P-PJY38G_14.png,khmer_hw_ocr_v1.0_gold,Khmer,នៅក្នុងប្លោកលំអងខ្ចី មានកោសិកាមេឈ្មោះ មីក្រូស្ប៉,លេក្នុទ បោកល៏អូទខ្វីមានកោសិកាមឈ្មោះម៏ក្រស្ប៉,26.08695652173913,81.81818181818183,7,4,1,7,0,2
-images/test/P-PLEJ53_02.png,images/test/P-PLEJ53_02.png,khmer_hw_ocr_v1.0_gold,Khmer,ក. សិក្សាពាក្យគន្លឹះ,ក. សិក្សាពាក្យគម្លិះ្ម,19.047619047619047,20.0,2,0,2,1,0,0
-images/test/P-PLEJ53_04.png,images/test/P-PLEJ53_04.png,khmer_hw_ocr_v1.0_gold,Khmer,ពេញរាង។,ពេញរាង។,0.0,0.0,0,0,0,0,0,0
-images/test/P-PLEJ53_08.png,images/test/P-PLEJ53_08.png,khmer_hw_ocr_v1.0_gold,Khmer,កម្លាំងកម្មដែលខ្លួនធ្វើ។,កម្លាំងកម្មដែលខ្លួនធ្វើ។,0.0,0.0,0,0,0,0,0,0
-images/test/P-PLEJ53_14.png,images/test/P-PLEJ53_14.png,khmer_hw_ocr_v1.0_gold,Khmer,ដែលបានធ្វើល្អ។,ដែលបានធ្វើល្អ។,0.0,0.0,0,0,0,0,0,0
-images/test/P-PLEJ53_18.png,images/test/P-PLEJ53_18.png,khmer_hw_ocr_v1.0_gold,Khmer,ល្អ។,ល្អ។,0.0,0.0,0,0,0,0,0,0
-images/test/P-PUV636_06.png,images/test/P-PUV636_06.png,khmer_hw_ocr_v1.0_gold,Khmer,ពេជ្រតាមនាងប្រពន្ធចុងកុដុម្ពីក៏អាចលំអខ្លួនរបស់ពួក,ពេជ្រតាមនាងប្រពន្ធចុងកុមុម្ពីក៏អាចលំអខ្លួយបស់ពួក,6.122448979591836,25.0,2,1,0,2,1,0
-images/test/P-PUV636_09.png,images/test/P-PUV636_09.png,khmer_hw_ocr_v1.0_gold,Khmer,តាំងពីបុរាណមកម្លេះ ហើយថែមទាំងជួយលើក,តាំងពីបុរាលាមកម្លេះហើយថែមទាងជួយលើកដ,11.428571428571429,50.0,1,1,2,3,0,2
-images/test/P-PUV636_22.png,images/test/P-PUV636_22.png,khmer_hw_ocr_v1.0_gold,Khmer,+ កាលអាកាសរបស់រឿង,+ កាលអាកាសរបស់រឿង,0.0,0.0,0,0,0,0,0,0
-images/test/P-R22H87_11.png,images/test/P-R22H87_11.png,khmer_hw_ocr_v1.0_gold,Khmer,នោះទេ គឺចង់មានន័យធៀបទៅដល់មនុស្សដែលមានចរិតឆេវឆាវ,នោះទេគឺចង់មានន័យធៀបទៅដល់មនុស្សដែលមានចរិតឆេវឆាវ,0.0,0.0,0,0,0,0,0,0
-images/test/P-R22H87_12.png,images/test/P-R22H87_12.png,khmer_hw_ocr_v1.0_gold,Khmer,ដូចនៅពេលគេនិយាយ ជេរស្តីណែនាំតិចតួចបែរជាមានចិត្តគុំកួន,ដូចនៅពេលគេនិយាយដេរស្តី ណែនាំតិចតួចមែរជាមានចិត្តគុំកួន,3.8461538461538463,23.076923076923077,2,0,0,2,0,1
-images/test/P-RQQLJX_00.png,images/test/P-RQQLJX_00.png,khmer_hw_ocr_v1.0_gold,Khmer,អ្នកនិពន្ធបានឆ្លុះបញ្ចាំងពីផ្នែកតូចៗជាច្រើនក្នុងវប៌្បធមខ្មែរដូចជា,អ្នកនិពន្ធបានឆ្លុះបញ្ចាំងពី ផ្នែកតូចៗជាច្រើនក្នុងវប្បធម៍្មែរដូចជា,4.615384615384616,23.076923076923077,0,2,1,2,1,0
-images/test/P-RQQLJX_01.png,images/test/P-RQQLJX_01.png,khmer_hw_ocr_v1.0_gold,Khmer,ជំនឿ សាសនា សីលធម៌ វិទ្យាសាស្ត្រ ភាសា អក្សរសិល្ប៍,ជំនឿ សាសនា  សីលធម៌ វីទ្យាសាស្ត្រ ភាសា អក្សូរសិល្ប៍,4.545454545454546,33.33333333333333,1,0,1,2,0,0
-images/test/P-RQQLJX_03.png,images/test/P-RQQLJX_03.png,khmer_hw_ocr_v1.0_gold,Khmer,ទូន្មានប្រៀនប្រដៅ កីឡា ការកម្សាន្ត និងច្បាប់ទម្លាប់,ទូន្មានប្រៀនប្រដៅ គីឡា ការកម្សុន្តនឹង និងច្បាប់ទម្លាប់,9.803921568627452,25.0,2,0,3,1,0,1
-images/test/P-RQQLJX_05.png,images/test/P-RQQLJX_05.png,khmer_hw_ocr_v1.0_gold,Khmer,សាសនា សីលធម៌ វិទ្យាសាស្ត្រជាដើម។ លើសពីនេះទៅទៀត,សាសនា សីលធម៌ វិទ្យាសស្ត្រីជាដើម។ លើសពីនេះទៅទៀត,4.651162790697675,25.0,0,1,1,1,0,2
-images/test/P-RQQLJX_06.png,images/test/P-RQQLJX_06.png,khmer_hw_ocr_v1.0_gold,Khmer,ប្រជាជនខ្មែរយើងតែងមានជំនឿជឿលើទេវតា មន្តអាគម,ប្រជាជនខ្មែរយើងតែងមានជំនឿជឿរលើទេវតា មន្តអាគម,2.3255813953488373,9.090909090909092,0,0,1,1,0,0
-images/test/P-RQQLJX_07.png,images/test/P-RQQLJX_07.png,khmer_hw_ocr_v1.0_gold,Khmer,អបិយជំនឿ និងទស្សនៈផ្សេងៗ។ ជាពិសេសក្នុងព្រះពុទ្ធសាសនា,អងិយជំនឿ និងទសសូនៈផ្សេងៗ។ ជាពិសេសក្នុងព្រះពុទ្ធសាសនា,6.0,27.27272727272727,3,0,0,2,0,1
-images/test/P-RQQLJX_17.png,images/test/P-RQQLJX_17.png,khmer_hw_ocr_v1.0_gold,Khmer,ទើបធ្វើឱ្យពួកគេទទួលកម្មពារភ្លាមៗ ដោយនាង,នើបធ្វើឱ្យពួកគេទទួលកម្មពារភ្លាម២ៗ ដោយនាង,5.128205128205128,20.0,1,0,1,1,0,1
-images/test/P-TUUBLB_01.png,images/test/P-TUUBLB_01.png,khmer_hw_ocr_v1.0_gold,Khmer,ចូរបំភ្លឺ,ឱ្យងភ្លើ,66.66666666666666,100.0,5,1,0,2,0,0
-images/test/P-UAZDFE_01.png,images/test/P-UAZDFE_01.png,khmer_hw_ocr_v1.0_gold,Khmer,ផ្លាកតិចតូនិច,ផ្លាកតិចតូនិច,0.0,0.0,0,0,0,0,0,0
-images/test/P-UKTK4Q_06.png,images/test/P-UKTK4Q_06.png,khmer_hw_ocr_v1.0_gold,Khmer,ពិត ប្រាកដ របស់មនុស្ស ក្នុងសង្គម។,ពិតប្រាកឯរបស់មនុស ក្នុងសង្គម។,10.0,33.33333333333333,1,2,0,2,0,0
-images/test/P-UKTK4Q_11.png,images/test/P-UKTK4Q_11.png,khmer_hw_ocr_v1.0_gold,Khmer,សាសនា ដែលជា ទីនិយមចូលចិត្ត គោរពបូជា របស់ ប្រជារាស្ត្រ,សារនា។ដែលជា ទីនិយមចូលចិត្ត គោរពបូជា អប់ប្រជារាស្ត្រ,8.333333333333332,33.33333333333333,2,1,1,2,0,2
-images/test/P-UKTK4Q_17.png,images/test/P-UKTK4Q_17.png,khmer_hw_ocr_v1.0_gold,Khmer,មនុស្ស ពិត ប្រាកដ។,មនុស្សពិតប្រាកឯ់។,11.76470588235294,33.33333333333333,1,0,1,1,0,0
-images/test/P-VM9KD2_00.png,images/test/P-VM9KD2_00.png,khmer_hw_ocr_v1.0_gold,Khmer,ខ្លឹមសារអត្ថបទ,ខ្លឹមសារអត្ថបទ,0.0,0.0,0,0,0,0,0,0
-images/test/P-VM9KD2_01.png,images/test/P-VM9KD2_01.png,khmer_hw_ocr_v1.0_gold,Khmer,បំណិន,បំណិន,0.0,0.0,0,0,0,0,0,0
-images/test/P-VM9KD2_02.png,images/test/P-VM9KD2_02.png,khmer_hw_ocr_v1.0_gold,Khmer,ក. អត្ថបទកាព្យ,ក.អត្ថបរកាព្យ,7.6923076923076925,25.0,1,0,0,1,0,0
-images/test/P-VM9KD2_05.png,images/test/P-VM9KD2_05.png,khmer_hw_ocr_v1.0_gold,Khmer,យកគេជាញាតិ,អកគេជាញាតិ,10.0,25.0,1,0,0,1,0,0
-images/test/P-VM9KD2_08.png,images/test/P-VM9KD2_08.png,khmer_hw_ocr_v1.0_gold,Khmer,រាប់រើសមារយាទ,រាប់រើសមាយាទ,7.6923076923076925,33.33333333333333,0,1,0,1,0,0
-images/test/P-VM9KD2_09.png,images/test/P-VM9KD2_09.png,khmer_hw_ocr_v1.0_gold,Khmer,សិចរិតត្រឹមត្រូវ។,សិចរិតត្រឹមត្រូវ។,0.0,0.0,0,0,0,0,0,0
-images/test/P-VM9KD2_10.png,images/test/P-VM9KD2_10.png,khmer_hw_ocr_v1.0_gold,Khmer,កុំកោងហួសខ្នាត,កុំពោងហួលខ្លួត,28.57142857142857,75.0,4,0,0,3,0,0
-images/test/P-VM9KD2_13.png,images/test/P-VM9KD2_13.png,khmer_hw_ocr_v1.0_gold,Khmer,កុំភ្លើនភ្លេចម៉ែ,កុំភ្លើនភ្លេចយ៉ៃ,12.5,25.0,2,0,0,1,0,0
-images/test/P-VM9KD2_14.png,images/test/P-VM9KD2_14.png,khmer_hw_ocr_v1.0_gold,Khmer,កុំប្រែហួសឪ,កំប្រែហ្មសទុំ,46.15384615384615,100.0,2,1,3,3,1,0
-images/test/P-VM9KD2_15.png,images/test/P-VM9KD2_15.png,khmer_hw_ocr_v1.0_gold,Khmer,ឃើញចាស់សក់ស្កូវ,ពំិញពស់លាក់ត្ូវ,60.0,100.0,5,2,2,4,0,0
-images/test/P-VM9KD2_16.png,images/test/P-VM9KD2_16.png,khmer_hw_ocr_v1.0_gold,Khmer,កុំសូវមើលងាយ។,កុំសូវមើលងាយ។,0.0,0.0,0,0,0,0,0,0
-images/test/P-VM9KD2_17.png,images/test/P-VM9KD2_17.png,khmer_hw_ocr_v1.0_gold,Khmer,អត្ថបទនេះមានខ្លឹមសារដូចតទៅ៖,អត្ថបទនេះមានខ្លឹមសារដូចតទៅ៖,0.0,0.0,0,0,0,0,0,0
-images/test/P-VM9KD2_22.png,images/test/P-VM9KD2_22.png,khmer_hw_ocr_v1.0_gold,Khmer,ផ្លូវខុស។,ផ្លូវខុស។,0.0,0.0,0,0,0,0,0,0
-images/test/P-VM9KD2_23.png,images/test/P-VM9KD2_23.png,khmer_hw_ocr_v1.0_gold,Khmer,ខ. អត្ថបទពាក្យរាយ,ខ. អត្ថបទពាក្យរាយ,0.0,0.0,0,0,0,0,0,0
-images/test/P-VQ6L2Z_17.png,images/test/P-VQ6L2Z_17.png,khmer_hw_ocr_v1.0_gold,Khmer,ការពារជាតិ,ការពារជាតិ,0.0,0.0,0,0,0,0,0,0
-images/test/P-WJFJ2W_03.png,images/test/P-WJFJ2W_03.png,khmer_hw_ocr_v1.0_gold,Khmer,បានន័យថា ការឆី ឬ បរិភោគបានតិច ឬ សើៗ ដែលធៀប,បានជ័យថា ការធី ឬ ខវិភោគ បានតិច ។ លើៗ ដែលរៀប,19.444444444444446,46.15384615384615,7,0,0,6,0,0
-images/test/P-WJFJ2W_06.png,images/test/P-WJFJ2W_06.png,khmer_hw_ocr_v1.0_gold,Khmer,នឹងមនុស្សមានចិត្តអំណត់ ឬ ការអត់ធ្មត់ ចិត្តធ្ងន់។ ដូចនេះ,នងចនុស្សខាកចិត្តអំណត់។ឬល ការអត់ធ្មត់ ចិត្តធ្ងះ ។ ដូចនេះ,15.686274509803921,70.0,4,2,2,6,1,0
-images/test/P-WJFJ2W_07.png,images/test/P-WJFJ2W_07.png,khmer_hw_ocr_v1.0_gold,Khmer,ទស្សនៈខាងលើ តាមន័យចំបានន័យថា ម្ហូប ឬ ចំណីអាហារ,ស្សេនៈខាងលើ តាខដ័យចំបានន័យថា ខ្ហុច ឬ ចំណីអាហា៖,19.047619047619047,50.0,6,1,1,5,0,0
-images/test/P-WJFJ2W_10.png,images/test/P-WJFJ2W_10.png,khmer_hw_ocr_v1.0_gold,Khmer,បើ ម្ហូបអាហារនោះ ត្រជាក់វិញ គឺយើងអាចបរិភោគបាន,បើម្ហុងអាហារគោះ ត្រជាក់វិញ គឺយើងអាចមវិភោតបាន,14.285714285714285,33.33333333333333,6,0,0,3,0,1
-images/test/P-WJFJ2W_11.png,images/test/P-WJFJ2W_11.png,khmer_hw_ocr_v1.0_gold,Khmer,ច្រើន ហើយងាយស្រួលក្នុងការបរិភោគថែមទៀតផង។,ច្រើក ហើយដាយ ស្រួលក្នុងការ បរិភោតថែមខៀតផង។,10.256410256410255,50.0,4,0,0,4,0,1
-images/test/P-WJFJ2W_12.png,images/test/P-WJFJ2W_12.png,khmer_hw_ocr_v1.0_gold,Khmer,ចំណែកឯ ន័យធៀបវិញ គេចង់សំដៅទៅលើ មនុស្សចិត្តស្រាល,ចំណែកងម័យធៀងវិញគេចង់សំដៅទៅលើមនុស្ស ចិត្តស្រាល,6.8181818181818175,27.27272727272727,3,0,0,2,1,0
-images/test/P-WJFJ2W_13.png,images/test/P-WJFJ2W_13.png,khmer_hw_ocr_v1.0_gold,Khmer,ឆាប់ឆេវឆាវ គឺធ្វើអ្វីមិនសូវកើតនោះទេ ខុសពីមនុស្សចិត្ត,ពាប់ចេវនាវ គឺធ្វើអ្វីមិ៖ស្តូវកើតគោះខេ ខុសពីមនុស្សចិត្ត,15.384615384615385,50.0,6,0,2,6,0,0
-images/test/P-WJFJ2W_14.png,images/test/P-WJFJ2W_14.png,khmer_hw_ocr_v1.0_gold,Khmer,ធ្ងន់ ធ្វើអ្វីតែងទទួលបានផលល្អ។,ចូះធ្វើអ្វីតែងទទួលបា៖ផលល្អ។,20.689655172413794,37.5,4,2,0,3,0,0
-images/test/P-WJFJ2W_18.png,images/test/P-WJFJ2W_18.png,khmer_hw_ocr_v1.0_gold,Khmer,ក្តៅឧណ្ហៗ ល្មមសិន ទើបអាចបរិភោគបាន។ ជាក់ស្តែងនៅ,ស្តៅបណ្ឌៗល្អមសិើងអាចបវិភោតបាន។ ជាក់ស្តែងនៅ,20.930232558139537,50.0,7,2,0,4,2,0
-images/test/P-WJFJ2W_20.png,images/test/P-WJFJ2W_20.png,khmer_hw_ocr_v1.0_gold,Khmer,លើកចុះពីចង្ក្រាន ហើយដួសដាក់ចានភ្លាមៗ យើងពុំអាចពិសារ,លើក ចុះពីចង្ក្រោះ ហើយដួសដាក់ពានភ្លាមៗ យើងព្ាំពាចពិសារ,12.0,35.714285714285715,5,0,1,4,1,0
-images/test/P-WL9UQ4_00.png,images/test/P-WL9UQ4_00.png,khmer_hw_ocr_v1.0_gold,Khmer,ក្រុមទី 6,ក្រុសទី6,12.5,33.33333333333333,1,0,0,1,0,0
-images/test/P-WL9UQ4_13.png,images/test/P-WL9UQ4_13.png,khmer_hw_ocr_v1.0_gold,Khmer,ច្រើនស្ថិតនៅលើផ្ទៃអណ្តាត ប៉ុន្តែក៏មានខ្លះដែរនៅលើផ្ទៃ,ច្រើងល្អិតនៅលផ្សណ្តាត ម៉ុវន្តកីសានខ្លានែរនៅលើវធ្,35.294117647058826,100.0,10,6,2,11,1,0
-images/test/P-WL9UQ4_18.png,images/test/P-WL9UQ4_18.png,khmer_hw_ocr_v1.0_gold,Khmer,+ ទម្រង់របស់ពន្លកជីវ្ហាវិញ្ញាណ,+ទម្រន់របស់ពន្ធកជីវ្ហាវិញ្ាល,13.793103448275861,57.14285714285714,3,1,0,3,0,1
-images/test/P-WXHA9V_01.png,images/test/P-WXHA9V_01.png,khmer_hw_ocr_v1.0_gold,Khmer,+ កិច្ចចរចាទីក្រុងប៉ារីស,+ កិច្ចចរាទីក្រុងបារីស,8.695652173913043,60.0,0,2,0,2,0,1
-images/test/P-WXHA9V_02.png,images/test/P-WXHA9V_02.png,khmer_hw_ocr_v1.0_gold,Khmer,- ថ្ងៃទី 26 កញ្ញា 1989 កងទ័ពវៀតណាមដកចេញពី,- ថ្ងេទី 26 កញញញា 989 កង់ទីពវៀតណាមផកចេញពី,16.666666666666664,60.0,4,1,1,4,0,2
-images/test/P-WXHA9V_06.png,images/test/P-WXHA9V_06.png,khmer_hw_ocr_v1.0_gold,Mixed,ប្រឹក្សាជាតិជាន់ខ្ពស់ (SNC) នៅថ្ងៃទី 10 កញ្ញា,ប្រឹក្សាជាតិជានខ្ពស់ (។Ne) ទៅថ្ងៃទី 10 កពក្ច,19.51219512195122,60.0,5,2,1,4,0,2
-images/test/P-WXHA9V_07.png,images/test/P-WXHA9V_07.png,khmer_hw_ocr_v1.0_gold,Khmer,1990 ដែលមានសមាជិក 12 រូប (6 រូបមកពីភាគី,010 ដែលមានសមាជិកខរូបប្រែមកពិភាគី,29.411764705882355,70.0,5,4,1,5,2,0
-images/test/P-WXHA9V_08.png,images/test/P-WXHA9V_08.png,khmer_hw_ocr_v1.0_gold,Khmer,រដ្ឋកម្ពុជានិង 6 រូបមកពីសម្ព័ន្ធត្រីភាគី) ក្រុមប្រឹក្សា,រដ្ឋកម្ពុជានិងររបមកពីសម្ព័ន្ធត្រីភាគី)ក្រុមប្រឹក្សា,3.8461538461538463,18.181818181818183,1,1,0,1,1,0
-images/test/P-WXHA9V_12.png,images/test/P-WXHA9V_12.png,khmer_hw_ocr_v1.0_gold,Khmer,- ថ្ងៃទី 23-24 ខែមិថុនា 1991 ភាគីទាំង 4 បានស្រុះ,- ថ្ងេទី 2 -24 ខខមិថុនា ។1ភានីទាងបបានសុះ,26.82926829268293,88.88888888888889,5,6,0,7,1,0
-images/test/P-WXHA9V_15.png,images/test/P-WXHA9V_15.png,khmer_hw_ocr_v1.0_gold,Khmer,ហត្ថលេខាលើ សន្ធិសញ្ញាសន្តិភាពហើយវិបត្តិ,ហខ្ខលេខាលើសន្ធិ សញ្ហាសន្តិភាពហើយវិបត្តិ,7.894736842105263,42.857142857142854,3,0,0,2,0,1
-images/test/P-WXHA9V_18.png,images/test/P-WXHA9V_18.png,khmer_hw_ocr_v1.0_gold,Khmer,រី និងយុត្តិធម៌បានរៀបចំឡើងដោយអ៊ុនតាក់,ថទ នងយត្តិធម៏បានរៀបចំរឿងដោយស៊ិនតាក់,25.0,66.66666666666666,7,2,0,5,0,1
-images/test/P-WXHA9V_19.png,images/test/P-WXHA9V_19.png,khmer_hw_ocr_v1.0_gold,Khmer,- នយោបាយឈ្នះ-ឈ្នះរបស់ហ៊ុនសែន,-នយោបាយល្វះ - ល្យះរបស់ហុនសែ3,22.22222222222222,50.0,5,1,0,4,0,0
-images/test/P-X9B2DH_06.png,images/test/P-X9B2DH_06.png,khmer_hw_ocr_v1.0_gold,Khmer,ដែលមាននៅក្នុងដំណើររឿងគឺព្រះរាមតែងតែជោគជ័យជា,ដែលមាននៅក្នុងដំណើររឿងគឺព្រះកាមតែងតែដោគជ័យជា,4.651162790697675,27.27272727272727,2,0,0,2,0,1
-images/test/P-YMCDP8_07.png,images/test/P-YMCDP8_07.png,khmer_hw_ocr_v1.0_gold,Khmer,រហូត។ ឆ្លងតាមការបកស្រាយនូវពាក្យគន្លឹះរួចមក ប្រធាននេះ បាន,"របូត "" នលងតាមការបកស្រាយនូវពាក្យគដ្លឹះរួចមកប្រធាននេះបាន",9.433962264150944,30.76923076923077,4,1,0,4,0,0
-images/test/P-YMCDP8_11.png,images/test/P-YMCDP8_11.png,khmer_hw_ocr_v1.0_gold,Khmer,ស្នាដៃអក្សរសិល្ប៍។,ស្នានៃអក្សរសិល្ប៍។,5.555555555555555,50.0,1,0,0,1,0,1
-images/test/P-YMCDP8_16.png,images/test/P-YMCDP8_16.png,khmer_hw_ocr_v1.0_gold,Khmer,តូចៗជាច្រើនក្នុងវប៌្បធមខ្មែរដូចជាជំនឿ សាសនា សីលធម៌ វិទ្យាសាស្ត្រ,ភុពៀគាច្រើក្នាងកម្បនរិថ្មែដូដោជរឿសាសនា សីលនម៌ វិទ្យាសាស្ត្រ,34.42622950819672,91.66666666666666,15,5,1,10,1,0
-images/test/P-YMCDP8_17.png,images/test/P-YMCDP8_17.png,khmer_hw_ocr_v1.0_gold,Khmer,ភាសា អក្សរសិល្ប៍ សិល្បៈ ព័ត៌មាន ទំនៀមទម្លាប់ ប្រពៃណី ការសិក្សា,ភាសា អក្សរសិល្ប៍ សិ្បេៈ សិត៌មាន រំរៀមរងឡ្លប់ ប្រពៃណី សសិក្ូា,28.57142857142857,70.0,12,3,1,4,0,3
-images/test/P-YMCDP8_18.png,images/test/P-YMCDP8_18.png,khmer_hw_ocr_v1.0_gold,Khmer,ការអប់រំ កីឡា ការកម្សាន្ត ច្បាប់ផ្សេងៗ។ ប៉ុន្តែគេបានបែងចែកមែក,ការអប់រំ កឡា សរកម្សា្ត ច្បាប់ផ្សោងៗប៉ុស្តែតេបាបែងតកាមើក,26.31578947368421,90.9090909090909,8,6,1,6,3,1
-images/test/P-YMCDP8_19.png,images/test/P-YMCDP8_19.png,khmer_hw_ocr_v1.0_gold,Khmer,ធាងធំៗសំខាន់បីគឺ ផ្នែកចំណេះដឹង ផ្សព្វផ្សាយ និងការអនុវត្ត។,ជាងផ្បសិបនថីត៍ផន្នែរតណះនិង ផសែៗផ្សំបរតកងំពាងនំសត្តិ។,62.96296296296296,93.33333333333333,23,7,4,11,0,3
-images/test/P-YNQLB6_03.png,images/test/P-YNQLB6_03.png,khmer_hw_ocr_v1.0_gold,Khmer,ចូរបញ្ជាក់។,ចូរបញ្ជាក់។,0.0,0.0,0,0,0,0,0,0
-images/test/P-YNQLB6_04.png,images/test/P-YNQLB6_04.png,khmer_hw_ocr_v1.0_gold,Khmer,សេចក្តីអធិប្បាយ,សេចក្តីអជប្បាយ,13.333333333333334,100.0,1,1,0,1,0,0
-images/test/P-YNQLB6_12.png,images/test/P-YNQLB6_12.png,khmer_hw_ocr_v1.0_gold,Khmer,សកម្មភាពអ្វីខ្លះ?,សាកមុភពេអ្វខ្លះ?,35.294117647058826,60.0,3,2,1,2,0,1
-images/test/P-YNQLB6_13.png,images/test/P-YNQLB6_13.png,khmer_hw_ocr_v1.0_gold,Khmer,ដើម្បីជាចក្ខុវិស័យនៅក្នុងចង្អុលបង្ហាញរាល់ចម្ងល់ដែលមាន,ដើម្បី ជរចកខវស័យនៅក្នុងចង្អុលបង្ហាញបាល់ចម្ងល់ដែលមាន,9.433962264150944,33.33333333333333,2,3,0,3,0,0
-images/test/P-YNQLB6_14.png,images/test/P-YNQLB6_14.png,khmer_hw_ocr_v1.0_gold,Khmer,នៅក្នុងប្រធានខាងលើ ឱ្យកាន់តែមានអត្ថន័យក្បោះក្បាយ,នៅក្នុងប្រធានខាងលើចលើឱ្យកាន់តែមានអត្ថន័យក្បោះក្បាយ,6.0,20.0,0,0,3,0,0,2
-images/test/P-YNQLB6_17.png,images/test/P-YNQLB6_17.png,khmer_hw_ocr_v1.0_gold,Khmer,សំដៅលើ ជ័យជំនះ ភាពគាប់ប្រសើរជាទីពេញចិត្ត។ ឯពាក្យ,សំដៅលើជ័យជំនះភាពគាប់បសើរជាវីពេញចត្ត។ ឯពាក្យ,8.88888888888889,35.714285714285715,1,3,0,3,0,2
-images/test/P-YNQLB6_19.png,images/test/P-YNQLB6_19.png,khmer_hw_ocr_v1.0_gold,Khmer,មិនសមបំណង។ តាមន័យនេះ ប្រធានខាងលើចង់បង្ហាញពីសកម្មភាព,មិនសមបំណង។ តាមន័យនេះប្រធានខាងលើចង់បង្ហាញពីសកមុភាព,4.081632653061225,7.6923076923076925,1,1,0,1,0,0
-images/test/P-YPWHCY_13.png,images/test/P-YPWHCY_13.png,khmer_hw_ocr_v1.0_gold,Khmer,ក៏ចាប់ផ្តើមមានជីវិតកើតឡើង ប៉ុន្តែស្ថិតនៅក្នុង,ក៏ច បប់ផ្តើម មានជី វិតកើតឡើង ប៉ុន្តេស្តិតនៅក្នុង,6.8181818181818175,44.44444444444444,3,0,0,3,0,1
-images/test/P-ZAKWJW_00.png,images/test/P-ZAKWJW_00.png,khmer_hw_ocr_v1.0_gold,Khmer,មេរៀនទី4,មេរៀនទី4,0.0,0.0,0,0,0,0,0,0
-images/test/P-ZAKWJW_02.png,images/test/P-ZAKWJW_02.png,khmer_hw_ocr_v1.0_gold,Khmer,ស័កធរណីកាល,សកធរណីកាល,10.0,66.66666666666666,0,1,0,1,1,0
-images/test/P-ZAKWJW_19.png,images/test/P-ZAKWJW_19.png,khmer_hw_ocr_v1.0_gold,Khmer,កាល? (រៀបរាប់),កាល។ (រៀបរាប់),7.6923076923076925,20.0,1,0,0,1,0,0
-images/test/P-ZBJZKM_02.png,images/test/P-ZBJZKM_02.png,khmer_hw_ocr_v1.0_gold,Khmer,ទៅដោយការរើសអើង ព្រោះមានការបែងចែក,ទៅដោយការរើសាអើង ព្រោះមានការបែចែក,6.451612903225806,42.857142857142854,0,1,1,2,0,1
-images/test/P-ZBJZKM_03.png,images/test/P-ZBJZKM_03.png,khmer_hw_ocr_v1.0_gold,Khmer,រវាងប្រជាជន ម្ចាស់ស្រុក និងពួកអ្នកចំណូលថ្មី,រវាងប្រជាជន ហស់ស្រុក ឯិងពួកអ្នកចំណូលថ្មី,12.195121951219512,22.22222222222222,2,3,0,2,0,0
-images/test/P-ZBJZKM_06.png,images/test/P-ZBJZKM_06.png,khmer_hw_ocr_v1.0_gold,Khmer,គ្មានសិទ្ធសេរីភាពអ្វីទាំងអស់។,គ្មានសិម្ធសេរីភាពអ្វីទាំងអស់។,3.4482758620689653,16.666666666666664,1,0,0,1,0,0
-images/test/P-ZBJZKM_07.png,images/test/P-ZBJZKM_07.png,khmer_hw_ocr_v1.0_gold,Khmer,5. ជីវិតមនុស្សរាល់រូបក្នុងសម័យខ្មែរក្រហមគ្មានតម្លៃ,រ.ជីវិតបនុស្សរាល់រួបក្នុងសម័យខ្មែរក្រហមគ្នមានតម្លៃ,8.0,41.66666666666667,3,0,1,4,0,1
-images/test/P-ZBJZKM_13.png,images/test/P-ZBJZKM_13.png,khmer_hw_ocr_v1.0_gold,Khmer,3. ដើម្បីយកប្រជាជនខ្មែរទៅសម្លាប់ចោលខ្មែរក្រហម,"3., នើម្តីយកប្រជាជនខ្មែរទៅសម្លាបចេលខ្មែរក្រហម",11.363636363636363,30.0,3,1,1,3,0,0
-images/test/P-ZBJZKM_15.png,images/test/P-ZBJZKM_15.png,khmer_hw_ocr_v1.0_gold,Khmer,យកទៅសាលាកាលេស,យកទៅសាលាកាលេស,0.0,0.0,0,0,0,0,0,0
-images/test/P-ZBJZKM_16.png,images/test/P-ZBJZKM_16.png,khmer_hw_ocr_v1.0_gold,Khmer,យកទៅកសាងឡើងវិញ,យកទៅកសាងឡើងវិញ,0.0,0.0,0,0,0,0,0,0
-images/test/P-ZBJZKM_17.png,images/test/P-ZBJZKM_17.png,khmer_hw_ocr_v1.0_gold,Khmer,ឱ្យទៅដាំដំឡូង,ឱ្យទៅពាំដំឡូង,7.6923076923076925,25.0,1,0,0,1,0,0
-images/test/P-ZQZ87P_05.png,images/test/P-ZQZ87P_05.png,khmer_hw_ocr_v1.0_gold,Khmer,នៃច្បាប់ការងារ,ន់ច្បាប់ការងារ,7.142857142857142,33.33333333333333,1,0,0,1,0,0
-images/test/P-ZQZ87P_11.png,images/test/P-ZQZ87P_11.png,khmer_hw_ocr_v1.0_gold,Khmer,កម្មករនិយោជិកច្បាស់លាស់,កម្មករនិយោជិកច្បាស់លាស់,0.0,0.0,0,0,0,0,0,0
-images/test/P-ZQZ87P_17.png,images/test/P-ZQZ87P_17.png,khmer_hw_ocr_v1.0_gold,Khmer,ធ្វើការមួយពេលៗធ្វើឈប់ៗនិងធ្វើការមួយរដូវៗ,ធ្វើការមួយពេលៗចើឈប់ៗនិងធ្វើការមួយរដូវៗ,7.5,8.333333333333332,1,2,0,1,0,0
-images/test/P-ZQZ87P_19.png,images/test/P-ZQZ87P_19.png,khmer_hw_ocr_v1.0_gold,Khmer,កម្មករនិយោជិតយកកម្រៃជើងសា,កម្មករនិយោធិតយកកម្រែជើងសា,8.0,33.33333333333333,2,0,0,2,0,0
-images/test/P-ZQZ87P_24.png,images/test/P-ZQZ87P_24.png,khmer_hw_ocr_v1.0_gold,Khmer,ថ្ងៃឬមួយ,ថ្ងៃឬមួយ,0.0,0.0,0,0,0,0,0,0
+image_id,gt,prediction
+P-3282VT_03,ព្រះរាមសុខចិត្តចុះចាញ់ ហើយព្រមចាកចេញពីនគរព្រោះតែមិន,ព្រះរាមសុបចិត្តចុះ ចាញ់ ហើយព្រមចាកចេញពីនគរព្រោះតែមិន
+P-3282VT_05,ពីនេះទៅទៀត ព្រះរាមក៏ធ្លាប់បរាជ័យក្រោមថ្វីដៃរបស់ក្រុង,ពីនេះពៅរៀត ព្រះ ភាមក៏ ឆ្លាប់បរាជ័យចកោមថ្វាដរបស់ក្រុង
+P-3282VT_06,រាពណ៍ផងដែរ នៅពេលដែលព្រះអង្គចាញ់បោកក្រុងរាពណ៍,ភពណ៍ផង់ដែលនៅពេលដែលព្រះអង្គចាញ់បោក(តុងរុពណ៍
+P-3282VT_11,ពេលដែលបាត់នាងសីតា ព្រះរាមរកនាងសីតាពុំឃើញ ក៏យំ,ពេលដែលបាត់នាងសីតាពះរាមរកនាង សីតាពុំដើញ ក៏យ៏
+P-3282VT_13,គឺព្រះរាមក៏ទទួលបានភាពបរាជ័យលើសេចក្តីស្នេហារបស់ខ្លួន,គឺព្រះកមក៏ទទួលបានភាពបរាជ័យលើសេចក្តី ស្នេហារបេស់ខ្លួន
+P-3282VT_14,សារជាថ្មីម្តងទៀត ពោលគឺនៅពេលដែលព្រះរាមមានការគិត,សាដៅ្មីម្តងទៀតពោលគឺនៅពេលដែលព្រះរាមមានការគិត
+P-3282VT_22,មើលមុននេះបន្តិច ព្រះរាមក៏ធ្លាប់ត្រូវបានចាញ់ប្រៀបលើកូន,មើលមូននេះបន្ថិច ពរះរាមក៏ឆ្លាប់តរូវបានចូញ់ប្រៀបលើកូន
+P-3WTCWW_00,ឆ្នាំមុន។ ស័កនេះ មាន 3 សម័យកាល គឺកាល,ឆ្នាំមុន។ ស័កនេះមាន3សាម័យកាលគឺ កាល
+P-3WTCWW_01,+ កាលសម័យក្រេតាសេ (65 - 136 លានឆ្នាំ),+ កាល សម័យក្រោតាសេ ( ទេ-34លោះឆ្នាំ)
+P-3WTCWW_04,1.3. ស័កប៉ាឡេអូសូអ៊ិច,13 សឹកប៉ាឡេអូសូអ៊ិច
+P-3WTCWW_09,+ កាលសម័យពែមីញាង (225 - 280 លានឆ្នាំ),+ កាលសម័យពែមីញាង (125. 220 លានឆ្នាំ)
+P-3WTCWW_10,+ កាបូនីផែ (280 - 345 លានឆ្នាំ),+ កាបូនីផៃ (220-545លានន្នាំ)
+P-3WTCWW_11,+ ដេវ៉ូញាង (345 - 395 លានឆ្នាំ),+ ដេវ៉ូញង (34S- 395លានធ្នាំ)
+P-3WTCWW_12,+ ស៊ីលុយរ្យាង (395 - 430 លានឆ្នាំ),+ ស៊ីលីយរ្យាង (595- 430លានឆ្លាំ)
+P-3WTCWW_14,+ កំប្រ៊ីយាង (500 - 570 លានឆ្នាំ)។,+កំ ប្រីយាង (505>0 6កSឆ្នំ)។
+P-3WTCWW_15,1.4. បុរេកំប្រ៊ីយៀង,"1.4, បុរកំម្រីយៀង"
+P-3WTCWW_17,អ្វីខ្លះ?,អីខ្លះ?
+P-4LL7FQ_01,រំលឹកបញ្ញត្តិ,រំលឹកបញ្ញាតិ
+P-4LL7FQ_05,អក្សរសិល្ប៍នេះតែងលើកយកអច្ឆរិយបុគ្គល ទេវត,អក្សរសិស្បនេះតែងលើកយកអចចរិយបុគ្គលទត
+P-4LL7FQ_12,2. លក្ខណៈសម្គាល់រឿងបែបពុទ្ធនិយម,១. លក្ខលៈសម្គាល់រឿងបែបពុទ្ធនិយម
+P-4LL7FQ_13,អក្សរសិល្ប៍បែបពុទ្ធនិយម សម្គាល់អត្ថបទអក្សរ,អក្សរសិល្ប៍បែបពុទ្ធនិយមសគ្គាល់រត្ថបទររក្សរ
+P-4LL7FQ_14,សិល្ប៍ណាដែលមានទំនាក់ទំនងទៅនឹងលទ្ធិពុទ្ធសាសនា,សិល្ប៏ណាដែលមានទំនាក់ទំនងទៅនឹងល្ធិពុទ្ធសាលដា
+P-4LL7FQ_15,គឺលើកយកសកម្មភាពពោធិសត្វក្នុងការកសាងបារមី ឬ,គឺលើកយកសាកម្មភានពេធិសត្វក្នុងការកសាទបារមី ឬ
+P-4YRXTA_08,គេទទួលស្គាល់លើកដំបូង?,គេទទួលស្គាល់លើក ដំបូង?បលម
+P-6LFUFZ_00,ចម្លើយ,ចម្លើយ
+P-6LFUFZ_12,2. កំណត់ពីប្រភេទនៃសព្វនាមនីមួយៗក្នុងល្បះខាងក្រោម៖,2 កំណត់ពីប្រភេទនៃសព្វនាមដីមួយៗក្នុងល្បះខាងក្រោម៖
+P-6LFUFZ_13,ក. សំជាសិស្សដែលគេស្រឡាញ់ចូលចិត្តជាងគេ។,ត.សំជាសិស្សដែលគេស្រឡាញចូលចិត្តជាងគេ។
+P-775DNU_04,ជំនឿ សាសនា ទំនៀមទម្លាប់ប្រពៃណី សិល្បៈ ភាសាអក្សរ,ជីរន្សឺសាសនា ទំនៀមទម្លាប់ប្រពៃណើ សិល្បះភាសាអក្ស
+P-775DNU_06,សំដៅដល់ការទ្រទ្រង់ស្មារតីជាតិដូចជា ការជួយរក្សាឱ្យ,សំដៅដល់ការទ្រទ្រង់ស្មារតីជាតិដូចជាការជួយរក្សាឱ្យ
+P-775DNU_09,មនុស្សមកចោទ និងបកស្រាយតាមសិល្ប៍វិធីរបស់អ្នកនិពន្ធ,មនុស្សមកចោទ និងបកស្រាយតាមសិល្ប៍វិធីរបស់អ្នកនិចន្ទ
+P-775DNU_10,មានលក្ខណៈពិសេសរបស់ជាតិ ផ្អែកលើស្មារតីជាតិនិយមក្នុង,មានលក្ខណៈពិសេសរបស់ជាតិ ផ្អែកលើស្ារតីជាតិនិយមក្នុង
+P-775DNU_12,តាមការសង្កេតទៅលើទស្សនៈរបស់ប្រធានដែលពោ,តាមការសង្កែតទៅលើទស្សនះរបស់ប្រធានដែលពោ
+P-775DNU_18,ជាក់ស្តែងបើយើងក្រឡេកមើលក្នុងស្នាដៃអក្សរសិល្ប៍,ជាក់ស្តែងរបើរយើងក្រឡេកុមីលក្នុងស្នាដៃអក្សរសិល្ប៍
+P-82C8QC_01,ព្រោះអ្វី?,ព្រោះអ្វី
+P-82C8QC_11,ចម្លើយ,ចម្លើយ
+P-82C8QC_18,- សរសៃប៉ូល,-សររសប៉ូស
+P-82C8QC_20,ភ្ជាប់,ភ្ជាប់
+P-9BF5KS_00,ចម្លើយ,ចម្លើយ
+P-9BF5KS_12,ដោយអង្គម្ចាស់វឌ្ឍឆាយាវង្ស,ដោយអង្គច្ចាស់វឌ្ឍឆាយាវង្ស
+P-9BF5KS_13,ដែលត្រូវបានបោះពុម្ពផ្សាយវិជ្ជាស្ថាន,ដែលត្រូវបាចញោះពុម្ភផ្សាយវិជ្ជាស្ថាន
+P-9BF5KS_19,និងពិធីរៀបការដែលប្រារព្ធឡើងនៅ,និងពិធីលៀបការដែលប្រានព្ធឡើងនៅ
+P-ATPHCU_19,និយាយកាន់ជើងមតិទី2 នេះឱ្យខ្លាំងក្លា ដោយឆ្លើយប្រ,និយាយកាន់ជើងមតិទី2 នេះឪ្យខ្លាំងក្លាដោយឆ្លើយប្រ
+P-BQKUX6_01,ចិត្តអាក្រក់ពិសពុល។,ចិត្តអាក្រក់ពិសពុល។
+P-CA4JWV_00,ពិធីបុណ្យផ្សេងៗ,ពម្ពិធ្បុស្ស) ផ្យេងៗ
+P-D9ULX2_03,ចម្លើយ,ចម្លើយ
+P-D9ULX2_11,ព្រះកាលដែលព្រះពោធិសត្វយោនយកកំណើតជាព្រះតេ,ព្រះកាលដែលព្រះពោធិសត្វយោនយកកំណើតជាព្រលេ
+P-D9ULX2_16,ការតាំងចិត្តយ៉ាងមុតមាំក្នុងផ្លូវធម៌របស់ព្រះតេមិយ,ការតាំងចិត្តយ៉ាងបុតមាក្នុងផ្លូវធម៏របស់ព្រះតេមិយ
+P-D9ULX2_21,គ្រប់ៗគ្នា។,គ្រប់ៗគ្នា។
+P-DETCRG_05,"ផ្សេងៗរបស់សង្គម។ រីឯពាក្យថា ""ទ្រទ្រង់"" មាន","រផ្សេង្យរបស់សង្កម។ វឯពាកជ្ជរា ""/៛ប្រង""មាន"
+P-DETCRG_09,"""គង់វង្ស"" មានន័យថា ការថែរក្សាឱ្យបានគង់ មិន",""" គង់វិង្ស "" មានន័យថា ការ ថៃរក្សា ឱ្យបាន តង់ មិន"
+P-DFBMX6_06,នេះ។,1នេះ។
+P-DFBMX6_17,ថ្ងៃមុខ។,វ្ងមុខ។
+P-DRJ9C7_00,មុននឹងឈានទៅដល់ការបកស្រាយប្រធានខាងលើឱ្យមានន័យ,មុននឹងឈាមទៅដល់ការបកស្រាយប្រធានខាងលើឱ្យមានជ័យ
+P-DRJ9C7_06,និងប្រាជ្ញាស្មារតីឱ្យបានចម្រើនលូតលាស់ដោយវិទ្យាសាស្ត្រ ឬ,និងប្រាជស្មាតីឱ្យបានចម្រើនសូតលស់ដោយវិទ្ឡាសាស្តរឬ
+P-DRJ9C7_08,អក្សរសិល្ប៍ខ្មែរគឺបានចូលរួមចំណែកយ៉ាងសំខាន់ក្នុងការនៃអរិយធម៌,អស្សរសិស្ស៍ វថ្មែរ គឺបាន់ចូលរួមចវៃលាកយ៉ាងសំពន់ក្នុងការនៃអរិយធន៍
+P-DRJ9C7_16,ខ្មែរ ជាពិសេសសិល្បៈទាំងអស់នេះបានចូលរួមចំណែកយ៉ាង,ខ្មែរ ជតិសេសសិល្បៈ ទាំង អស់នេះ បាន ចូលរូបចំណែកយ៉ង
+P-DRJ9C7_17,សំខាន់ក្នុងការទ្រទ្រង់វប៌្បធមជាតិឱ្យបានគង់វង្សយូរអង្វែង,សេមន់ក្នុងការប្រទ្រដ់វបួធមំជាតិឱ្យបាន គង់វំង យូរអង្វែង
+P-DRJ9C7_18,ក្នុងគោលបំណងលើកស្ទួយជាតិមាតុភូមិយើងឱ្យកាន់តែរីក,ក្នុងគេលបំណាងលើកស្ទួយជាតិមាតុភូមិយើងឪ្យកាន់តែរីក
+P-DXQPE6_00,សំណួរចម្លើយ,សំណួរចស្លើយ
+P-DXQPE6_10,ជាអ្នកបង្រួបបង្រួមជាតិ ជាអ្នកផ្សះផ្សារជាតិ,ជាអ្នកបង្រួបបង្រួមជាតិជាអ្នកផ្សះផ្សារជាតិ
+P-DXQPE6_12,ឆ្នាំ១៩៩៣ដែលកើតចេញពីការដណ្តើមឥទ្ធិពល,ឆ្ងាំ១៩តែដែលកើតចេញពីការជណ្តើមឥទ្វិពល
+P-DXQPE6_14,កម្ពុជាបង្កើតបានជារដ្ឋាភិបាលចម្រុះ,កម្ពុជាបង្កើតបានជារន្លាវិបាលចម្រុះ
+P-E3X836_09,សូដ្យូមក្នុងឈាម។,.សូដ្យូមក្នុងឈាម។
+P-E3X836_25,ស្មើ 300 ខ្នាតកាបូន។,ឃ្មី 3៧ខ្នាតកាបុខ។
+P-FFPH5H_00,ប្រទេសម៉ាឡេស៊ី,ទទេសមាំឡេសី
+P-FFPH5H_01,មេរៀនទី 2,មេរៀនទីង
+P-FFPH5H_07,ម៉ាឡេស៊ី ឥណ្ឌា កាណាដា។,ម៉ាឡេស៊ីឥណ្ឌា កា ណាទា។
+P-FFPH5H_10,ប្រទេសម៉ាឡេស៊ីគឺ,0៧ទសមាឡេស៊ីគឺ
+P-FFPH5H_11,ព្រំដែនគោក,ព្រំនគោក។
+P-FFPH5H_12,នៅតំបន់ខាងលិចជាប់ប្រទេសថៃនៅភាគខាងជើង,ឈៅតំមប់ខាទលិចបាប់(ទេះវែទៅបាកខាងបើទ
+P-FFPH5H_21,ភាសាផ្លូវការ,ភាសាផ្ល) ការ
+P-FHAB94_01,បំណិន,បំណិន
+P-FHAB94_02,ចលនាអក្សរសិល្ប៍,ចលនាអក្សរសិល្ប៍
+P-FHAB94_03,និយមន័យ,និយមន័យ
+P-FHAB94_04,ចលនាអក្សរសិល្ប៍ គឺជាដំណើរប្រែប្រួលនៃអក្សរសិល្ប៍,ចលនាអក្សរសិល្ប៍ គឺជាដំណើងប្រែប្រួលចំនលែរក្សរសិក្ឈី
+P-FHAB94_08,អក្សរសិល្ប៍ព្រាហ្មណ៍និយម ពុទ្ធនិយម ខេមរនិយម,អក្សរសិល្ប៍ព្រាហ្មាានិយមពុទ្ធនិយម ខេយនិយម
+P-FHAB94_09,និងបរទេសនិយម។,និងបរទេសនិយម។
+P-FHAB94_10,ចម្លើយ,ចម្លើយ
+P-G6PS5L_01,ដឹង ដែលគេសំដៅទៅលើ ជំនឿ ការជឿលើអាទិទេព ទេវតា,ដឹង ដែលគេសំដៅ ទៅលើ ជំដឿ ការធឿលើ អាទិខេព ខេវតា
+P-G6PS5L_03,ពាក្យសម្បថ ព្រេងវាសនា បញ្ញាញាណ ការទស្សទាយ,ពាក្យសម្បច់ព្រេងវាស បញ្ញាពក្ឌណៈ ការទស្សទាយ
+P-G6PS5L_05,ប្រតិបត្តិយ៉ាងខ្ជាប់ខ្ជួន ការបួសក្នុងសំណាក់សាសនា។ ឯសីល,ប្រតិបត្តិយ៉ាងខ្ពាប់ខ្លួះ ការខួសក្នុងសំណាក់សាសទា។ ងសើល
+P-G6PS5L_11,សិល្ប៍មាន កំណាព្យ សុភាសិត សំបុត្រ ចម្រៀង ក្រាំង,សល្ប៍ មាន កំណាព្យ សុភាសិត សំបុត្រ ចម្រៀង ក្រាំង
+P-G6PS5L_16,ទុកដាក់កូនចៅ ការប្រកបរបរចិញ្ចឹមជីវិត មធ្យោបាយធ្វើ,ខុកដាក់ក្យនទៅ ការប្រកាមរបរចិញ្ចឹមជីវិត មធ្យោបាយធ្វើ
+P-G9L3FT_01,- វាយតម្លៃប្រធាន (ចុះបន្ទាត់) ត្រូវផ្អែកលើការធ្វើសំ,- វាយតាម្លៃបធាន (្រុះបន្ទាត់) ត្រូវផ្អែកលើការធ្វើសំ
+P-G9L3FT_21,រម្យស្របតាម…,រម្សស្របតាម
+P-HNUCF4_06,តើមូលហេតុអ្វីខ្លះដែលនាំឱ្យសេដ្ឋកិច្ចប្រទេសម៉ាឡេ,តើមូលហេតអីខ្លះដេលនាបសេដ្ឋកិចប្រទេសម៉ាទឡ
+P-JHL4J2_00,សកម្មភាពរបស់គាត់ផ្ទាល់ ដែលគាត់ជាមនុស្សដែលមាន,អកម្មភាពរបស់កាត់ផ្ទាល់ ដែលគាត់ជាមនុលដែលមាន
+P-JN2W42_03,នៅពេលពន្លកជីវ្ហាវិញ្ញាណត្រូវបានភ្ញោច កោសិកាពន្លកជី,នៅពេលពន្ធកជីវ្ហាវិញាណត្រូវបានក្ោចកោល់ភាពន្ួកជី
+P-JN2W42_05,ខួរក្បាល ត្រង់កំពកសៀតផ្កា តាមរយៈសរសៃប្រសាទវិញ្ញាណ,ខលួរក្បាល ត្រន់កំពកស្សៀតផ្កា តាសរយៈសរសប្រសាទវញ្ជាល)
+P-JN2W42_07,+ អណ្តាតរបស់ក្មេងមានពន្លកជីវ្ហាវិញ្ញាណច្រើនជាង,+សណ្តាតរបស់ក្មេងមានពន្លកជិ្ហាវិញ្ញាលាច្រើនសាង
+P-JN2W42_09,ភាពរួសនឹងរសជាតិច្រើនជាង។,ភាពរួសនឹងរសជាតច្រើនសង។
+P-JN2W42_11,ជាតិមូលដ្ឋាន 4 គឺ,ជាត់សូលដ្ឋាន 4 គឺ
+P-JN2W42_12,- ផ្នែកខាងចុងអណ្តាត រួសនឹងរសជាតិផ្អែម។,-ផ្នែកខងចុងសណ្តាតរួលនឹងសេជាតិ?ជួម។
+P-JN2W42_14,នឹងរសជាតិប្រៃ។,នឹឯរសជាតិវប្រ។
+P-JN2W42_16,រួសនឹងរសជាតិជូរ។,រួសនឹងរសជាល់ូរ។
+P-JN2W42_17,- ផ្នែកគល់អណ្តាត រួសនឹងរសជាតិល្វីង។,-ផ្នែកគល់អណ្តាតរួសនឹងរសជាតិល្វីង។
+P-JYMECP_01,ក. ការបង្ហាញអត្ថបទ,ក.ការបង្ហាញអត្ថបទ
+P-JYMECP_12,សន្ទុះក្រោយមក,សន្ទុះក្រោយមក
+P-KTTPE7_00,អំណាន ព្រះរាមលើកធ្នូ,អំណាកព្ររោមលើកធ្នា
+P-KTTPE7_01,ក. សិក្សាពាក្យគន្លឹះ,ក. សិក្សាពាក្យគន្លឹះ
+P-KTTPE7_14,ចំពោះព្រះពុទ្ធ ឬក្សត្រិយ៍ឱ្យពេញលក្ខណៈ។,ចំពោះព្រះពុទ្ធ ឬក្សត្រិយ៍ឱ្យពេញលក្ខលាៈ។
+P-LPH586_16,ជាទីប្រឹក្សា,គីមជាទីប្រឹក្សា
+P-LPH586_18,មនុស្សម្នាក់ៗ,មនុស្សម្នាក់ៗ
+P-M745RW_10,I. មូលហេតុនៃវត្តមានបារាំង,។ សូលហេតុវ វត្តមានបារ៉ាង
+P-M745RW_15,ប្រទេសកម្ពុជាកាន់តែធ្លាក់ចុះទន់ខ្សោយ ទឹកដីកាន់តែ,ប្រទេសកម្ពុជាកាន់តែស្លាក់ខុះទន់ខ្សោយទឹកជីកាន់ីត
+P-N5FRXL_04,ពាក្យគន្លឹះខាងលើនេះ ប្រធានទស្សន:ចង់បង្ហាញអោយយើងឃើញ,ពាក្យកន្លឹខោងលើនេះប្រធានទស្សនចងបង្ហាញលោយយើងដេញ
+P-N5FRXL_07,ជាការពិតណាស់ វប៌្បធមជាផ្នែកសំខាន់មួយនៃអរិយធម៌ត្រូវ,ជាការពិតណាស់ វប្បធម៏ជាឆ្នើកសំខាន់មួយដៃអរិយធម៍ត្រូវ
+P-N5FRXL_08,បានអ្នកនិពន្ធបញ្ជ្រាបទៅរាល់ស្នាដៃអក្សរសិល្ប៍ខ្មែរ ពិសេសអក្សរ,បានអ្នកនិពន្ធបញ្ជ្រាបទៅរាល់ស្នាេលក្សរសិល្ប៍ខ្មែរពិសេសអក្សរ
+P-N5FRXL_09,សិល្ប៍ទាំងនោះបានចូលរួមចំណែកយ៉ាងខ្លាំងនិងសំខាន់ក្នុងការទ្រទ្រង់,សិល្ប៍ទាំបនោះបានចូលរួមចំលោកយ៉ាងខ្លាំងនិងសំខាន់ក្នុងការទ្រទ្រង់
+P-N5FRXL_14,ជាដើម។ មួយវិញទៀតគឺខាងផ្នែកចំណេះដឹងដែលមានដូចជាជំនឿ,ជាមើមយមួយវិញ្ញទៀតគឺហងឆ្នើកចំណោះមិងលើលមានដូចជាដនឿ
+P-N5FRXL_15,សាសនា សីលធម៌ និងវិទ្យាសាស្ត្រ។ ហើយជាចុងក្រោយនោះគឺការអនុវត្ត,សាសនាសីលធម៍និងវិច្យាសាស្ត្រយ. ហើយជាចុងក្រោយណតើការនុវត្ត
+P-N5FRXL_17,អប់រំ ព្រមទាំងច្បាប់ផ្សេងៗទៀត។ នៅក្នុងផ្នែកខាងបីខាងលើនេះ,អប់រព្រមទាំងច្ចាប់ផ្សេងៗទៀត។នៅក្នុងឆ្នើកខាងបំខាងលើនេះ
+P-NHMT9F_00,ចម្លើយ,ចម្លើយ
+P-NHMT9F_03,ប្រាស់ពាក្យពេចន៍ និងភាសាហាក់មើលឃើញនឹងភ្នែក,ប្រាស់ពាក្យពេចន៍និងភាសាហាក់មើលឃើញនិងភ្នែក
+P-NHMT9F_09,ខ្លឹមសារអត្ថបទជាពាក្យសម្រាប់ទុំនិងពេជ្រត្រូវបាន,ខ្លឹមសារអត្ថបទជាពាក្យសម្រាប់ទុំនិងពេជ្យត្រូវបាន
+P-NHMT9F_10,ព្រះរាជាពេញចិត្តឱ្យទៅធ្វើជាអ្នកចម្រៀងថ្វាយព្រះ,ព្រះទាជាពេញចិត្តឱ្យទៅធ្វើជាអ្នកចម្រឿងថ្វាយព្រះ
+P-NHMT9F_14,ពេជ្របានចូលទៅលាម្តាយនិងថ្វាយបង្គំលាលោកគ្រូ,ពេជ្យបានចូលទៅលាម្តាយនិងថ្វាយបង្កលាលោកគ្រូ
+P-NHMT9F_16,អត្ថបទខាងលើនេះនិយាយពីការចាកចេញរបស់ទុំ,អត្ថបទខាងលើនេចនិយាយពីការចាកចេញរបស់ទុំ
+P-NZE3BK_07,ភាសាប្រទេសផ្សេងទៀតផងដែរដូចជា សៀម ចិន វៀតណាម បារាំង,ភាសាប្រទេសផ្សេងរៀតផងដែរដូចជា សៀមចិនវៀតណាមបារាំង
+P-NZE3BK_08,ព្រោះយើងធ្លាប់ទទួលឥទ្ធិពលពីប្រទេសទាំងនេះ តែបច្ចុប្បន្នយើងប្រើ,ព្រោះយើងស្លាប់រទួលឥិន្ធិពលពីប្ររេសទាំងនេះ តែបច្ចុប្បន្នយើងប្រើ
+P-NZE3BK_11,ពីតម្លៃនៃវប៌្បធម ដោយអ្នកនិពន្ធយើងតែងប្រើដើម្បីផ្សព្វផ្សាយនូវ,ពីតម្លៃនៃវប្បធម៌ ដោយអ្នកនិពន្ធយើងតែងប្រើដើម្បីផ្សព្វផ្សាយនូវ
+P-NZE3BK_15,ដែលសុទ្ធសឹងតែជាភាពច្នៃប្រឌិតរបស់សិល្បករខ្មែរ ហើយត្រូវបាន,ដែលសុន្លឹងតែជាភាពច្នៃប្រឌិតរបស់សិល្បករខ្មែរ ហើយត្រូវបាន
+P-NZE3BK_16,សម្តែងឡើងតាមរយៈកាយវិការ សម្លេងរបស់អ្នកសម្តែង និងឧបករណ៍,សម្តែងឡើងតាមរល្ះកាយរិការ សម្លេងរបស់អ្នកសម្តែង និងឧបករណ៍
+P-PJY38G_07,ដែលក្រោយមកធ្វើឱ្យមានដំណើរលំអងកើតឡើង។,ដលក្រោយមកធ្វើឱ្យមាននំណើរលំសទ កើតឡាង។
+P-PJY38G_08,84. អង់ស្យូស្ពែមបង្កកំណើតបាននៅពេលគ្រាប់លំអង,1.អង់ស្យូស្តែមបង្កកំណើតមាននៅពេលគ្រាបលំអង់
+P-PJY38G_12,របស់ពួកគេ។,របស់ពក គេ។
+P-PJY38G_14,នៅក្នុងប្លោកលំអងខ្ចី មានកោសិកាមេឈ្មោះ មីក្រូស្ប៉,លេក្នុទ បោកល៏អូទខ្វីមានកោសិកាមឈ្មោះម៏ក្រស្ប៉
+P-PLEJ53_02,ក. សិក្សាពាក្យគន្លឹះ,ក. សិក្សាពាក្យគម្លិះ្ម
+P-PLEJ53_04,ពេញរាង។,ពេញរាង។
+P-PLEJ53_08,កម្លាំងកម្មដែលខ្លួនធ្វើ។,កម្លាំងកម្មដែលខ្លួនធ្វើ។
+P-PLEJ53_14,ដែលបានធ្វើល្អ។,ដែលបានធ្វើល្អ។
+P-PLEJ53_18,ល្អ។,ល្អ។
+P-PUV636_06,ពេជ្រតាមនាងប្រពន្ធចុងកុដុម្ពីក៏អាចលំអខ្លួនរបស់ពួក,ពេជ្រតាមនាងប្រពន្ធចុងកុមុម្ពីក៏អាចលំអខ្លួយបស់ពួក
+P-PUV636_09,តាំងពីបុរាណមកម្លេះ ហើយថែមទាំងជួយលើក,តាំងពីបុរាលាមកម្លេះហើយថែមទាងជួយលើកដ
+P-PUV636_22,+ កាលអាកាសរបស់រឿង,+ កាលអាកាសរបស់រឿង
+P-R22H87_11,នោះទេ គឺចង់មានន័យធៀបទៅដល់មនុស្សដែលមានចរិតឆេវឆាវ,នោះទេគឺចង់មានន័យធៀបទៅដល់មនុស្សដែលមានចរិតឆេវឆាវ
+P-R22H87_12,ដូចនៅពេលគេនិយាយ ជេរស្តីណែនាំតិចតួចបែរជាមានចិត្តគុំកួន,ដូចនៅពេលគេនិយាយដេរស្តី ណែនាំតិចតួចមែរជាមានចិត្តគុំកួន
+P-RQQLJX_00,អ្នកនិពន្ធបានឆ្លុះបញ្ចាំងពីផ្នែកតូចៗជាច្រើនក្នុងវប៌្បធមខ្មែរដូចជា,អ្នកនិពន្ធបានឆ្លុះបញ្ចាំងពី ផ្នែកតូចៗជាច្រើនក្នុងវប្បធម៍្មែរដូចជា
+P-RQQLJX_01,ជំនឿ សាសនា សីលធម៌ វិទ្យាសាស្ត្រ ភាសា អក្សរសិល្ប៍,ជំនឿ សាសនា  សីលធម៌ វីទ្យាសាស្ត្រ ភាសា អក្សូរសិល្ប៍
+P-RQQLJX_03,ទូន្មានប្រៀនប្រដៅ កីឡា ការកម្សាន្ត និងច្បាប់ទម្លាប់,ទូន្មានប្រៀនប្រដៅ គីឡា ការកម្សុន្តនឹង និងច្បាប់ទម្លាប់
+P-RQQLJX_05,សាសនា សីលធម៌ វិទ្យាសាស្ត្រជាដើម។ លើសពីនេះទៅទៀត,សាសនា សីលធម៌ វិទ្យាសស្ត្រីជាដើម។ លើសពីនេះទៅទៀត
+P-RQQLJX_06,ប្រជាជនខ្មែរយើងតែងមានជំនឿជឿលើទេវតា មន្តអាគម,ប្រជាជនខ្មែរយើងតែងមានជំនឿជឿរលើទេវតា មន្តអាគម
+P-RQQLJX_07,អបិយជំនឿ និងទស្សនៈផ្សេងៗ។ ជាពិសេសក្នុងព្រះពុទ្ធសាសនា,អងិយជំនឿ និងទសសូនៈផ្សេងៗ។ ជាពិសេសក្នុងព្រះពុទ្ធសាសនា
+P-RQQLJX_17,ទើបធ្វើឱ្យពួកគេទទួលកម្មពារភ្លាមៗ ដោយនាង,នើបធ្វើឱ្យពួកគេទទួលកម្មពារភ្លាម២ៗ ដោយនាង
+P-TUUBLB_01,ចូរបំភ្លឺ,ឱ្យងភ្លើ
+P-UAZDFE_01,ផ្លាកតិចតូនិច,ផ្លាកតិចតូនិច
+P-UKTK4Q_06,ពិត ប្រាកដ របស់មនុស្ស ក្នុងសង្គម។,ពិតប្រាកឯរបស់មនុស ក្នុងសង្គម។
+P-UKTK4Q_11,សាសនា ដែលជា ទីនិយមចូលចិត្ត គោរពបូជា របស់ ប្រជារាស្ត្រ,សារនា។ដែលជា ទីនិយមចូលចិត្ត គោរពបូជា អប់ប្រជារាស្ត្រ
+P-UKTK4Q_17,មនុស្ស ពិត ប្រាកដ។,មនុស្សពិតប្រាកឯ់។
+P-VM9KD2_00,ខ្លឹមសារអត្ថបទ,ខ្លឹមសារអត្ថបទ
+P-VM9KD2_01,បំណិន,បំណិន
+P-VM9KD2_02,ក. អត្ថបទកាព្យ,ក.អត្ថបរកាព្យ
+P-VM9KD2_05,យកគេជាញាតិ,អកគេជាញាតិ
+P-VM9KD2_08,រាប់រើសមារយាទ,រាប់រើសមាយាទ
+P-VM9KD2_09,សិចរិតត្រឹមត្រូវ។,សិចរិតត្រឹមត្រូវ។
+P-VM9KD2_10,កុំកោងហួសខ្នាត,កុំពោងហួលខ្លួត
+P-VM9KD2_13,កុំភ្លើនភ្លេចម៉ែ,កុំភ្លើនភ្លេចយ៉ៃ
+P-VM9KD2_14,កុំប្រែហួសឪ,កំប្រែហ្មសទុំ
+P-VM9KD2_15,ឃើញចាស់សក់ស្កូវ,ពំិញពស់លាក់ត្ូវ
+P-VM9KD2_16,កុំសូវមើលងាយ។,កុំសូវមើលងាយ។
+P-VM9KD2_17,អត្ថបទនេះមានខ្លឹមសារដូចតទៅ៖,អត្ថបទនេះមានខ្លឹមសារដូចតទៅ៖
+P-VM9KD2_22,ផ្លូវខុស។,ផ្លូវខុស។
+P-VM9KD2_23,ខ. អត្ថបទពាក្យរាយ,ខ. អត្ថបទពាក្យរាយ
+P-VQ6L2Z_17,ការពារជាតិ,ការពារជាតិ
+P-WJFJ2W_03,បានន័យថា ការឆី ឬ បរិភោគបានតិច ឬ សើៗ ដែលធៀប,បានជ័យថា ការធី ឬ ខវិភោគ បានតិច ។ លើៗ ដែលរៀប
+P-WJFJ2W_06,នឹងមនុស្សមានចិត្តអំណត់ ឬ ការអត់ធ្មត់ ចិត្តធ្ងន់។ ដូចនេះ,នងចនុស្សខាកចិត្តអំណត់។ឬល ការអត់ធ្មត់ ចិត្តធ្ងះ ។ ដូចនេះ
+P-WJFJ2W_07,ទស្សនៈខាងលើ តាមន័យចំបានន័យថា ម្ហូប ឬ ចំណីអាហារ,ស្សេនៈខាងលើ តាខដ័យចំបានន័យថា ខ្ហុច ឬ ចំណីអាហា៖
+P-WJFJ2W_10,បើ ម្ហូបអាហារនោះ ត្រជាក់វិញ គឺយើងអាចបរិភោគបាន,បើម្ហុងអាហារគោះ ត្រជាក់វិញ គឺយើងអាចមវិភោតបាន
+P-WJFJ2W_11,ច្រើន ហើយងាយស្រួលក្នុងការបរិភោគថែមទៀតផង។,ច្រើក ហើយដាយ ស្រួលក្នុងការ បរិភោតថែមខៀតផង។
+P-WJFJ2W_12,ចំណែកឯ ន័យធៀបវិញ គេចង់សំដៅទៅលើ មនុស្សចិត្តស្រាល,ចំណែកងម័យធៀងវិញគេចង់សំដៅទៅលើមនុស្ស ចិត្តស្រាល
+P-WJFJ2W_13,ឆាប់ឆេវឆាវ គឺធ្វើអ្វីមិនសូវកើតនោះទេ ខុសពីមនុស្សចិត្ត,ពាប់ចេវនាវ គឺធ្វើអ្វីមិ៖ស្តូវកើតគោះខេ ខុសពីមនុស្សចិត្ត
+P-WJFJ2W_14,ធ្ងន់ ធ្វើអ្វីតែងទទួលបានផលល្អ។,ចូះធ្វើអ្វីតែងទទួលបា៖ផលល្អ។
+P-WJFJ2W_18,ក្តៅឧណ្ហៗ ល្មមសិន ទើបអាចបរិភោគបាន។ ជាក់ស្តែងនៅ,ស្តៅបណ្ឌៗល្អមសិើងអាចបវិភោតបាន។ ជាក់ស្តែងនៅ
+P-WJFJ2W_20,លើកចុះពីចង្ក្រាន ហើយដួសដាក់ចានភ្លាមៗ យើងពុំអាចពិសារ,លើក ចុះពីចង្ក្រោះ ហើយដួសដាក់ពានភ្លាមៗ យើងព្ាំពាចពិសារ
+P-WL9UQ4_00,ក្រុមទី 6,ក្រុសទី6
+P-WL9UQ4_13,ច្រើនស្ថិតនៅលើផ្ទៃអណ្តាត ប៉ុន្តែក៏មានខ្លះដែរនៅលើផ្ទៃ,ច្រើងល្អិតនៅលផ្សណ្តាត ម៉ុវន្តកីសានខ្លានែរនៅលើវធ្
+P-WL9UQ4_18,+ ទម្រង់របស់ពន្លកជីវ្ហាវិញ្ញាណ,+ទម្រន់របស់ពន្ធកជីវ្ហាវិញ្ាល
+P-WXHA9V_01,+ កិច្ចចរចាទីក្រុងប៉ារីស,+ កិច្ចចរាទីក្រុងបារីស
+P-WXHA9V_02,- ថ្ងៃទី 26 កញ្ញា 1989 កងទ័ពវៀតណាមដកចេញពី,- ថ្ងេទី 26 កញញញា 989 កង់ទីពវៀតណាមផកចេញពី
+P-WXHA9V_06,ប្រឹក្សាជាតិជាន់ខ្ពស់ (SNC) នៅថ្ងៃទី 10 កញ្ញា,ប្រឹក្សាជាតិជានខ្ពស់ (។Ne) ទៅថ្ងៃទី 10 កពក្ច
+P-WXHA9V_07,1990 ដែលមានសមាជិក 12 រូប (6 រូបមកពីភាគី,010 ដែលមានសមាជិកខរូបប្រែមកពិភាគី
+P-WXHA9V_08,រដ្ឋកម្ពុជានិង 6 រូបមកពីសម្ព័ន្ធត្រីភាគី) ក្រុមប្រឹក្សា,រដ្ឋកម្ពុជានិងររបមកពីសម្ព័ន្ធត្រីភាគី)ក្រុមប្រឹក្សា
+P-WXHA9V_12,- ថ្ងៃទី 23-24 ខែមិថុនា 1991 ភាគីទាំង 4 បានស្រុះ,- ថ្ងេទី 2 -24 ខខមិថុនា ។1ភានីទាងបបានសុះ
+P-WXHA9V_15,ហត្ថលេខាលើ សន្ធិសញ្ញាសន្តិភាពហើយវិបត្តិ,ហខ្ខលេខាលើសន្ធិ សញ្ហាសន្តិភាពហើយវិបត្តិ
+P-WXHA9V_18,រី និងយុត្តិធម៌បានរៀបចំឡើងដោយអ៊ុនតាក់,ថទ នងយត្តិធម៏បានរៀបចំរឿងដោយស៊ិនតាក់
+P-WXHA9V_19,- នយោបាយឈ្នះ-ឈ្នះរបស់ហ៊ុនសែន,-នយោបាយល្វះ - ល្យះរបស់ហុនសែ3
+P-X9B2DH_06,ដែលមាននៅក្នុងដំណើររឿងគឺព្រះរាមតែងតែជោគជ័យជា,ដែលមាននៅក្នុងដំណើររឿងគឺព្រះកាមតែងតែដោគជ័យជា
+P-YMCDP8_07,រហូត។ ឆ្លងតាមការបកស្រាយនូវពាក្យគន្លឹះរួចមក ប្រធាននេះ បាន,"របូត "" នលងតាមការបកស្រាយនូវពាក្យគដ្លឹះរួចមកប្រធាននេះបាន"
+P-YMCDP8_11,ស្នាដៃអក្សរសិល្ប៍។,ស្នានៃអក្សរសិល្ប៍។
+P-YMCDP8_16,តូចៗជាច្រើនក្នុងវប៌្បធមខ្មែរដូចជាជំនឿ សាសនា សីលធម៌ វិទ្យាសាស្ត្រ,ភុពៀគាច្រើក្នាងកម្បនរិថ្មែដូដោជរឿសាសនា សីលនម៌ វិទ្យាសាស្ត្រ
+P-YMCDP8_17,ភាសា អក្សរសិល្ប៍ សិល្បៈ ព័ត៌មាន ទំនៀមទម្លាប់ ប្រពៃណី ការសិក្សា,ភាសា អក្សរសិល្ប៍ សិ្បេៈ សិត៌មាន រំរៀមរងឡ្លប់ ប្រពៃណី សសិក្ូា
+P-YMCDP8_18,ការអប់រំ កីឡា ការកម្សាន្ត ច្បាប់ផ្សេងៗ។ ប៉ុន្តែគេបានបែងចែកមែក,ការអប់រំ កឡា សរកម្សា្ត ច្បាប់ផ្សោងៗប៉ុស្តែតេបាបែងតកាមើក
+P-YMCDP8_19,ធាងធំៗសំខាន់បីគឺ ផ្នែកចំណេះដឹង ផ្សព្វផ្សាយ និងការអនុវត្ត។,ជាងផ្បសិបនថីត៍ផន្នែរតណះនិង ផសែៗផ្សំបរតកងំពាងនំសត្តិ។
+P-YNQLB6_03,ចូរបញ្ជាក់។,ចូរបញ្ជាក់។
+P-YNQLB6_04,សេចក្តីអធិប្បាយ,សេចក្តីអជប្បាយ
+P-YNQLB6_12,សកម្មភាពអ្វីខ្លះ?,សាកមុភពេអ្វខ្លះ?
+P-YNQLB6_13,ដើម្បីជាចក្ខុវិស័យនៅក្នុងចង្អុលបង្ហាញរាល់ចម្ងល់ដែលមាន,ដើម្បី ជរចកខវស័យនៅក្នុងចង្អុលបង្ហាញបាល់ចម្ងល់ដែលមាន
+P-YNQLB6_14,នៅក្នុងប្រធានខាងលើ ឱ្យកាន់តែមានអត្ថន័យក្បោះក្បាយ,នៅក្នុងប្រធានខាងលើចលើឱ្យកាន់តែមានអត្ថន័យក្បោះក្បាយ
+P-YNQLB6_17,សំដៅលើ ជ័យជំនះ ភាពគាប់ប្រសើរជាទីពេញចិត្ត។ ឯពាក្យ,សំដៅលើជ័យជំនះភាពគាប់បសើរជាវីពេញចត្ត។ ឯពាក្យ
+P-YNQLB6_19,មិនសមបំណង។ តាមន័យនេះ ប្រធានខាងលើចង់បង្ហាញពីសកម្មភាព,មិនសមបំណង។ តាមន័យនេះប្រធានខាងលើចង់បង្ហាញពីសកមុភាព
+P-YPWHCY_13,ក៏ចាប់ផ្តើមមានជីវិតកើតឡើង ប៉ុន្តែស្ថិតនៅក្នុង,ក៏ច បប់ផ្តើម មានជី វិតកើតឡើង ប៉ុន្តេស្តិតនៅក្នុង
+P-ZAKWJW_00,មេរៀនទី4,មេរៀនទី4
+P-ZAKWJW_02,ស័កធរណីកាល,សកធរណីកាល
+P-ZAKWJW_19,កាល? (រៀបរាប់),កាល។ (រៀបរាប់)
+P-ZBJZKM_02,ទៅដោយការរើសអើង ព្រោះមានការបែងចែក,ទៅដោយការរើសាអើង ព្រោះមានការបែចែក
+P-ZBJZKM_03,រវាងប្រជាជន ម្ចាស់ស្រុក និងពួកអ្នកចំណូលថ្មី,រវាងប្រជាជន ហស់ស្រុក ឯិងពួកអ្នកចំណូលថ្មី
+P-ZBJZKM_06,គ្មានសិទ្ធសេរីភាពអ្វីទាំងអស់។,គ្មានសិម្ធសេរីភាពអ្វីទាំងអស់។
+P-ZBJZKM_07,5. ជីវិតមនុស្សរាល់រូបក្នុងសម័យខ្មែរក្រហមគ្មានតម្លៃ,រ.ជីវិតបនុស្សរាល់រួបក្នុងសម័យខ្មែរក្រហមគ្នមានតម្លៃ
+P-ZBJZKM_13,3. ដើម្បីយកប្រជាជនខ្មែរទៅសម្លាប់ចោលខ្មែរក្រហម,"3., នើម្តីយកប្រជាជនខ្មែរទៅសម្លាបចេលខ្មែរក្រហម"
+P-ZBJZKM_15,យកទៅសាលាកាលេស,យកទៅសាលាកាលេស
+P-ZBJZKM_16,យកទៅកសាងឡើងវិញ,យកទៅកសាងឡើងវិញ
+P-ZBJZKM_17,ឱ្យទៅដាំដំឡូង,ឱ្យទៅពាំដំឡូង
+P-ZQZ87P_05,នៃច្បាប់ការងារ,ន់ច្បាប់ការងារ
+P-ZQZ87P_11,កម្មករនិយោជិកច្បាស់លាស់,កម្មករនិយោជិកច្បាស់លាស់
+P-ZQZ87P_17,ធ្វើការមួយពេលៗធ្វើឈប់ៗនិងធ្វើការមួយរដូវៗ,ធ្វើការមួយពេលៗចើឈប់ៗនិងធ្វើការមួយរដូវៗ
+P-ZQZ87P_19,កម្មករនិយោជិតយកកម្រៃជើងសា,កម្មករនិយោធិតយកកម្រែជើងសា
+P-ZQZ87P_24,ថ្ងៃឬមួយ,ថ្ងៃឬមួយ

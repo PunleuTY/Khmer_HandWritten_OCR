@@ -73,7 +73,7 @@ Training stopped at 150k because the last step improved by less than 1 point.
 
 - Test set: 217 gold lines, never used for training or model choice.
 - Inference: `tesseract --psm 13`, one line per call, CPU.
-- Official scorer: the team's KHCWER (`utils/`, commit 17e44f0): normalized text, per-line CER and WER with the longer
+- Official scorer: the team's shared KHCWER evaluator (`shared.metrics` in the repo root, matching commit 17e44f0): normalized text, per-line CER and WER with the longer
   string as denominator, `khmercut` word segmentation for WER, mean over lines.
 - 95% CI: bootstrap over test lines (2,000 resamples, seed 0).
 

@@ -19,7 +19,7 @@ Full fine-tuning of NetraOCR, a 19.2M-parameter Khmer and English text-line reco
 - Fine-tuning helps on almost every line (paired bootstrap p < 0.001).
 - 1,606 in-domain gold lines give about 97% of the gain; adding 11,007 public lines improves CER by a further 1.0 point, which is **not significant** (p ≈ 0.22).
 - Inference cost is unchanged: 63–68 ms per line on a laptop CPU for all three models.
-- All numbers use the team's shared KHCWER evaluator (`utils/`), the same as the other models on `main`.
+- All numbers use the team's shared KHCWER evaluator (`shared.metrics`), the same as the other models in the repository.
 
 The submitted predictions are those of **NetraOCR-FT, gold + public**: `predictions.csv` and `prediction_cer_wer.csv`.
 
@@ -153,7 +153,7 @@ text = rec(PIL_image).text
 
 ## 6. Evaluation Methodology
 
-Every model in the study is scored with **KHCWER** ([keosaly/KHCWER](https://github.com/keosaly/KHCWER), commit `17e44f0`); the copy in `utils/` is identical to the one used by `models/paddleocr_vl/`.
+Every model in the study is scored with **KHCWER** ([keosaly/KHCWER](https://github.com/keosaly/KHCWER), commit `17e44f0`) through the shared `shared.metrics` evaluator in the repository root; its normalization and scoring match the pinned KHCWER implementation.
 
 ### 6.1 Text normalization
 
@@ -293,12 +293,12 @@ Full fine-tuning turns NetraOCR into a usable Khmer handwriting recognizer: test
 | `artifacts/training_log_ft_gold.csv`, `artifacts/training_log_ft_all.csv`               | Loss and validation CER per epoch                                    |
 | `artifacts/training_summary.json`                                                       | Settings, versions, seeds, training time, peak GPU memory            |
 | `artifacts/learning_curves.png`                                                         | Validation CER per epoch                                             |
-| `utils/find_cer_wer.py`, `utils/khmer_norm.py`                                          | Team's KHCWER scorer                                                 |
+| `shared/metrics.py`, `shared/khmer_norm.py` (repo root)                                 | Team's KHCWER scorer                                                 |
 
 Re-score any predictions file:
 
 ```bash
-python utils/find_cer_wer.py --help
+python -m shared.metrics --help
 ```
 
 ## References

@@ -47,7 +47,7 @@ Experiment 2 has the lower validation CER. Its epoch-13 checkpoint is the only m
 
 ## 11. Evaluation methodology
 
-The official test scores use KHCWER commit `17e44f03ad14ec34ecb5dc5c0d2abc596dd45ed3`. The notebook reproduces the upstream CSV parsing, Khmer normalization and repeated normalization, KhmerCut segmentation, and ratio denominators. Overall and script-level scores are averages of unrounded per-line ratios, converted to percentages once. S/D/I counts are supplementary minimum-edit alignments. Test fingerprint is `827f3d1fea8b18f0369a926e27c39da3adc48d85fdcb65cf06d4dbd77ad53aaa`.
+The official test scores use KHCWER commit `17e44f03ad14ec34ecb5dc5c0d2abc596dd45ed3`. The shared `shared.metrics` evaluator reproduces the pinned KHCWER CSV parsing, Khmer normalization and repeated normalization, KhmerCut segmentation, and ratio denominators. Overall and script-level scores are averages of unrounded per-line ratios, converted to percentages once. S/D/I counts are supplementary minimum-edit alignments. Test fingerprint is `827f3d1fea8b18f0369a926e27c39da3adc48d85fdcb65cf06d4dbd77ad53aaa`.
 
 ## 12. Final evaluation results
 
@@ -68,7 +68,7 @@ The selected model was evaluated on all 217 official test rows.
 
 ## 14. Error analysis
 
-The selected model recorded 518 character substitutions, 216 deletions and 114 insertions. At word level there were 495 substitutions, 31 deletions and 119 insertions. See `predictions.csv` for per-line counts and the notebook for successful and high-error examples.
+The selected model recorded 518 character substitutions, 216 deletions and 114 insertions. At word level there were 495 substitutions, 31 deletions and 119 insertions. See `artifacts/evaluation/experiment_2_full_fine_tune/evaluation_details.csv` for per-line counts and the notebook for successful and high-error examples.
 
 ## 15. Inference instructions
 

@@ -4,7 +4,7 @@ Status: **approved** — executing phase by phase, with a review checkpoint afte
 Scope: `models/`, shared evaluation utilities, dataset access, `OCR_Demo/`, and top-level docs.
 Not in scope: `paper/`, `slides/`, or changing any reported metrics.
 
-Approved decisions: see §9. Current phase: **Phase 2 complete — awaiting approval for Phase 3**.
+Approved decisions: see §9. Current phase: **Phase 3 complete — canonical predictions normalized before Phase 4 moves**.
 
 ## 1. Current state
 
@@ -136,7 +136,7 @@ models/<model_key>/
 Rules:
 
 - Notebook files moved into `train/` or `evaluate/` get `train_`/`eval_` prefixes (approved); model-specific exceptions are listed per model during Phase 4.
-- One canonical prediction file per model: `artifacts/evaluation/predictions.csv` with `image_id,gt,prediction,cer,wer` (or a sibling `prediction_cer_wer.csv` if a notebook expects that name, but not both at root and in `artifacts/`).
+- One canonical prediction file per model: `artifacts/evaluation/predictions.csv` with only `image_id,gt,prediction`; per-line scores go in a sibling `prediction_cer_wer.csv` (`image_id,gt,prediction,cer,wer`), not extra columns in `predictions.csv`.
 - All paths in README/report/notebooks point to `artifacts/evaluation/…`.
 - `khm_handwriting.traineddata` stays tracked in git (approved) and lives at `artifacts/model/`. Other weights stay out of git per model `.gitignore`; root `.gitignore` owns common weight/cache patterns, model `.gitignore` keeps only model-specific rules.
 - `inference.py` remains standalone per model (different runtimes/preprocessing), but every model scores through `shared.metrics`.
@@ -201,8 +201,8 @@ Each phase should be verifiable before starting the next.
 | 0 — Approval                        | Done                       |
 | 1 — Shared scorer                   | Done                       |
 | 2 — Dataset helper                  | **Done — awaiting review** |
-| 3 — Deduplicate scoring             | Not started                |
-| 4 — Normalize artifacts and reports | Not started                |
+| 3 — Deduplicate scoring             | Done                       |
+| 4 — Normalize artifacts and reports | Pending — predictions done |
 | 5 — Model renames                   | Not started                |
 | 6 — OCR_Demo + final docs           | Not started                |
 
@@ -243,12 +243,17 @@ Verification:
 - Real local dataset validated: train 12,614 / val 194 / test 217, all 13,025 images present, CSV/JSONL agree, fingerprints match the existing provenance convention (train fingerprint matches the pinned `dbcb337e…` value in model code).
 - No model code or existing files changed yet.
 
-### Phase 3 — Deduplicate scoring
+### Phase 3 — Deduplicate scoring (Done)
 
-- Switch model notebooks/scripts from local `utils/` and ad-hoc KHCWER fetches to `shared.metrics`.
-- For `ppocrv5`, keep its pinned KHCWER provenance record in evaluation outputs, but score through `shared.metrics`; if exact notebook parity requires the original clone, leave that notebook path documented and deprecated.
-- Delete `models/*/utils/`.
-- Verify: run each model's evaluation notebook in rescoring mode (or at least CLI on saved predictions) and compare CER/WER against current saved `prediction_cer_wer.csv`.
+- Switched scoring in `models/crnn_ctc/evaluate.ipynb`, `models/netra_pretrained/evaluate_netra_baseline.ipynb`, `models/netra/netra-finetune-kaggle.ipynb`, `models/tesseract/tesseract_khmer_finetune.ipynb`, and `models/ppocrv5/notebooks/13_khcwer_rescore.ipynb` to `shared.metrics` with a repo-root bootstrap (`KHMER_OCR_ROOT` or automatic search; Kaggle notebooks also search `/kaggle/input`).
+- Removed ad-hoc KHCWER clone/fetch/exec paths; `ppocrv5` keeps the pinned KHCWER provenance (`repo`, `commit`, upstream hashes) in its rescore manifest while scoring through `shared.metrics`.
+- Deleted `models/netra/utils/`, `models/paddleocr_vl/utils/`, and `models/tesseract/utils/`.
+- Updated dangling `utils/` and KHCWER-fetch references in model READMEs, technical reports, requirements, and ppocrv5 integration notes.
+- Verification:
+  - All modified notebook code cells compile; synthetic checks of the Netra baseline parity cell and ppocrv5 summary cell pass.
+  - Shared scorer reproduces saved per-line CER/WER exactly across 6 prediction files (1,302 rows; crnn stored as percent, others as ratios).
+  - `python -X utf8 -m unittest discover -s shared/tests -v` → 32 tests, 31 passed, 1 skipped (optional KHCWER checkout absent).
+  - No training or fresh OCR inference run (no compute required for these checks).
 
 ### Phase 4 — Normalize artifacts and reports
 

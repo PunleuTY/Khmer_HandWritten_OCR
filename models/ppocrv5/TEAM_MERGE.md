@@ -35,4 +35,4 @@ The group has five members. The supplied paper draft and slides cover only the P
 - Team paper and presentation exported and reviewed.
 - Do not train/tune on the official test set after reviewing its results.
 
-Use `results/khcwer_summary.csv` for the group results and script breakdown. Confirm all members use macro KHCWER (same commit and versions). Earlier ICU results are retained only for historical development comparisons.
+Use `results/khcwer_summary.csv` for the group results and script breakdown. Confirm all members use macro KHCWER through the shared evaluator (same pinned commit and versions). Earlier ICU results are retained only for historical development comparisons.
