@@ -1,0 +1,2 @@
+# Shared evaluation dependencies (CER/WER/KHCWER scoring).
+khmercut==0.2.0
