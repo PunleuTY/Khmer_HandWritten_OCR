@@ -16,15 +16,15 @@ Khmer is a low-resource script with stacked subscripts, vowels and diacritics, a
 
 ## Models
 
-| Model                 | Approach                             | Training                                                                | Hugging Face model                                                                                                      |
-| --------------------- | ------------------------------------ | ----------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| **Tesseract-FT**      | Classical LSTM OCR engine            | Fine-tuned from `khm` with `tesstrain`                                  | [seaklang/Tesseract](https://huggingface.co/seaklang/Tesseract)                                                         |
-| **KhmerHW-CRNN**      | CNN + BiLSTM + CTC (our model)       | Trained from scratch (baseline)                                         | [Sitharath/khmer-handwritten-crnn-ctc-fine-tune](https://huggingface.co/Sitharath/khmer-handwritten-crnn-ctc-fine-tune) |
-| **NetraOCR-FT**       | CNN-SE + Transformer, Khmer-specific | Full fine-tuning from published checkpoint                              | [punleuuu/netraocr-khmer-handwritten](https://huggingface.co/punleuuu/netraocr-khmer-handwritten)                       |
-| **PP-OCRv5-FT**       | PP-OCRv5 recognizer + CTC            | Pretrained backbone, recognition head retrained with a Khmer dictionary | [thearatheara/PP-OCRv5-Mobile-Khmer-Handwritten](https://huggingface.co/thearatheara/PP-OCRv5-Mobile-Khmer-Handwritten) |
-| **PaddleOCR-VL-LoRA** | 0.9B Vision-Language Model           | LoRA fine-tuning                                                        | [LeangChhay/paddleOCR_VL_khmer_handwritting](https://huggingface.co/LeangChhay/paddleOCR_VL_khmer_handwritting)         |
+| Model                            | Approach                             | Training                                                                | Hugging Face model                                                                                                      |
+| -------------------------------- | ------------------------------------ | ----------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| **Tesseract**                    | Classical LSTM OCR engine            | Fine-tuned from `khm` with `tesstrain`                                  | [seaklang/Tesseract](https://huggingface.co/seaklang/Tesseract)                                                         |
+| **khmer_handwritten_ocr (CRNN)** | CNN + BiLSTM + CTC (our model)       | Fine-tuning from khmer_handwritten_ocr model                            | [Sitharath/khmer-handwritten-crnn-ctc-fine-tune](https://huggingface.co/Sitharath/khmer-handwritten-crnn-ctc-fine-tune) |
+| **NetraOCR**                     | CNN-SE + Transformer, Khmer-specific | Full fine-tuning from published checkpoint                              | [punleuuu/netraocr-khmer-handwritten](https://huggingface.co/punleuuu/netraocr-khmer-handwritten)                       |
+| **PP-OCRv5 Mobile**              | PP-OCRv5 recognizer + CTC            | Pretrained backbone, recognition head retrained with a Khmer dictionary | [thearatheara/PP-OCRv5-Mobile-Khmer-Handwritten](https://huggingface.co/thearatheara/PP-OCRv5-Mobile-Khmer-Handwritten) |
+| **PaddleOCR-VL**                 | 0.9B Vision-Language Model           | LoRA fine-tuning                                                        | [LeangChhay/paddleOCR_VL_khmer_handwritting](https://huggingface.co/LeangChhay/paddleOCR_VL_khmer_handwritting)         |
 
-The zero-shot NetraOCR baseline uses the original [Darayut/khmer-text-recognition](https://huggingface.co/Darayut/khmer-text-recognition) checkpoint and is scored with the same shared evaluator.
+- **NetraOCR zero-shot (baseline):** uses the original [Darayut/khmer-text-recognition](https://huggingface.co/Darayut/khmer-text-recognition) checkpoint and is scored with the same shared evaluator.
 
 ## Results
 
@@ -65,3 +65,11 @@ Course instructors and classmates for the handwriting data collection, data anno
 1. <a id="ref-thareah"></a>**Thareah/khmer-handwriting** — public Khmer handwriting dataset, Hugging Face: <https://huggingface.co/datasets/Thareah/khmer-handwriting>. All native splits merged into train (2,891 samples).
 2. <a id="ref-soyvitou"></a>**SoyVitou/khmer-handwritten-dataset-4.2k** — public 4.2k Khmer handwritten dataset, Hugging Face: <https://huggingface.co/datasets/SoyVitou/khmer-handwritten-dataset-4.2k>. All available splits merged into train (4,202 samples).
 3. <a id="ref-laysopanha"></a>**LaySopanha/Khmer-Handwritten-Dataset** — curated Khmer handwritten crops from the CADT capstone project, GitHub: <https://github.com/LaySopanha/Khmer-Handwritten-Dataset>. All samples added to train (3,915 samples).
+
+### Model sources
+
+- **Tesseract:** [tesseract-ocr/tesseract](https://github.com/tesseract-ocr/tesseract)
+- **CRNN:** [mengheang/khmer-handwritten-ocr](https://huggingface.co/mengheang/khmer-handwritten-ocr)
+- **PP-OCRv5 mobile recognizer:** [PaddlePaddle/PP-OCRv5_mobile_rec](https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_rec)
+- **NetraOCR:** [Darayut/khmer-text-recognition](https://huggingface.co/Darayut/khmer-text-recognition)
+- **PaddleOCR-VL:** [unsloth/PaddleOCR-VL](https://huggingface.co/unsloth/PaddleOCR-VL)
