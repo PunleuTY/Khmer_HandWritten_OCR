@@ -4,12 +4,15 @@ Provenance: KHCWER commit 17e44f03ad14ec34ecb5dc5c0d2abc596dd45ed3.
 Behaviour is identical to the former per-model ``utils/khmer_norm.py`` copies.
 """
 
+# Standard-library imports.
 import unicodedata
 import re
 
+# Reorders Khmer syllables while preserving all characters.
 class KhmerSyllableReorder:
     """ Implements Khmer syllable reordering while keeping all original characters. """
 
+    # Khmer character class patterns.
     CONS = '[\u1780-\u17A2]'  # Khmer consonants
     RO = '\u179A'  # Khmer "Ro" character
     INDEPVOWEL = '[\u17A3-\u17B3]'  # Independent vowels
@@ -27,14 +30,18 @@ class KhmerSyllableReorder:
     SYLLPAT = '(?:{0})(?:{1}+(?:{0})|(?:{2}|{3}|{4})+)*'.format(CONS_OR_INDEPVOWEL, COENG, DEPVOWEL, DIACRITIC, ZEROWIDTH)
     CHUNKPAT = '(?:{0}+(?:{1}){2}?)|.'.format(COENG, CONS_OR_INDEPVOWEL, REGSHIFTER)
 
+    # Reorder all Khmer syllables in the given text.
     def reorder_text(self, text):
         """ Reorder Khmer text while keeping all characters. """
+        # Split into syllables and reorder each one.
         syllables = re.split(r'(' + self.SYLLPAT + ')', text)
         syllables = [self.reorder_syll(s) for s in syllables if s]
         return ''.join(syllables)
 
+    # Reorder characters within one Khmer syllable.
     def reorder_syll(self, syll):
         """ Reorder Khmer characters within a syllable while keeping all characters. """
+        # Only reorder multi-character syllables with a base letter.
         if len(syll) > 1 and re.match(self.CONS_OR_INDEPVOWEL, syll):
             base = syll[:1]
             chunks = re.split(r'(' + self.CHUNKPAT + ')', syll[1:])
@@ -42,6 +49,7 @@ class KhmerSyllableReorder:
 
             dv, coeng, nonsp, sp, rs, robat = [], [], [], [], [], []
 
+            # Group chunks by Khmer character class.
             for c in chunks:
                 if re.match(self.DEPVOWEL, c): dv.append(c)
                 elif re.match(self.COENG, c): coeng.append(re.sub(r'' + self.COENG + r'+', self.COENG, c))
@@ -79,6 +87,7 @@ def clean_and_normalize(text):
     3. Normalize Khmer text ordering.
     4. Apply Unicode NFC normalization.
     """
+    # Preserve empty or non-string input.
     if not isinstance(text, str) or text.strip() == "":
         return text  # Prevents errors on empty or NaN values
 
