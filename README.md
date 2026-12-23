@@ -16,14 +16,14 @@ Khmer is a low-resource script with stacked subscripts, vowels and diacritics, a
 
 ## Models
 
-| Model                            | Approach                             | Training                                                                | Hugging Face model                                                                                                      | Test predictions (CSV)                                              |
-| -------------------------------- | ------------------------------------ | ----------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
-| **Tesseract**                    | Classical LSTM OCR engine            | Fine-tuned from `khm` with `tesstrain`                                  | [seaklang/Tesseract](https://huggingface.co/seaklang/Tesseract)                                                         | [predictions.csv](models/tesseract/artifacts/evaluation/predictions.csv) |
-| **khmer_handwritten_ocr (CRNN)** | CNN + BiLSTM + CTC (our model)       | Fine-tuning from khmer_handwritten_ocr model                            | [Sitharath/khmer-handwritten-crnn-ctc-fine-tune](https://huggingface.co/Sitharath/khmer-handwritten-crnn-ctc-fine-tune) | [predictions.csv](models/crnn_ctc/artifacts/evaluation/predictions.csv) |
-| **NetraOCR**                     | CNN-SE + Transformer, Khmer-specific | Full fine-tuning from published checkpoint                              | [punleuuu/netraocr-khmer-handwritten](https://huggingface.co/punleuuu/netraocr-khmer-handwritten)                       | [predictions.csv](models/netra_ft/artifacts/evaluation/predictions.csv) |
-| **PP-OCRv5 Mobile**              | PP-OCRv5 recognizer + CTC            | Pretrained backbone, recognition head retrained with a Khmer dictionary | [thearatheara/PP-OCRv5-Mobile-Khmer-Handwritten](https://huggingface.co/thearatheara/PP-OCRv5-Mobile-Khmer-Handwritten) | [predictions.csv](models/ppocrv5/artifacts/evaluation/predictions.csv) |
-| **PaddleOCR-VL**                 | 0.9B Vision-Language Model           | LoRA fine-tuning                                                        | [LeangChhay/paddleOCR_VL_khmer_handwritting](https://huggingface.co/LeangChhay/paddleOCR_VL_khmer_handwritting)         | [predictions.csv](models/paddleocr_vl/artifacts/evaluation/predictions.csv) |
-| **NetraOCR zero-shot (baseline)** | CNN-SE + Transformer, Khmer-specific | No fine-tuning — original checkpoint                                   | [Darayut/khmer-text-recognition](https://huggingface.co/Darayut/khmer-text-recognition)                                 | [predictions.csv](models/netra_baseline/artifacts/evaluation/predictions.csv) |
+| Model                             | Approach                             | Training                                                                | Hugging Face model                                                                                                      | Test predictions (CSV)                                                        |
+| --------------------------------- | ------------------------------------ | ----------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| **Tesseract**                     | Classical LSTM OCR engine            | Fine-tuned from `khm` with `tesstrain`                                  | [seaklang/Tesseract](https://huggingface.co/seaklang/Tesseract)                                                         | [predictions.csv](models/tesseract/artifacts/evaluation/predictions.csv)      |
+| **khmer_handwritten_ocr (CRNN)**  | CNN + BiLSTM + CTC (our model)       | Fine-tuning from khmer_handwritten_ocr model                            | [Sitharath/khmer-handwritten-crnn-ctc-fine-tune](https://huggingface.co/Sitharath/khmer-handwritten-crnn-ctc-fine-tune) | [predictions.csv](models/crnn_ctc/artifacts/evaluation/predictions.csv)       |
+| **NetraOCR**                      | CNN-SE + Transformer, Khmer-specific | Full fine-tuning from published checkpoint                              | [punleuuu/netraocr-khmer-handwritten](https://huggingface.co/punleuuu/netraocr-khmer-handwritten)                       | [predictions.csv](models/netra_ft/artifacts/evaluation/predictions.csv)       |
+| **PP-OCRv5 Mobile**               | PP-OCRv5 recognizer + CTC            | Pretrained backbone, recognition head retrained with a Khmer dictionary | [thearatheara/PP-OCRv5-Mobile-Khmer-Handwritten](https://huggingface.co/thearatheara/PP-OCRv5-Mobile-Khmer-Handwritten) | [predictions.csv](models/ppocrv5/artifacts/evaluation/predictions.csv)        |
+| **PaddleOCR-VL**                  | 0.9B Vision-Language Model           | LoRA fine-tuning                                                        | [LeangChhay/paddleOCR_VL_khmer_handwritting](https://huggingface.co/LeangChhay/paddleOCR_VL_khmer_handwritting)         | [predictions.csv](models/paddleocr_vl/artifacts/evaluation/predictions.csv)   |
+| **NetraOCR zero-shot (baseline)** | CNN-SE + Transformer, Khmer-specific | No fine-tuning — original checkpoint                                    | [Darayut/khmer-text-recognition](https://huggingface.co/Darayut/khmer-text-recognition)                                 | [predictions.csv](models/netra_baseline/artifacts/evaluation/predictions.csv) |
 
 ## Results
 
@@ -43,7 +43,7 @@ Bold indicates the best result for each metric.
 ## Paper and Slides
 
 - **Paper:** [A Comparative Evaluation of OCR Systems for Khmer Handwritten Text](paper/A_Comparative_Evaluation_of_OCR_Systems_for_Khmer_Handwritten_Text.pdf)
-- **Slides:** [CADTY4T1 Computer Vision Project Slide](slides/CADTY4T1_Computer_Vision_Project_Slide.pdf)
+- **Slides:** [CADTY4T1 Computer Vision Project Slide](slides\DSG1_Team01_ComputerVision_Slide.pdf)
 
 ## Contributor
 
