@@ -38,12 +38,12 @@ Scoring uses the shared `shared.metrics` evaluator (repo root), which matches [K
 
 ## 10. Performance by script
 
-| Reference script | Samples | CER | WER |
-|---|---:|---:|---:|
-| Khmer | 215 | 43.43% | 67.83% |
-| Latin | 0 | N/A | N/A |
-| Mixed | 2 | 59.61% | 79.17% |
-| Other | 0 | N/A | N/A |
+| Reference script | Samples |    CER |    WER |
+| ---------------- | ------: | -----: | -----: |
+| Khmer            |     215 | 43.43% | 67.83% |
+| Latin            |       0 |    N/A |    N/A |
+| Mixed            |       2 | 59.61% | 79.17% |
+| Other            |       0 |    N/A |    N/A |
 
 ## 11. Error analysis
 
