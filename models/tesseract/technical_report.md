@@ -1,6 +1,6 @@
 # Tesseract-FT: technical report
 
-Author: Phon Seaklang. Part of the team study *Benchmarking Deep Learning Architectures for Khmer Handwritten Text Recognition*.
+Author: Phon Seaklang. Part of the team study _Benchmarking Deep Learning Architectures for Khmer Handwritten Text Recognition_.
 
 ## 1. Goal
 
@@ -9,25 +9,25 @@ official Khmer model on the team dataset, and compare it with the team's other m
 
 ## 2. Base model
 
-| Item | Value |
-| :-- | :-- |
-| Engine | Tesseract 5.5.5 (Homebrew, macOS, Apple Silicon) |
+| Item           | Value                                                                                                                       |
+| :------------- | :-------------------------------------------------------------------------------------------------------------------------- |
+| Engine         | Tesseract 5.5.5 (Homebrew, macOS, Apple Silicon)                                                                            |
 | Starting model | `khm.traineddata` from `tessdata_best` (float weights; `tessdata_fast` and `tessdata` are integer and cannot be fine-tuned) |
-| Network (VGSL) | `[1,48,0,1 Ct3,3,16 Mp3,3 Lfys64 Lfx96 Lrx96 Lfx384 O1c1]` |
-| Input | Grayscale line image, scaled to 48 px high |
-| Output | Softmax over the character set + CTC decoding |
-| Parameters | 983,428 (from the training log) |
+| Network (VGSL) | `[1,48,0,1 Ct3,3,16 Mp3,3 Lfys64 Lfx96 Lrx96 Lfx384 O1c1]`                                                                  |
+| Input          | Grayscale line image, scaled to 48 px high                                                                                  |
+| Output         | Softmax over the character set + CTC decoding                                                                               |
+| Parameters     | 983,428 (from the training log)                                                                                             |
 
 A 3×3 convolution (16 filters) and 3×3 max-pooling, a vertical LSTM (64) that collapses the height,
 then three horizontal LSTMs (forward 96, backward 96, forward 384) and the output layer.
 
 ## 3. Data
 
-| Split | Lines |
-| :-- | --: |
+| Split                            |  Lines |
+| :------------------------------- | -----: |
 | Train (gold + three public sets) | 12,614 |
-| Validation (gold) | 194 |
-| Test (gold) | 217 |
+| Validation (gold)                |    194 |
+| Test (gold)                      |    217 |
 
 `prepare_data.py` turns each CSV row into a `.png` image and a `.gt.txt` label, the format `tesstrain` needs.
 It replaces characters that break `make` in file names with `_`, converts JPG to PNG, and skips empty labels
@@ -38,14 +38,14 @@ symbols), so the output layer grows from **152 to 228** units. Only 0.1% of test
 
 ## 4. Training
 
-| Setting | Value |
-| :-- | :-- |
-| Method | Full fine-tuning: every weight is updated (no frozen layers, no LoRA) |
-| Trainer | Tesseract `lstmtraining` via `tesstrain` (GNU make 4.4.1), CPU only |
-| Learning rate | 0.0001 |
-| Batch size | 1 line |
-| Iterations | 150,000 (≈11.9 epochs) |
-| Important option | `LANG_TYPE=Indic` |
+| Setting          | Value                                                                 |
+| :--------------- | :-------------------------------------------------------------------- |
+| Method           | Full fine-tuning: every weight is updated (no frozen layers, no LoRA) |
+| Trainer          | Tesseract `lstmtraining` via `tesstrain` (GNU make 4.4.1), CPU only   |
+| Learning rate    | 0.0001                                                                |
+| Batch size       | 1 line                                                                |
+| Iterations       | 150,000 (≈11.9 epochs)                                                |
+| Important option | `LANG_TYPE=Indic`                                                     |
 
 **Run 1 failed.** Without `LANG_TYPE=Indic` the character set was re-encoded (code range 152 → 194, null character
 moved from 2 to 193), so the old output weights no longer matched their characters and the model learned to output nothing.
@@ -58,14 +58,14 @@ each checkpoint was exported with `--stop_training`.
 
 CER on the 194 validation lines (our scorer, no spaces):
 
-| Model | Val CER % |
-| :-- | --: |
-| Base `khm` | 75.2 |
-| 10k iterations | 39.3 |
-| 30k | 31.9 |
-| 60k | 29.5 |
-| 100k | 27.0 |
-| 150k | 26.1 |
+| Model          | Val CER % |
+| :------------- | --------: |
+| Base `khm`     |      75.2 |
+| 10k iterations |      39.3 |
+| 30k            |      31.9 |
+| 60k            |      29.5 |
+| 100k           |      27.0 |
+| 150k           |      26.1 |
 
 Training stopped at 150k because the last step improved by less than 1 point.
 
@@ -79,9 +79,9 @@ Training stopped at 150k because the last step improved by less than 1 point.
 
 ## 7. Results
 
-| Model | Test CER % | 95% CI | Test WER % | Exact % | ms/line (CPU) |
-| :-- | --: | :-- | --: | --: | --: |
-| Tesseract-FT (150k) | **31.86** | 29.45–34.35 | **68.92** | 5.1 | 56 |
+| Model               | Test CER % | 95% CI      | Test WER % | Exact % | ms/line (CPU) |
+| :------------------ | ---------: | :---------- | ---------: | ------: | ------------: |
+| Tesseract-FT (150k) |  **31.86** | 29.45–34.35 |  **68.92** |     5.1 |            56 |
 
 With our earlier scorer (CER without spaces, total-character denominator) the base model scored 80.0% and the fine-tuned
 model 32.4%, a 59.5% relative reduction. 213 of 217 lines improved, 1 got worse and 3 did not change.
