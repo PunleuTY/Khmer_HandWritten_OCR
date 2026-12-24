@@ -11,7 +11,7 @@ __pycache__/
 *.log
 /data/
 /outputs/
-/model/selected/
+/artifacts/model/selected/
 
 khcwer_*_input.csv
 khcwer_*_per_line.csv

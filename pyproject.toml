@@ -1,0 +1,12 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "khmer-ocr-shared"
+version = "0.1.0"
+description = "Shared normalization, metrics and dataset helpers for the Khmer handwritten OCR project"
+requires-python = ">=3.11"
+
+[tool.setuptools]
+packages = ["shared"]

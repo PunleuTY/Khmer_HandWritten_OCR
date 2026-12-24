@@ -1,0 +1,13 @@
+{
+  "model": "Tesseract-FT (khm, full fine-tuning, 150k iterations)",
+  "test_lines": 217,
+  "cer_pct": 31.86,
+  "cer_95ci_pct": [
+    29.45,
+    34.35
+  ],
+  "wer_pct": 68.92,
+  "exact_match_pct": 5.1,
+  "ms_per_line_cpu": 56,
+  "parameters": 983428
+}

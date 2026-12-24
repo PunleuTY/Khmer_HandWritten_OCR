@@ -1,0 +1,3 @@
+netra-ocr[cpu]==1.4.0   # NetraOCR runtime (ONNX Runtime), used by inference.py
+pillow
+khmercut                # word segmentation for WER (shared/metrics.py)
