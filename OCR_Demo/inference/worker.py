@@ -1,5 +1,4 @@
 """Persistent local worker transport. Only tagged JSON lines carry results."""
-# Standard library helpers for process I/O, queues, threads and cleanup.
 import atexit
 import base64
 import json
@@ -13,16 +12,13 @@ import traceback
 
 from config import ROOT
 
-# Tag prefix for structured worker responses and module logger.
 TAG = "OCR_JSON="
 logger = logging.getLogger(__name__)
 
 
-# Read worker stdout and forward tagged JSON messages to the queue.
 def _read_output(stream, messages):
     try:
         for line in stream:
-            # Parse tagged lines; log other output as debug text.
             if line.startswith(TAG):
                 messages.put(json.loads(line[len(TAG):]))
             else:
@@ -31,9 +27,7 @@ def _read_output(stream, messages):
         messages.put({"error": "OCR worker exited. See the terminal for details."})
 
 
-# Persistent subprocess wrapper around an OCR adapter module.
 class Worker:
-    # Start the worker subprocess, reader thread and readiness handshake.
     def __init__(self, python, module, env=None):
         start = perf_counter()
         self._lock = Lock()
@@ -53,18 +47,15 @@ class Worker:
             raise
         logger.info("%s initialized in %.3f s", module, perf_counter() - start)
 
-    # Wait for and validate the next worker message.
     def _receive(self):
         try:
             result = self.messages.get(timeout=300)
         except Empty as error:
             raise RuntimeError("OCR worker timed out. Check model files and network access.") from error
-        # Surface worker-side errors as exceptions.
         if "error" in result:
             raise RuntimeError(result["error"])
         return result
 
-    # Send one base64-encoded image request and return the response.
     def request(self, payload):
         with self._lock:
             try:
@@ -75,17 +66,14 @@ class Worker:
                 self._close()
                 raise
 
-    # Report whether the worker process is still running.
     @property
     def alive(self):
         return self.process.poll() is None
 
-    # Close the worker while holding the request lock.
     def close(self):
         with self._lock:
             self._close()
 
-    # Terminate the subprocess and release its pipes.
     def _close(self):
         atexit.unregister(self.close)
         if not self.process.stdin.closed:
@@ -98,16 +86,15 @@ class Worker:
         self.process.stdout.close()
 
 
-# Run the adapter initialize function as a stdin/stdout JSON worker.
 def serve(initialize):
-    # Emit one tagged JSON line to stdout.
+    logging.basicConfig(level=logging.INFO)
+
     def send(data):
         print(TAG + json.dumps(data, ensure_ascii=True, allow_nan=False), flush=True)
 
     try:
         recognize = initialize()
         send({"ready": True})
-        # Process newline-delimited image requests until stdin closes.
         for line in sys.stdin:
             payload = base64.b64decode(json.loads(line)["image"], validate=True)
             send(recognize(payload))

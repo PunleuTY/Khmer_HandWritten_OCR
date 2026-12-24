@@ -1,23 +1,17 @@
-# Standard library imports
 import logging
 import math
 from pathlib import Path
 import unittest
 
-# Third-party imports
 import cv2
 import numpy as np
 
-# Local imports
-from config import ROOT
-from shared.metrics import calculate_text_metrics
+from evaluation.metrics import calculate_metrics
 from inference.pp_ocrv5 import load_model, predict, prepare
 from inference.pp_ocrv5_decoder import CharacterLM, candidates, rerank, words
 
 
-# Tests for PaddleOCR-V5 preprocessing, decoding and prediction.
 class Stage10Tests(unittest.TestCase):
-    # Check image preparation shape, padding and normalization.
     def test_preprocessing(self):
         for h, w in [(40, 80), (20, 1000)]:
             image = np.zeros((h, w, 3), np.uint8)
@@ -32,12 +26,10 @@ class Stage10Tests(unittest.TestCase):
             self.assertTrue((array[:, :, :, used:] == 0).all())
             self.assertTrue(np.isfinite(array).all())
 
-    # Check beam candidates, reranking scores and word joining.
     def test_beam_and_rerank(self):
         lm = CharacterLM({"counts": {"": {"ក": 1}}, "order": 5, "smoothing": 12}, ["ក"])
         spec = dict(topk=2, beam=96, alpha=.45, beta=1.35, gamma=2,
                     reverse=4.5, neural_forward=4, neural_reverse=4)
-        # Verify decoding for blank and repeated token sequences.
         for ids, expected in [([0, 0], ""), ([1, 1], "ក"), ([1, 0, 1], "កក")]:
             probs = np.eye(2, dtype=np.float32)[ids]
             pool = candidates(probs, ["blank", "ក"], spec, lm)
@@ -50,11 +42,9 @@ class Stage10Tests(unittest.TestCase):
                                                 "gru_forward", "gru_reverse"})
         self.assertEqual("".join(words("កម្ពុជា 🌏 Khmer")), "កម្ពុជា🌏Khmer")
 
-    # Run prediction on a real validation line and check output shape.
     def test_real_validation_line(self):
         root = Path("../khmer-handwritten-ocr/dataset")
         import csv
-        # Read the first validation row.
         with (root / "val.csv").open(encoding="utf-8-sig", newline="") as handle:
             row = next(csv.DictReader(handle))
         loaded = load_model()
@@ -69,4 +59,4 @@ class Stage10Tests(unittest.TestCase):
         self.assertTrue(any("\u1780" <= char <= "\u17ff" for char in text))
         self.assertIn("184", logs.output[0])
         self.assertIn("96, 2", logs.output[0])
-        print(row["image"], repr(text), calculate_text_metrics(row["text"], text), logs.output[0])
+        print(row["image"], repr(text), calculate_metrics(row["text"], text), logs.output[0])

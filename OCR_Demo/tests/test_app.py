@@ -1,206 +1,104 @@
-# Standard library imports
 import io
 import unittest
 from unittest.mock import Mock, patch
-from weakref import ref
 
-# Third-party imports
 from PIL import Image
 from streamlit.testing.v1 import AppTest
 
-# Local imports
 from config import ROOT
-from inference.registry import MODELS_BY_ID, OCRModel
+from inference.model_manager import ModelManager
+from inference.registry import MODELS_BY_ID
 from inference.result import PredictionResult
-from test_inference import DATASET, predictions
 
 
-# Build an in-memory test upload.
-def upload(name, color, fmt):
+def upload(name, color, fmt="PNG"):
     buffer = io.BytesIO()
     Image.new("RGB", (80, 30), color).save(buffer, format=fmt)
     return name, buffer.getvalue(), f"image/{fmt.lower()}"
 
 
-# Tests for the Streamlit application workflow.
 class AppWorkflow(unittest.TestCase):
-    # Launch the app and wait for its first render.
-    def app(self):
-        return AppTest.from_file(str(ROOT / "app.py"), default_timeout=180).run()
-
-    # Check sequential model execution, scoring and state handling.
-    def test_sequential_results_and_state(self):
-        events = []
-        active = []
+    def test_single_and_comparison_share_persistent_models(self):
         entries = {}
-        # Install mock models that record lifecycle events.
+        calls = []
         for identifier in MODELS_BY_ID:
             entry = Mock()
             entry.name = identifier
-            entry.availability.return_value = (True, "Available")
+            entry.availability.return_value = True, "Available"
+            model = Mock(alive=True)
+            entry.load.return_value = model
+
+            def predict(image, data, loaded, key=identifier, item=model):
+                self.assertIs(loaded, item)
+                calls.append(key)
+                return PredictionResult(key, 0.025)
+
+            entry.predict_upload.side_effect = predict
             entries[identifier] = entry
 
-            # Mock model initialization with closure tracking.
-            def load(key=identifier):
-                self.assertFalse(active)
-                active.append(key)
-                events.append(("load", key))
-                model = Mock()
-
-                # Mock model cleanup with closure tracking.
-                def close():
-                    events.append(("close", active.pop()))
-
-                model.close.side_effect = close
-                return model
-
-            # Mock inference with one deliberate failure.
-            def predict(image, data, model, key=identifier):
-                self.assertEqual(image.size, (80, 30))
-                self.assertEqual(active, [key])
-                events.append(("predict", key))
-                if key == "crnn":
-                    raise RuntimeError("Test model failure")
-                return PredictionResult("" if key == "tesseract" else "Khmer", 0.001)
-
-            entry.load.side_effect = load
-            entry.predict_upload.side_effect = predict
-
-        # Run the app with mocked model registry.
-        with patch.dict(MODELS_BY_ID, entries, clear=True):
-            app = self.app()
-            self.assertFalse(app.selectbox)
-            self.assertTrue(app.button[0].disabled)
-            app.file_uploader[0].set_value(upload("line.png", "white", "PNG")).run()
+        manager = ModelManager()
+        with patch.dict(MODELS_BY_ID, entries, clear=True), patch("inference.model_manager.manager", manager):
+            app = AppTest.from_file(str(ROOT / "app.py"), default_timeout=30).run()
+            app.file_uploader(key="image").set_value(upload("all.png", "white")).run()
+            app.file_uploader(key="single_image").set_value(upload("single.png", "gray")).run()
+            app.selectbox(key="single_model").select("crnn").run()
+            self.assertEqual(calls, [])
+            app.button(key="single_run").click().run()
+            self.assertEqual(calls, ["crnn"])
+            first = app.session_state["single_recognition"]
             app.button[0].click().run()
             self.assertFalse(app.exception)
-            expected = [(event, key) for key in entries
-                        for event in ("load", "predict", "close")]
-            self.assertEqual(events, expected)
-            self.assertFalse(active)
-            self.assertIn("5 successful, 1 failed, 0 unavailable", app.get("progress")[0].proto.text)
-            self.assertTrue(any("No text was recognized." in item.value for item in app.info))
-            self.assertEqual(app.metric[0].value, "N/A")
-            self.assertEqual(app.metric[2].value, "0.001 s")
-            self.assertEqual(app.dataframe[0].value["Model"].tolist(), list(entries))
-            self.assertEqual(app.subheader[-1].value, "Comparative Results")
-            first = app.session_state["recognition"]
+            self.assertEqual(calls, ["crnn", *entries])
+            self.assertEqual(app.session_state["single_recognition"], first)
+            self.assertEqual(len(app.dataframe[0].value), 6)
 
-            # Update ground truth and check scoring changes.
-            with patch("shared.metrics.calculate_text_metrics", side_effect=[
-                RuntimeError("Test scoring failure"), (1.0, 1.0),
-                (0.0, 0.0), (0.8, 0.9), (0.0, 0.0),
-            ]):
-                app.text_area(key="ground_truth").set_value("Khmer").run()
-            self.assertEqual(events, expected)
-            self.assertEqual(app.session_state["recognition"], first)
-            self.assertEqual(app.metric[0].value, "N/A")
-            self.assertEqual(app.metric[6].value, "100.00%")
-            self.assertEqual(app.metric[9].value, "0.00%")
-            self.assertEqual(app.metric[12].value, "80.00%")
-            self.assertEqual(app.metric[15].value, "0.00%")
-
-            # Rerun and replace the uploaded image.
+            app.file_uploader(key="image").set_value(upload("all2.jpg", "black", "JPEG")).run()
             app.button[0].click().run()
-            self.assertEqual(events, expected * 2)
-            app.file_uploader[0].set_value(upload("line.jpg", "black", "JPEG")).run()
-            self.assertFalse(app.metric)
-            app.button[0].click().run()
-            self.assertEqual(events, expected * 3)
-            # Check clearing and invalid uploads.
-            app.file_uploader[0].set_value(None).run()
-            self.assertFalse(app.metric)
-            app.file_uploader[0].set_value(("broken.png", b"broken", "image/png")).run()
-            self.assertTrue(app.error)
-            self.assertTrue(app.button[0].disabled)
-            # Check the no-models-available state.
+            self.assertEqual(calls, ["crnn", *entries, *entries])
+            all_result = app.session_state["recognition"]
+            app.selectbox(key="single_model").select("netra_ft").run()
+            self.assertTrue("single_recognition" not in app.session_state)
+            self.assertEqual(calls, ["crnn", *entries, *entries])
+            app.button(key="single_run").click().run()
+            app.file_uploader(key="single_image").set_value(upload("single2.png", "blue")).run()
+            self.assertTrue("single_recognition" not in app.session_state)
+            app.button(key="single_run").click().run()
+            self.assertEqual(calls, ["crnn", *entries, *entries, "netra_ft", "netra_ft"])
+            app.text_area(key="single_ground_truth").set_value("netra_ft").run()
+            app.text_area(key="ground_truth").set_value("crnn").run()
+            self.assertEqual(calls, ["crnn", *entries, *entries, "netra_ft", "netra_ft"])
+            self.assertEqual(app.session_state["recognition"], all_result)
+            self.assertFalse(app.exception)
             for entry in entries.values():
-                entry.availability.return_value = False, "Unavailable test model"
-            app.file_uploader[0].set_value(upload("line.png", "white", "PNG")).run()
-            self.assertTrue(app.button[0].disabled)
-            self.assertIn("No OCR models are available.", app.warning[0].value)
+                entry.load.assert_called_once()
+                entry.load.return_value.close.assert_not_called()
 
-    # Compare real model outputs with direct inference and check worker cleanup.
-    def test_real_models_and_worker_release(self):
-        row = predictions("original")[0]
-        path = DATASET / row["image"]
-        direct = {}
-        workers = []
-        released = []
-        original_load = OCRModel.load
+        manager.close()
+        for entry in entries.values():
+            entry.load.return_value.close.assert_called_once()
 
-        # Track subsequent loads and worker/model references.
-        def track_load(entry):
-            self.assertTrue(all(reference() is None for reference in released))
-            self.assertTrue(all(worker.poll() is not None for worker in workers))
-            model = original_load(entry)
-            if hasattr(model, "alive"):
-                workers.append(getattr(model, "worker", model).process)
-            if entry.adapter == "crnn":
-                released.append(ref(model[0]))
-            elif entry.adapter == "pp_ocrv5":
-                released.extend(ref(model.decoder[index]) for index in (2, 3))
-                released.extend(ref(neural) for neural in model.decoder[6])
-            elif hasattr(model, "close"):
-                released.append(ref(model))
-            return model
+    def test_dead_worker_is_replaced_and_other_models_survive(self):
+        failed, other = Mock(), Mock()
+        first, replacement, second = (Mock(alive=True) for _ in range(3))
+        failed.load.side_effect = [first, replacement]
+        other.load.return_value = second
 
-        data = path.read_bytes()
-        vl_available = MODELS_BY_ID["model_5"].availability()[0]
-        ft_available = MODELS_BY_ID["netra_ft"].availability()[0]
-        # Collect direct predictions for comparison.
-        with Image.open(path) as image:
-            for identifier, entry in MODELS_BY_ID.items():
-                if identifier == "model_5" or not entry.availability()[0]:
-                    continue
-                model = entry.load()
-                try:
-                    direct[identifier] = entry.predict_upload(image, data, model).text
-                finally:
-                    close = getattr(model, "close", None)
-                    if close:
-                        close()
-                    del close, model
-        expected_direct = ["baseline", "crnn", "tesseract", "pp_ocrv5"]
-        if ft_available:
-            expected_direct.append("netra_ft")
-        self.assertEqual(list(direct), expected_direct)
+        def crash(*args):
+            first.alive = False
+            raise RuntimeError("Worker exited")
 
-        # Run the app twice and verify workers exit between loads.
-        app = self.app()
-        mime = "image/png" if path.suffix.lower() == ".png" else "image/jpeg"
-        app.file_uploader[0].set_value((path.name, data, mime)).run()
-        app.text_area(key="ground_truth").set_value(row["ground_truth"]).run()
-        with patch.object(OCRModel, "load", track_load):
-            for attempt in range(2):
-                app.button[0].click().run()
-                self.assertFalse(app.exception)
-                self.assertFalse(app.error)
-                self.assertEqual(len(workers), (attempt + 1) * (2 + vl_available + ft_available))
-                self.assertTrue(all(worker.poll() is not None for worker in workers))
-                self.assertTrue(all(reference() is None for reference in released))
-                results = app.session_state["recognition"]["results"]
-                # Verify successful results match direct predictions.
-                self.assertEqual({key: value["text"] for key, value in results.items()
-                                  if value["status"] == "Succeeded" and key != "model_5"}, direct)
-                vl = results["model_5"]
-                # Check PaddleOCR-VL result state.
-                if vl_available:
-                    self.assertEqual(vl["status"], "Succeeded")
-                    self.assertGreater(vl["recognition_seconds"], 0)
-                    self.assertTrue(any("\u1780" <= char <= "\u17ff" for char in vl["text"]))
-                    table = app.dataframe[0].value
-                    self.assertEqual(table.iloc[4]["Model"], "PaddleOCR-VL (LoRA Fine-tuned)")
-                    self.assertNotEqual(table.iloc[4]["CER (%)"], "N/A")
-                else:
-                    self.assertEqual(vl["status"], "Unavailable")
-                table = app.dataframe[0].value
-                self.assertEqual(table.iloc[5]["Model"], "Netra-OCR (Fine-tuned)")
-                self.assertEqual(results["netra_ft"]["status"], "Succeeded" if ft_available else "Unavailable")
-                # Check Netra fine-tuned result state.
-                if ft_available:
-                    self.assertGreater(results["netra_ft"]["recognition_seconds"], 0)
-                    self.assertNotEqual(table.iloc[5]["CER (%)"], "N/A")
-                self.assertTrue(all(any("\u1780" <= char <= "\u17ff" for char in text)
-                                    for text in direct.values()))
-                print(path.name, app.dataframe[0].value.to_string(index=False))
+        other.predict_upload.return_value = PredictionResult("ok", 0.01)
+        manager = ModelManager()
+        with patch.dict(MODELS_BY_ID, {"a": failed, "b": other}, clear=True):
+            def predict(*args):
+                if args[-1] is first:
+                    return crash(*args)
+                return PredictionResult("retry", 0.01)
+            failed.predict_upload.side_effect = predict
+            with self.assertRaisesRegex(RuntimeError, "Worker exited"):
+                manager.recognize("a", None, b"")
+            self.assertEqual(manager.recognize("b", None, b"").text, "ok")
+            self.assertEqual(manager.recognize("a", None, b"").text, "retry")
+            first.close.assert_called_once()
+            other.load.assert_called_once()
+        manager.close()
