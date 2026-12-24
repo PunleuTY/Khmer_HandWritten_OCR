@@ -10,6 +10,7 @@ import sys
 from time import perf_counter
 
 from config import NETRA_FT_DIR, NETRA_FT_PYTHON
+from .profiling import phase
 from .result import PredictionResult
 from .worker import Worker, serve
 from utils.model_download import resolve_model, source_status
@@ -91,7 +92,8 @@ def initialize():
         recognizer.decoder, GreedyDecoder
     ):
         raise RuntimeError(f"Expected CPU-only ONNX sessions and greedy decoding. Providers: {providers}")
-    recognizer(Image.new("RGB", (256, 48), "white"))
+    with phase("Netra FT warm-up"):
+        recognizer(Image.new("RGB", (256, 48), "white"))
     print(f"{MODEL_NAME} ready · Netra {VERSION} · ONNX Runtime {onnxruntime.__version__} "
           f"· CPUExecutionProvider · GreedyDecoder", file=sys.stderr, flush=True)
 

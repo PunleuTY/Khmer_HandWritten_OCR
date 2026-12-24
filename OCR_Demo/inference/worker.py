@@ -87,6 +87,8 @@ class Worker:
 
 
 def serve(initialize):
+    logging.basicConfig(level=logging.INFO)
+
     def send(data):
         print(TAG + json.dumps(data, ensure_ascii=True, allow_nan=False), flush=True)
 

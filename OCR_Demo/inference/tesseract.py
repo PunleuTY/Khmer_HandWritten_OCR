@@ -12,6 +12,7 @@ from tempfile import TemporaryDirectory
 from time import perf_counter
 
 from config import MODELS, TESSERACT_EXE
+from .profiling import phase
 from .result import PredictionResult
 from utils.model_download import resolve_model, source_status
 
@@ -59,7 +60,8 @@ class NativeEngine:
             if initialize(self.handle, str(directory).encode("utf-8"), LANGUAGE.encode("ascii"), 1):
                 raise RuntimeError("Could not initialize custom traineddata via Tesseract C API.")
             set_psm(self.handle, psm)
-            self.predict(Image.new("L", (256, 64), 255))
+            with phase("Tesseract warm-up"):
+                self.predict(Image.new("L", (256, 64), 255))
             atexit.register(self.close)
         except BaseException:
             self.close()

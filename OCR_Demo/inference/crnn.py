@@ -3,6 +3,7 @@ import importlib.util
 import json
 from hashlib import file_digest
 from time import perf_counter
+from .profiling import phase
 from .result import PredictionResult
 
 from config import CRNN_DIR, DEVICE
@@ -32,7 +33,8 @@ def load_crnn(directory):
         raise ValueError("Expected the evaluated CRNN preprocessing dimensions (64, 1800).")
     device = ("cuda" if torch.cuda.is_available() else "cpu") if DEVICE == "auto" else DEVICE
     model = author.CRNN(len(chars) + 1)
-    model.load_state_dict(load_file(str(directory / "model.safetensors")), strict=True)
+    with phase("CRNN checkpoint load"):
+        model.load_state_dict(load_file(str(directory / "model.safetensors")), strict=True)
     return model.to(device).eval(), cfg, author.greedy, device
 
 def load_model():
@@ -47,7 +49,8 @@ def load_model():
             if file_digest(file, "sha256").hexdigest() != "d856a25d284ab8e6dbec45ab900bc66acc2a44642195bfac2f3ab25062eb4a81":
                 raise ValueError("The downloaded CRNN checkpoint does not match Experiment 2.")
     loaded = load_crnn(directory)
-    predict(Image.new("L", (256, 64), 255), loaded)
+    with phase("CRNN warm-up"):
+        predict(Image.new("L", (256, 64), 255), loaded)
     return loaded
 
 def predict(image, loaded):

@@ -1,16 +1,14 @@
-import gc
 import hashlib
 import io
 import logging
-import sys
-from time import perf_counter
 
 import streamlit as st
 from PIL import Image, UnidentifiedImageError
 
 from config import MAX_PIXELS
 from evaluation.metrics import calculate_metrics
-from inference.registry import MODELS_BY_ID, RECOGNITION_LOCK
+from inference.registry import MODELS_BY_ID
+from inference.model_manager import manager
 
 logger = logging.getLogger(__name__)
 
@@ -104,55 +102,26 @@ def run_models(image, data, statuses, results, ground_truth, progress):
             display_result(position, entry, results[identifier], ground_truth)
             continue
 
-        progress.progress(processed / total, text=f"{processed}/{total} processed · Waiting to load {entry.name}")
-        with RECOGNITION_LOCK:
-            model = None
-            start = perf_counter()
-            try:
-                try:
-                    progress.progress(processed / total, text=f"{processed}/{total} processed · Loading {entry.name}")
-                    model = entry.load()
-                    logger.info("%s initialization %.3f s", identifier, perf_counter() - start)
-                    progress.progress(processed / total, text=f"{processed}/{total} processed · Running {entry.name}")
-                    prediction = entry.predict_upload(image, data, model)
-                    logger.info("%s recognition %s s, total request %.3f s", identifier,
-                                prediction.recognition_seconds, perf_counter() - start)
-                    result = {"status": "Succeeded", "text": prediction.text,
-                              "recognition_seconds": prediction.recognition_seconds}
-                except Exception as error:
-                    logger.exception("Recognition failed for %s", identifier)
-                    result = {"status": "Failed", "error": str(error) or type(error).__name__}
-                results[identifier] = result
-                display_result(position, entry, result, ground_truth)
-                processed += 1
-                progress.progress(processed / total,
-                                  text=f"{processed}/{total} processed · {entry.name} · {result['status']}")
-            finally:
-                try:
-                    close = getattr(model, "close", None)
-                    if close:
-                        close()
-                except Exception:
-                    logger.exception("Resource cleanup failed for %s", identifier)
-                    if identifier in results:
-                        results[identifier]["cleanup_error"] = True
-                finally:
-                    close = model = None
-                    gc.collect()
-                    torch = sys.modules.get("torch")
-                    if torch is not None and torch.cuda.is_initialized():
-                        try:
-                            torch.cuda.empty_cache()
-                        except Exception:
-                            logger.exception("CUDA cache cleanup failed for %s", identifier)
+        progress.progress(processed / total, text=f"{processed}/{total} processed · Running {entry.name}")
+        result = recognize(identifier, image, data)
+        results[identifier] = result
+        display_result(position, entry, result, ground_truth)
+        processed += 1
+        progress.progress(processed / total,
+                          text=f"{processed}/{total} processed · {entry.name} · {result['status']}")
     progress.progress(1.0, text=completion(results))
 
-def render():
-    st.set_page_config(page_title="Khmer Handwritten OCR", layout="centered")
-    st.title("Khmer Handwritten OCR")
-    st.caption("Computer Vision — Final Project")
-    st.write("Upload a cropped image containing one handwritten text line.")
+def recognize(identifier, image, data):
+    try:
+        prediction = manager.recognize(identifier, image, data)
+        return {"status": "Succeeded", "text": prediction.text,
+                "recognition_seconds": prediction.recognition_seconds}
+    except Exception as error:
+        logger.exception("Recognition failed for %s", identifier)
+        return {"status": "Failed", "error": str(error) or type(error).__name__}
 
+
+def render_comparison(statuses):
     st.subheader("Image upload")
     uploaded = st.file_uploader("Handwritten text line", type=["jpg", "jpeg", "png"], key="image")
     image = None
@@ -176,7 +145,6 @@ def render():
     ground_truth = st.text_area("Correct transcription (optional)", key="ground_truth",
                                 help="Khmer, English, or mixed text. Editing this updates the scores only.")
 
-    statuses = check_availability()
     any_available = any(available for available, _ in statuses.values())
     button = st.empty()
     start_run = button.button("Recognize All Models", type="primary",
@@ -196,7 +164,7 @@ def render():
         st.subheader("Recognition results")
         run_models(image, data, statuses, results, ground_truth, progress)
         run["complete"] = True
-        st.rerun()
+        return True
     elif run:
         results = run["results"]
         if run["complete"]:
@@ -217,5 +185,54 @@ def render():
         st.caption("Scores and recognition times for the current uploaded image.")
         st.dataframe(rows, hide_index=True, width="stretch")
 
+def render_single(statuses):
+    st.divider()
+    st.subheader("Single Model Testing")
+    identifier = st.selectbox("OCR model", list(MODELS_BY_ID),
+                              format_func=lambda key: MODELS_BY_ID[key].name, key="single_model")
+    entry = MODELS_BY_ID[identifier]
+    available, reason = statuses[identifier]
+    uploaded = st.file_uploader("Handwritten text line", type=["jpg", "jpeg", "png"], key="single_image")
+    image = data = key = None
+    if uploaded:
+        try:
+            data = uploaded.getvalue()
+            image = read_image(data)
+            key = (identifier, hashlib.sha256(data).hexdigest())
+            st.image(image, caption=f"{uploaded.name} · {image.width} × {image.height} px")
+        except (UnidentifiedImageError, OSError, ValueError, Image.DecompressionBombError) as error:
+            logger.warning("Single model upload failed: %s", error)
+            st.error("The image could not be opened. Check that it is a valid JPEG or PNG within the size limit.")
+    saved = st.session_state.get("single_recognition")
+    if saved and saved["key"] != key:
+        st.session_state.pop("single_recognition", None)
+        saved = None
+    truth = st.text_area("Correct transcription (optional)", key="single_ground_truth",
+                         help="Editing this updates the scores only.")
+    if not available:
+        st.warning(reason)
+    if st.button("Recognize Selected Model", key="single_run", type="primary",
+                 disabled=image is None or not available):
+        st.session_state.pop("single_recognition", None)
+        with st.spinner(f"Running {entry.name}…"):
+            saved = {"key": key, "result": recognize(identifier, image, data)}
+        st.session_state["single_recognition"] = saved
+    if saved:
+        display_result(list(MODELS_BY_ID).index(identifier) + 1, entry, saved["result"], truth)
+
+
+def render():
+    st.set_page_config(page_title="Khmer Handwritten OCR", layout="centered")
+    st.title("Khmer Handwritten OCR")
+    st.caption("Computer Vision — Final Project")
+    st.write("Upload a cropped image containing one handwritten text line.")
+    statuses = check_availability()
+    comparison_finished = render_comparison(statuses)
+    render_single(statuses)
+    if comparison_finished:
+        st.rerun()
+
+
 if __name__ == "__main__":
+    logging.basicConfig(level=logging.INFO)
     render()

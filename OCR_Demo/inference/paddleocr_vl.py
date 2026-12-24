@@ -8,6 +8,7 @@ import sys
 from time import perf_counter
 
 from config import DEVICE, PADDLEOCR_VL_DIR, PADDLEOCR_VL_PYTHON
+from .profiling import phase
 from .result import PredictionResult
 from .worker import Worker, serve
 from utils.model_download import resolve_model, source_status
@@ -108,11 +109,12 @@ def initialize():
     else:
         raise RuntimeError(f"Unsupported PaddleOCR-VL device: {device}")
 
-    base_model, loading = AutoModelForCausalLM.from_pretrained(
-        BASE, local_files_only=True, trust_remote_code=True, use_safetensors=True,
-        attn_implementation="eager", dtype=dtype, device_map={"": str(device)},
-        output_loading_info=True,
-    )
+    with phase("PaddleOCR-VL base construction and weight load"):
+        base_model, loading = AutoModelForCausalLM.from_pretrained(
+            BASE, local_files_only=True, trust_remote_code=True, use_safetensors=True,
+            attn_implementation="eager", dtype=dtype, device_map={"": str(device)},
+            output_loading_info=True,
+        )
     if any(loading.get(key) for key in ("missing_keys", "unexpected_keys", "mismatched_keys", "error_msgs")):
         raise RuntimeError(f"Local PaddleOCR-VL base checkpoint does not match its architecture: {loading}")
 
@@ -120,10 +122,11 @@ def initialize():
     if config.base_model_name_or_path != BASE_ID or config.peft_type != "LORA":
         raise RuntimeError("Unexpected PaddleOCR-VL LoRA configuration or base model.")
     config.base_model_name_or_path = str(BASE)
-    model = PeftModel.from_pretrained(
-        base_model, ADAPTER, config=config, adapter_name=ADAPTER_NAME,
-        local_files_only=True, is_trainable=False,
-    ).eval()
+    with phase("PaddleOCR-VL adapter weight load"):
+        model = PeftModel.from_pretrained(
+            base_model, ADAPTER, config=config, adapter_name=ADAPTER_NAME,
+            local_files_only=True, is_trainable=False,
+        ).eval()
     active = model.get_model_status()
     if active.enabled is not True or active.active_adapters != [ADAPTER_NAME]:
         raise RuntimeError("The Khmer handwriting LoRA adapter is not active on every adapted layer.")
@@ -153,9 +156,10 @@ def initialize():
             generated, skip_special_tokens=True, clean_up_tokenization_spaces=True,
         )[0].strip()
 
-    generate(Image.new("RGB", (112, 56), "white"), {**GENERATION, "max_new_tokens": 1})
-    if device.type == "cuda":
-        torch.cuda.synchronize(device)
+    with phase("PaddleOCR-VL warm-up"):
+        generate(Image.new("RGB", (112, 56), "white"), {**GENERATION, "max_new_tokens": 1})
+        if device.type == "cuda":
+            torch.cuda.synchronize(device)
     print(f"PaddleOCR-VL ready on {device}, {dtype}, {active.num_adapter_layers} LoRA layers, "
           f"do_sample={model.generation_config.do_sample}, {GENERATION}", file=sys.stderr, flush=True)
 

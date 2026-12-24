@@ -12,6 +12,7 @@ from time import perf_counter
 from typing import NamedTuple
 
 from config import MODELS, ROOT
+from .profiling import phase
 from .result import PredictionResult
 from .worker import Worker, serve
 from utils.model_download import resolve_model, source_status
@@ -61,8 +62,9 @@ def load_model():
     neural = importlib.util.module_from_spec(module_spec)
     module_spec.loader.exec_module(neural)
     models, ids = neural.load(directory / "neural_lm.pt")
-    neural.scores(["ក"], models, ids, batch=128)
-    words("ក")
+    with phase("PP-OCRv5 reranker warm-up"):
+        neural.scores(["ក"], models, ids, batch=128)
+        words("ក")
     decoder = (selection["spec"], chars, forward, reverse, read("word_prior.json", directory)["unigram"],
                neural, models, ids)
     return Stage10(Worker(PYTHON, "inference.pp_ocrv5", env=dict(os.environ, OCR_PP_BUNDLE=str(directory))), decoder)
@@ -173,7 +175,8 @@ def initialize():
     device = os.getenv("PPOCR_DEVICE", "cpu")
     paddle.set_device(device)
     model = build_model(architecture)
-    saved = paddle.load(str(DIRECTORY / "model.pdparams"))
+    with phase("PP-OCRv5 checkpoint read"):
+        saved = paddle.load(str(DIRECTORY / "model.pdparams"))
     state = model.state_dict()
     missing = sorted(state.keys() - saved.keys())
     unexpected = sorted(saved.keys() - state.keys())
@@ -181,7 +184,8 @@ def initialize():
                   if tuple(state[key].shape) != tuple(saved[key].shape)]
     if missing or unexpected or mismatched:
         raise ValueError(f"Checkpoint mismatch. Missing {missing}; unexpected {unexpected}; shapes {mismatched}")
-    model.set_state_dict(saved)
+    with phase("PP-OCRv5 checkpoint install"):
+        model.set_state_dict(saved)
     model.eval()
     def synchronize():
         if device.startswith("gpu"):
@@ -204,7 +208,8 @@ def initialize():
     ok, warmup = cv2.imencode(".png", np.full((48, 256, 3), 255, dtype=np.uint8))
     if not ok:
         raise RuntimeError("Could not encode Stage 10 warm-up image.")
-    recognize(warmup.tobytes())
+    with phase("PP-OCRv5 worker warm-up"):
+        recognize(warmup.tobytes())
     return recognize
 
 

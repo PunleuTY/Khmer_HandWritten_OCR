@@ -2,6 +2,7 @@
 import io
 
 from config import NETRA_PYTHON
+from .profiling import phase
 from .result import PredictionResult
 from .worker import Worker, serve
 
@@ -39,11 +40,13 @@ def initialize():
         raise RuntimeError(f"Install netra-ocr=={VERSION} for autoregressive beam decoding.")
     from netra_ocr.recognition.recognize_text import _get_predictor
 
-    predictor = _get_predictor(decoder=DECODER)
+    with phase("Netra baseline predictor construction and weight load"):
+        predictor = _get_predictor(decoder=DECODER)
     device = predictor.device
-    predictor.predict(Image.new("L", (256, 64), 255), beam_width=BEAM_WIDTH)
-    if device.type == "cuda":
-        torch.cuda.synchronize(device)
+    with phase("Netra baseline warm-up"):
+        predictor.predict(Image.new("L", (256, 64), 255), beam_width=BEAM_WIDTH)
+        if device.type == "cuda":
+            torch.cuda.synchronize(device)
 
     def recognize(payload):
         if device.type == "cuda":
